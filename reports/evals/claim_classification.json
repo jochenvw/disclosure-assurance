@@ -1,0 +1,163 @@
+{
+  "evaluation": "claim_classification",
+  "skill_version": "claim-classification@1.0.0",
+  "timestamp": "2026-11-30T19:39:29.718226+00:00",
+  "dataset": "evals/golden/claim_classification.jsonl",
+  "case_count": 12,
+  "metrics": {
+    "accuracy": 1.0,
+    "consistency": 1.0,
+    "per_class": {
+      "derived_financial_fact": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "financial_fact": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "operational_fact": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "qualitative_fact": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "strategic_statement": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "workforce_composition": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "duration_seconds": 26.6,
+  "usage": {
+    "claim_classification": {
+      "invocations": 24.0,
+      "seconds": 150.23410029998922,
+      "model:decision-1-1": 1,
+      "input_tokens": 5444.0,
+      "output_tokens": 24.0
+    }
+  },
+  "cases": [
+    {
+      "id": "CC01",
+      "output": {
+        "category": "financial_fact",
+        "probability": 0.98,
+        "repeat": "financial_fact"
+      }
+    },
+    {
+      "id": "CC02",
+      "output": {
+        "category": "financial_fact",
+        "probability": 0.903,
+        "repeat": "financial_fact"
+      }
+    },
+    {
+      "id": "CC03",
+      "output": {
+        "category": "derived_financial_fact",
+        "probability": 0.99,
+        "repeat": "derived_financial_fact"
+      }
+    },
+    {
+      "id": "CC04",
+      "output": {
+        "category": "derived_financial_fact",
+        "probability": 0.964,
+        "repeat": "derived_financial_fact"
+      }
+    },
+    {
+      "id": "CC05",
+      "output": {
+        "category": "workforce_composition",
+        "probability": 0.998,
+        "repeat": "workforce_composition"
+      }
+    },
+    {
+      "id": "CC06",
+      "output": {
+        "category": "workforce_composition",
+        "probability": 0.999,
+        "repeat": "workforce_composition"
+      }
+    },
+    {
+      "id": "CC07",
+      "output": {
+        "category": "operational_fact",
+        "probability": 0.989,
+        "repeat": "operational_fact"
+      }
+    },
+    {
+      "id": "CC08",
+      "output": {
+        "category": "operational_fact",
+        "probability": 0.973,
+        "repeat": "operational_fact"
+      }
+    },
+    {
+      "id": "CC09",
+      "output": {
+        "category": "qualitative_fact",
+        "probability": 0.999,
+        "repeat": "qualitative_fact"
+      }
+    },
+    {
+      "id": "CC10",
+      "output": {
+        "category": "strategic_statement",
+        "probability": 0.998,
+        "repeat": "strategic_statement"
+      }
+    },
+    {
+      "id": "CC11",
+      "output": {
+        "category": "strategic_statement",
+        "probability": 0.975,
+        "repeat": "strategic_statement"
+      }
+    },
+    {
+      "id": "CC12",
+      "output": {
+        "category": "strategic_statement",
+        "probability": 0.991,
+        "repeat": "strategic_statement"
+      }
+    }
+  ]
+}

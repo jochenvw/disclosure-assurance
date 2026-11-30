@@ -1,0 +1,7 @@
+{"id": "EL01", "location": "S1.P2", "text": "Our teams recieved strong support from customers and partners throughout the year.", "errors": ["recieved"], "case": "spelling"}
+{"id": "EL02", "location": "S3.P3", "text": "The organisation have invested in training programmes for all employees.", "errors": ["have"], "case": "subject-verb agreement"}
+{"id": "EL03", "location": "S5.P1", "text": "Our engineering teams delivered several network upgrades which were lead by Engineering Team A.", "errors": ["lead"], "case": "lead/led"}
+{"id": "EL04", "location": "S5.P3", "text": "Across it's 12.000 employees, Northstar Energy continues to optimize every part of the business.", "errors": ["it's", "optimize"], "case": "apostrophe and American spelling"}
+{"id": "EL05", "location": "S6.P1", "text": "Maintaining operational reliability and safety remains our first operational priority.", "errors": [], "case": "correct passage"}
+{"id": "EL06", "location": "S6.P2", "text": "During FY2026 we continued to invest in maintenance programmes across our network.", "errors": [], "case": "correct passage"}
+{"id": "EL07", "location": "S2.P4", "text": "Capital expenditure for FY2026 was €310 million, in line with the approved investment plan.", "errors": [], "case": "correct passage with figures"}

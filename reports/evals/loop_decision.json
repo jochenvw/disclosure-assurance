@@ -1,0 +1,114 @@
+{
+  "evaluation": "loop_decision",
+  "skill_version": "evidence-assessment@1.0.0",
+  "timestamp": "2026-11-30T19:40:39.578991+00:00",
+  "dataset": "evals/golden/loop_decision.jsonl",
+  "case_count": 8,
+  "metrics": {
+    "accuracy": 1.0,
+    "premature_termination_rate": 0.0
+  },
+  "duration_seconds": 9.1,
+  "usage": {
+    "evidence_assessment": {
+      "invocations": 8.0,
+      "seconds": 26.349536399982753,
+      "model:decision-1-1": 1,
+      "input_tokens": 3341.0,
+      "output_tokens": 27.0
+    }
+  },
+  "cases": [
+    {
+      "id": "LO01",
+      "output": {
+        "relevance": {
+          "OP": 0.9460966999226024
+        },
+        "sufficiency": 0.961,
+        "next_action": "sufficient_contradict",
+        "state": "sufficient_contradict"
+      }
+    },
+    {
+      "id": "LO02",
+      "output": {
+        "relevance": {
+          "CAPEX": 0.9900131900987738
+        },
+        "sufficiency": 0.971,
+        "next_action": "sufficient_verify",
+        "state": "sufficient_verify"
+      }
+    },
+    {
+      "id": "LO03",
+      "output": {
+        "relevance": {
+          "TEAM": 0.9954343091856772
+        },
+        "sufficiency": 0.997,
+        "next_action": "sufficient_verify",
+        "state": "sufficient_verify"
+      }
+    },
+    {
+      "id": "LO04",
+      "output": {
+        "relevance": {
+          "OP": 0.017198059343374424
+        },
+        "sufficiency": 0.003,
+        "next_action": "exhausted",
+        "state": "retrieve_more"
+      }
+    },
+    {
+      "id": "LO05",
+      "output": {
+        "relevance": {
+          "TEAM": 0.04549027153708569
+        },
+        "sufficiency": 0.002,
+        "next_action": "exhausted",
+        "state": "retrieve_more"
+      }
+    },
+    {
+      "id": "LO06",
+      "output": {
+        "relevance": {
+          "OP": 0.9663069460625531,
+          "OP_ERRATUM": 0.975952398120996
+        },
+        "sufficiency": 0.975,
+        "next_action": "conflicting",
+        "state": "conflicting"
+      }
+    },
+    {
+      "id": "LO07",
+      "output": {
+        "relevance": {
+          "REV": 0.016013467283371906,
+          "STRAT": 0.006285159992187342,
+          "TEAM": 0.002880629060873971
+        },
+        "sufficiency": 0.002,
+        "next_action": "exhausted",
+        "state": "exhausted"
+      }
+    },
+    {
+      "id": "LO08",
+      "output": {
+        "relevance": {
+          "REV": 0.7303350961373742
+        },
+        "sufficiency": 0.899,
+        "next_action": "sufficient_contradict",
+        "state": "sufficient_contradict"
+      }
+    }
+  ]
+}

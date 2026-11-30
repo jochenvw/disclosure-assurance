@@ -1,0 +1,9 @@
+{"id": "ER01", "query": "Northstar Energy operating profit", "reporting_period": "FY2026", "expected": "€620 million"}
+{"id": "ER02", "query": "Northstar Energy revenue", "reporting_period": "FY2026", "expected": "€4,2 billion"}
+{"id": "ER03", "query": "revenue in the prior year FY2025", "reporting_period": "FY2026", "expected": "€4,0 billion"}
+{"id": "ER04", "query": "capital expenditure", "reporting_period": "FY2026", "expected": "€310 million"}
+{"id": "ER05", "query": "total number of employees", "reporting_period": "FY2026", "expected": "10.000"}
+{"id": "ER06", "query": "gender composition of Engineering Team A", "reporting_period": "FY2026", "expected": "30% are women"}
+{"id": "ER07", "query": "capital allocation and return thresholds", "reporting_period": null, "expected": "disciplined capital allocation"}
+{"id": "ER08", "query": "exaggerated marketing language", "reporting_period": null, "expected": "exaggerated marketing language"}
+{"id": "ER09", "query": "safety and operational reliability priority", "reporting_period": "FY2026", "expected": "reliability and safety"}

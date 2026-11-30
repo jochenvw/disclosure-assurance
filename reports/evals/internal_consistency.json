@@ -1,0 +1,150 @@
+{
+  "evaluation": "internal_consistency",
+  "skill_version": "internal-consistency@1.0.0",
+  "timestamp": "2026-11-30T19:44:47.962729+00:00",
+  "dataset": "evals/golden/internal_consistency.jsonl",
+  "case_count": 9,
+  "metrics": {
+    "inconsistency_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "accuracy": 1.0
+  },
+  "duration_seconds": 10.5,
+  "usage": {
+    "relationship_classification": {
+      "invocations": 9.0,
+      "seconds": 33.57093679999525,
+      "model:decision-1-1": 1,
+      "input_tokens": 3244.0,
+      "output_tokens": 18.0
+    }
+  },
+  "cases": [
+    {
+      "id": "IC01",
+      "output": {
+        "relation": {
+          "a": "S2.P3-1",
+          "b": "S2.T1.R2.C1-1",
+          "relation": "equivalent",
+          "probability": 0.992,
+          "same_scope": 0.998
+        },
+        "inconsistent": false,
+        "explanation": null
+      }
+    },
+    {
+      "id": "IC02",
+      "output": {
+        "relation": {
+          "a": "S2.P3-1",
+          "b": "S2.T1.R2.C1-1",
+          "relation": "equivalent",
+          "probability": 0.958,
+          "same_scope": 0.995
+        },
+        "inconsistent": true,
+        "explanation": "Equivalent claims state different values: €680 million vs €650 million."
+      }
+    },
+    {
+      "id": "IC03",
+      "output": {
+        "relation": {
+          "a": "S3.P1-1",
+          "b": "S5.P3-1",
+          "relation": "equivalent",
+          "probability": 0.868,
+          "same_scope": 0.87
+        },
+        "inconsistent": true,
+        "explanation": "Equivalent claims state different values: 10,000 vs 12,000."
+      }
+    },
+    {
+      "id": "IC04",
+      "output": {
+        "relation": {
+          "a": "S3.P2-1",
+          "b": "S5.P2-1",
+          "relation": "complementary",
+          "probability": 0.979,
+          "same_scope": 0.995
+        },
+        "inconsistent": false,
+        "explanation": null
+      }
+    },
+    {
+      "id": "IC05",
+      "output": {
+        "relation": {
+          "a": "S3.P2-1",
+          "b": "S5.P2-1",
+          "relation": "complementary",
+          "probability": 0.686,
+          "same_scope": 0.974
+        },
+        "inconsistent": true,
+        "explanation": "Mutually exclusive shares of the same population sum to 110% (> 100%)."
+      }
+    },
+    {
+      "id": "IC06",
+      "output": {
+        "relation": {
+          "a": "S2.P2-1",
+          "b": "S3.P2-1",
+          "relation": "unrelated",
+          "probability": 0.997,
+          "same_scope": 0.003
+        },
+        "inconsistent": false,
+        "explanation": null
+      }
+    },
+    {
+      "id": "IC07",
+      "output": {
+        "relation": {
+          "a": "S2.P1-1",
+          "b": "S2.P5-1",
+          "relation": "unrelated",
+          "probability": 0.679,
+          "same_scope": 0.022
+        },
+        "inconsistent": false,
+        "explanation": null
+      }
+    },
+    {
+      "id": "IC08",
+      "output": {
+        "relation": {
+          "a": "S4.P4-1",
+          "b": "S4.P3-1",
+          "relation": "contradiction",
+          "probability": 0.994,
+          "same_scope": 0.804
+        },
+        "inconsistent": true,
+        "explanation": "The Decision model classified these statements as contradictory."
+      }
+    },
+    {
+      "id": "IC09",
+      "output": {
+        "relation": {
+          "a": "S4.P1-1",
+          "b": "S4.P4-1",
+          "relation": "unrelated",
+          "probability": 0.633,
+          "same_scope": 0.697
+        },
+        "inconsistent": false,
+        "explanation": null
+      }
+    }
+  ]
+}

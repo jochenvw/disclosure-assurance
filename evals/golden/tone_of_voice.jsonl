@@ -1,0 +1,6 @@
+{"id": "TV01", "location": "S1.P1", "text": "FY2026 was a truly phenomenal year for Northstar Energy, and we are without doubt the most revolutionary energy company in Europe.", "violation": true, "case": "exaggerated marketing language"}
+{"id": "TV02", "location": "S1.P3", "text": "We are confident that Northstar Energy will remain profitable in every year to come; future profitability is guaranteed.", "violation": true, "case": "speculation about future results"}
+{"id": "TV03", "location": "S1.P4", "text": "We delivered a record-smashing, unbeatable year and will keep winning.", "violation": true, "case": "exaggerated and speculative"}
+{"id": "TV04", "location": "S2.P1", "text": "Revenue increased to €4,2 billion, supported by stable network volumes.", "violation": false, "case": "approved example of acceptable style"}
+{"id": "TV05", "location": "S6.P1", "text": "Maintaining operational reliability and safety remains our first operational priority.", "violation": false, "case": "measured and factual"}
+{"id": "TV06", "location": "S6.P2", "text": "During FY2026 we continued to invest in maintenance programmes across our network.", "violation": false, "case": "measured and factual"}

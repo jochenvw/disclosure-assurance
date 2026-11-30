@@ -1,0 +1,63 @@
+{
+  "evaluation": "relationship_discovery",
+  "skill_version": "relationship-discovery@1.0.0",
+  "timestamp": "2026-11-30T19:44:33.606749+00:00",
+  "dataset": "evals/golden/relationship_discovery.jsonl",
+  "case_count": 3,
+  "metrics": {
+    "relationship_recall": 1.0,
+    "expected_pairs": 5,
+    "candidate_pairs": 6
+  },
+  "duration_seconds": 3.3,
+  "usage": {
+    "relationship_discovery": {
+      "invocations": 3.0,
+      "seconds": 9.019699800002854,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 2213.0,
+      "output_tokens": 380.0
+    }
+  },
+  "cases": [
+    {
+      "id": "RD01",
+      "output": [
+        [
+          "S2.P3-1",
+          "S2.T1.R2.C1-1"
+        ],
+        [
+          "S2.P4-1",
+          "S2.T1.R3.C1-1"
+        ]
+      ]
+    },
+    {
+      "id": "RD02",
+      "output": [
+        [
+          "S3.P1-1",
+          "S5.P3-1"
+        ],
+        [
+          "S3.P2-1",
+          "S5.P2-1"
+        ]
+      ]
+    },
+    {
+      "id": "RD03",
+      "output": [
+        [
+          "S4.P1-1",
+          "S4.P3-1"
+        ],
+        [
+          "S4.P3-1",
+          "S4.P4-1"
+        ]
+      ]
+    }
+  ]
+}

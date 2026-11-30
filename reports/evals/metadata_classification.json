@@ -1,0 +1,140 @@
+{
+  "evaluation": "metadata_classification",
+  "skill_version": "metadata-classification@1.0.0",
+  "timestamp": "2026-11-30T19:32:45.074795+00:00",
+  "dataset": "evals/golden/metadata_classification.jsonl",
+  "case_count": 10,
+  "metrics": {
+    "accuracy": 0.9,
+    "entity_accuracy": 0.625,
+    "per_class": {
+      "financial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "other": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "strategy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "workforce": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "writing_guidelines": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      }
+    }
+  },
+  "duration_seconds": 11.7,
+  "usage": {
+    "metadata_classification": {
+      "invocations": 10.0,
+      "seconds": 34.636001900005795,
+      "model:decision-1-1": 1,
+      "input_tokens": 1877.0,
+      "output_tokens": 20.0
+    }
+  },
+  "cases": [
+    {
+      "id": "MC01",
+      "output": {
+        "content_category": "financial",
+        "category_confidence": 0.95,
+        "business_entity": "northstar_group"
+      }
+    },
+    {
+      "id": "MC02",
+      "output": {
+        "content_category": "financial",
+        "category_confidence": 0.998,
+        "business_entity": "other"
+      }
+    },
+    {
+      "id": "MC03",
+      "output": {
+        "content_category": "workforce",
+        "category_confidence": 0.997,
+        "business_entity": "northstar_group"
+      }
+    },
+    {
+      "id": "MC04",
+      "output": {
+        "content_category": "workforce",
+        "category_confidence": 0.998,
+        "business_entity": "engineering_team_a"
+      }
+    },
+    {
+      "id": "MC05",
+      "output": {
+        "content_category": "strategy",
+        "category_confidence": 0.997,
+        "business_entity": "other"
+      }
+    },
+    {
+      "id": "MC06",
+      "output": {
+        "content_category": "strategy",
+        "category_confidence": 0.488,
+        "business_entity": "other"
+      }
+    },
+    {
+      "id": "MC07",
+      "output": {
+        "content_category": "writing_guidelines",
+        "category_confidence": 0.999,
+        "business_entity": "other"
+      }
+    },
+    {
+      "id": "MC08",
+      "output": {
+        "content_category": "other",
+        "category_confidence": 0.309,
+        "business_entity": "other"
+      }
+    },
+    {
+      "id": "MC09",
+      "output": {
+        "content_category": "other",
+        "category_confidence": 0.999,
+        "business_entity": "other"
+      }
+    },
+    {
+      "id": "MC10",
+      "output": {
+        "content_category": "workforce",
+        "category_confidence": 0.992,
+        "business_entity": "engineering_team_a"
+      }
+    }
+  ]
+}

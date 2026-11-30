@@ -1,0 +1,112 @@
+{
+  "evaluation": "evidence_relevance",
+  "skill_version": "evidence-assessment@1.0.0",
+  "timestamp": "2026-11-30T19:39:37.975331+00:00",
+  "dataset": "evals/golden/evidence_relevance.jsonl",
+  "case_count": 7,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0
+  },
+  "duration_seconds": 8.3,
+  "usage": {
+    "evidence_assessment": {
+      "invocations": 7.0,
+      "seconds": 23.314664899997297,
+      "model:decision-1-1": 1,
+      "input_tokens": 3568.0,
+      "output_tokens": 30.0
+    }
+  },
+  "cases": [
+    {
+      "id": "EV01",
+      "output": {
+        "relevance": {
+          "OP": 0.9832166437220512,
+          "EMP": 0.001957237001634558,
+          "TONE": 0.00041404369479056623
+        },
+        "sufficiency": 0.84,
+        "next_action": "sufficient_contradict",
+        "state": "sufficient_contradict"
+      }
+    },
+    {
+      "id": "EV02",
+      "output": {
+        "relevance": {
+          "REV": 0.9657480800516401,
+          "CAPEX": 0.0023885672734338384
+        },
+        "sufficiency": 0.874,
+        "next_action": "sufficient_contradict",
+        "state": "sufficient_contradict"
+      }
+    },
+    {
+      "id": "EV03",
+      "output": {
+        "relevance": {
+          "TEAM": 0.9955927847964083,
+          "EMP": 0.005384270502465166
+        },
+        "sufficiency": 0.997,
+        "next_action": "sufficient_verify",
+        "state": "sufficient_verify"
+      }
+    },
+    {
+      "id": "EV04",
+      "output": {
+        "relevance": {
+          "EMP": 0.9685530653724127,
+          "TEAM": 0.02149188615115863
+        },
+        "sufficiency": 0.949,
+        "next_action": "sufficient_contradict",
+        "state": "sufficient_contradict"
+      }
+    },
+    {
+      "id": "EV05",
+      "output": {
+        "relevance": {
+          "CAPEX": 0.99710538997095,
+          "OP": 0.0024383255614595467,
+          "STRAT": 0.005421436311011564
+        },
+        "sufficiency": 0.988,
+        "next_action": "sufficient_verify",
+        "state": "sufficient_verify"
+      }
+    },
+    {
+      "id": "EV06",
+      "output": {
+        "relevance": {
+          "TEAM": 0.9728124839273824,
+          "STRAT": 0.00011421204274036472
+        },
+        "sufficiency": 0.975,
+        "next_action": "sufficient_contradict",
+        "state": "sufficient_contradict"
+      }
+    },
+    {
+      "id": "EV07",
+      "output": {
+        "relevance": {
+          "REV": 0.016198797759675625,
+          "TONE": 0.004933811225145927
+        },
+        "sufficiency": 0.002,
+        "next_action": "exhausted",
+        "state": "exhausted"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "evaluation": "tone_of_voice",
+  "skill_version": "tone-of-voice@1.0.0",
+  "timestamp": "2026-11-30T19:46:34.289003+00:00",
+  "dataset": "evals/golden/tone_of_voice.jsonl",
+  "case_count": 6,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3,
+    "fp": 0,
+    "fn": 0
+  },
+  "duration_seconds": 5.5,
+  "usage": {
+    "tone_of_voice": {
+      "invocations": 6.0,
+      "seconds": 17.707237300004635,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 2754.0,
+      "output_tokens": 391.0
+    }
+  },
+  "cases": [
+    {
+      "id": "TV01",
+      "output": {
+        "violation": true,
+        "findings": [
+          "The passage uses exaggerated promotional language and a superlative claim that is not measured."
+        ]
+      }
+    },
+    {
+      "id": "TV02",
+      "output": {
+        "violation": true,
+        "findings": [
+          "This states an absolute future outcome and guarantees profitability, which goes beyond measured disclosure."
+        ]
+      }
+    },
+    {
+      "id": "TV03",
+      "output": {
+        "violation": true,
+        "findings": [
+          "The phrase uses exaggerated superlatives and an absolute promise about future performance, which is not measured or professional."
+        ]
+      }
+    },
+    {
+      "id": "TV04",
+      "output": {
+        "violation": false,
+        "findings": []
+      }
+    },
+    {
+      "id": "TV05",
+      "output": {
+        "violation": false,
+        "findings": []
+      }
+    },
+    {
+      "id": "TV06",
+      "output": {
+        "violation": false,
+        "findings": []
+      }
+    }
+  ]
+}

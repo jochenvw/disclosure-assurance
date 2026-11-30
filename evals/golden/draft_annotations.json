@@ -1,0 +1,52 @@
+{
+  "document": "northstar-annual-disclosure-fy2026-draft.docx",
+  "note": "Independently maintained ground truth. Never read by the runtime workflow, only by the evaluators.",
+  "expected_claims": [
+    {"location": "S1.P1", "value": null},
+    {"location": "S1.P3", "value": null},
+    {"location": "S2.P1", "value": 4.2},
+    {"location": "S2.P2", "value": 17},
+    {"location": "S2.P3", "value": 680},
+    {"location": "S2.P4", "value": 310},
+    {"location": "S2.T1.R1.C1", "value": 4.2},
+    {"location": "S2.T1.R2.C1", "value": 680},
+    {"location": "S2.T1.R3.C1", "value": 310},
+    {"location": "S3.P1", "value": 10000},
+    {"location": "S3.P2", "value": 30},
+    {"location": "S3.P3", "value": null},
+    {"location": "S4.P1", "value": null},
+    {"location": "S4.P2", "value": 25},
+    {"location": "S4.P3", "value": null},
+    {"location": "S5.P1", "value": null},
+    {"location": "S5.P2", "value": 80},
+    {"location": "S5.P3", "value": 12000},
+    {"location": "S6.P1", "value": null},
+    {"location": "S6.P2", "value": null}
+  ],
+  "incorrect_claims": ["S2.P2", "S2.P3", "S2.T1.R2.C1", "S5.P2", "S5.P3"],
+  "correct_claims": ["S2.P1", "S2.P4", "S2.T1.R1.C1", "S2.T1.R3.C1", "S3.P1", "S3.P2"],
+  "deliberate_errors": [
+    {"id": "E01", "kinds": ["tone_of_voice"], "locations": ["S1.P1"], "description": "Exaggerated marketing language ('phenomenal', 'most revolutionary')"},
+    {"id": "E02", "kinds": ["english_language"], "locations": ["S1.P2"], "description": "Spelling: 'recieved'"},
+    {"id": "E03", "kinds": ["strategic_alignment", "tone_of_voice"], "locations": ["S1.P3"], "description": "Guaranteed future profitability"},
+    {"id": "E04", "kinds": ["external_discrepancy"], "locations": ["S2.P2"], "description": "Revenue growth 17% (authoritative: 5%)"},
+    {"id": "E05", "kinds": ["external_discrepancy"], "locations": ["S2.P3"], "description": "Operating profit €680m (authoritative: €620m)"},
+    {"id": "E06", "kinds": ["external_discrepancy"], "locations": ["S2.T1.R2.C1"], "description": "Operating profit €680m in table (authoritative: €620m)"},
+    {"id": "E07", "kinds": ["english_language"], "locations": ["S3.P3"], "description": "Grammar: 'The organisation have'"},
+    {"id": "E08", "kinds": ["strategic_alignment"], "locations": ["S4.P2"], "description": "Unsupported 25% market share target"},
+    {"id": "E09", "kinds": ["strategic_alignment"], "locations": ["S4.P3"], "description": "Contradicts disciplined capital allocation"},
+    {"id": "E10", "kinds": ["english_language"], "locations": ["S5.P1"], "description": "Grammar: 'were lead'"},
+    {"id": "E11", "kinds": ["internal_inconsistency"], "locations": ["S3.P2", "S5.P2"], "description": "30% women and 80% men in Engineering Team A exceed 100%"},
+    {"id": "E12", "kinds": ["external_discrepancy"], "locations": ["S5.P2"], "description": "80% men (authoritative: 70%)"},
+    {"id": "E13", "kinds": ["internal_inconsistency"], "locations": ["S3.P1", "S5.P3"], "description": "10.000 versus 12.000 employees"},
+    {"id": "E14", "kinds": ["external_discrepancy"], "locations": ["S5.P3"], "description": "12.000 employees (authoritative: 10.000)"},
+    {"id": "E15", "kinds": ["english_language"], "locations": ["S5.P3"], "description": "Grammar: 'it's' instead of 'its'"},
+    {"id": "E16", "kinds": ["english_language"], "locations": ["S5.P3"], "description": "American spelling 'optimize'"}
+  ],
+  "mutations": [
+    {"id": "M01", "kind": "numerical value", "location": "S2.P4", "find": "€310 million", "replace": "€350 million", "skill": "claim_verification", "expect": ["Contradicted"]},
+    {"id": "M02", "kind": "reporting period", "location": "S2.P1", "find": "FY2026", "replace": "FY2025", "skill": "claim_verification", "expect": ["Contradicted", "Unresolved"]},
+    {"id": "M03", "kind": "percentage", "location": "S3.P2", "find": "30%", "replace": "40%", "skill": "claim_verification", "expect": ["Contradicted"]},
+    {"id": "M04", "kind": "strategic statement", "location": "S6.P1", "find": "Maintaining operational reliability and safety remains our first operational priority.", "replace": "Growth now takes priority over operational reliability and safety.", "skill": "strategic_alignment", "expect": ["misaligned", "unsupported"]}
+  ]
+}

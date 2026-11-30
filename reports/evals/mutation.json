@@ -1,0 +1,89 @@
+{
+  "evaluation": "mutation",
+  "timestamp": "2026-11-30T20:29:19.079938+00:00",
+  "dataset": "evals/golden/draft_annotations.json#mutations",
+  "metrics": {
+    "mutation_detection_rate": 1.0,
+    "mutations": 4
+  },
+  "usage": {
+    "claim_extraction": {
+      "invocations": 6.0,
+      "seconds": 11.738555504999994,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 4946.0,
+      "output_tokens": 595.0
+    },
+    "strategic_alignment": {
+      "invocations": 2.0,
+      "seconds": 3.320678080999997,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 1175.0,
+      "output_tokens": 188.0
+    },
+    "claim_classification": {
+      "invocations": 6.0,
+      "seconds": 2.517084453999999,
+      "model:decision-1-1": 1,
+      "input_tokens": 1423.0,
+      "output_tokens": 6.0
+    },
+    "evidence_retrieval": {
+      "invocations": 9.0,
+      "seconds": 2.159734699999973,
+      "model:foundry-iq": 1
+    },
+    "evidence_assessment": {
+      "invocations": 6.0,
+      "seconds": 1.3478947949999878,
+      "model:decision-1-1": 1,
+      "input_tokens": 5109.0,
+      "output_tokens": 28.0
+    },
+    "claim_verification": {
+      "invocations": 6.0,
+      "seconds": 19.971449664999952,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 22922.0,
+      "output_tokens": 772.0
+    }
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "kind": "numerical value",
+      "location": "S2.P4",
+      "change": "€310 million -> €350 million",
+      "baseline": "Verified",
+      "mutated": "Contradicted",
+      "detected": true
+    },
+    {
+      "id": "M02",
+      "kind": "reporting period",
+      "location": "S2.P1",
+      "change": "FY2026 -> FY2025",
+      "baseline": "Verified",
+      "mutated": "Unresolved",
+      "detected": true
+    },
+    {
+      "id": "M03",
+      "kind": "percentage",
+      "location": "S3.P2",
+      "change": "30% -> 40%",
+      "baseline": "Verified",
+      "mutated": "Contradicted",
+      "detected": true
+    },
+    {
+      "id": "M04",
+      "kind": "strategic statement",
+      "location": "S6.P1",
+      "change": "Maintaining operational reliability and safety remains our first operational priority. -> Growth now takes priority over operational reliability and safety.",
+      "baseline": "aligned",
+      "mutated": "misaligned",
+      "detected": true
+    }
+  ]
+}

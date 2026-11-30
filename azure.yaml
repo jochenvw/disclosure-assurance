@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: disclosure-assurance
+infra:
+  provider: bicep
+  path: infra
+services:
+  skills:
+    project: ./function
+    language: python
+    host: function

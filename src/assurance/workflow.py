@@ -1,0 +1,244 @@
+"""Deterministic review workflow. Plain Python decides what runs, when, and when the review is complete.
+
+Stages: 1 parse, 2 extract+classify, 3 dispatch, 4 verify (queue worker), 5 verification gate,
+6 internal consistency, 7 strategy + tone, 8 language, 9 completion gate, 10 report.
+"""
+
+import asyncio
+import json
+import secrets
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+from . import claims as claim_skills
+from . import consistency, editorial, ledger, report, telemetry, verification
+from .config import settings
+from .documents import DRAFT_PATH, REFERENCE_PATH, SOURCE_METADATA, parse
+from .ledger import COMPLETED, FAILED, PENDING, RUNNING, TERMINAL
+
+EDITORIAL_STAGES = ["consistency", "strategy", "tone", "language"]
+EXECUTION_COMPLETE = "Review execution complete"
+
+
+def new_run_id() -> str:
+    return datetime.now(UTC).strftime("R%Y%m%d-%H%M%S-") + secrets.token_hex(2)
+
+
+def needs_verification(claim: dict) -> bool:
+    return "external_reference" in claim["verification_methods"]
+
+
+# ---------------------------------------------------------------- stage 4: queue worker
+
+async def handle(message, echo=print) -> None:
+    """Process one queue message. Idempotent: terminal claims are skipped; failures are retried by
+    the queue (visibility timeout) until MAX_ATTEMPTS, then moved to the poison queue and marked Failed."""
+    cfg, queue = settings(), ledger.queue()
+    body = json.loads(message.content)
+    run_id, claim_id = body["run_id"], body["claim_id"]
+    claim = ledger.claim(run_id, claim_id)
+    if claim.get("status") in TERMINAL:  # duplicate delivery
+        await asyncio.to_thread(queue.delete_message, message)
+        return
+    if message.dequeue_count > cfg.max_attempts:
+        ledger.save_claim(run_id, {"claim_id": claim_id, "status": FAILED, "verdict": verification.UNRESOLVED,
+                                   "termination_reason": "max_attempts_exceeded"})
+        await asyncio.to_thread(ledger.queue(ledger.POISON_QUEUE).send_message, message.content)
+        await asyncio.to_thread(queue.delete_message, message)
+        echo(f"[VERIFY] {claim_id} - FAILED (moved to poison queue)")
+        return
+    with telemetry.span("claim_verification", context=telemetry.context_from(body.get("trace", {})), **{
+            "review.run_id": run_id, "claim.id": claim_id, "gen_ai.agent.name": "claim-verifier",
+            "skill.name": "claim_verification", "skill.version": verification.VERIFICATION_VERSION,
+            "queue.dequeue_count": message.dequeue_count}) as span:
+        ledger.save_claim(run_id, {"claim_id": claim_id, "status": RUNNING, "attempt_count": message.dequeue_count,
+                                   "trace_id": telemetry.current_trace_id()})
+        result = await verification.verify(claim, echo=echo)
+        if result["termination_reason"] == "agent_error":  # infrastructure/model error: let the queue retry
+            span.set_attribute("error.type", "agent_error")
+            ledger.save_claim(run_id, {"claim_id": claim_id, "status": PENDING,
+                                       "verification_explanation": result["verification_explanation"]})
+            await asyncio.to_thread(queue.update_message, message, visibility_timeout=5)
+            echo(f"[VERIFY] {claim_id} - ERROR, will retry ({result['verification_explanation'][:80]})")
+            return
+        with telemetry.span("final_verdict", **{"claim.verdict": result["verdict"],
+                                                "verification.termination_reason": result["termination_reason"]}):
+            span.set_attribute("claim.verdict", result["verdict"])
+            span.set_attribute("verification.iterations", result["retrieval_iterations"])
+            ledger.save_claim(run_id, {**result, "status": COMPLETED, "trace_id": telemetry.current_trace_id(),
+                                       "model_deployment": f"{cfg.chat_deployment}+{cfg.decision_deployment}",
+                                       "skill_version": verification.VERIFICATION_VERSION})
+    await asyncio.to_thread(queue.delete_message, message)
+    echo(f"[VERIFY] {claim_id} - {result['verdict'].upper()} "
+         f"({result['retrieval_iterations']} iteration(s), {result['termination_reason']})")
+
+
+async def drain(concurrency: int = 4, echo=print) -> None:
+    """Local worker: receive until the queue is empty, processing up to `concurrency` claims at a time."""
+    queue = ledger.queue()
+    visibility = settings().max_claim_seconds + 60
+    while True:
+        batch = await asyncio.to_thread(
+            lambda: list(queue.receive_messages(max_messages=concurrency, visibility_timeout=visibility)))
+        if not batch:
+            # Messages scheduled for retry become visible again after a few seconds.
+            await asyncio.sleep(6)
+            batch = await asyncio.to_thread(
+                lambda: list(queue.receive_messages(max_messages=concurrency, visibility_timeout=visibility)))
+            if not batch:
+                return
+        await asyncio.gather(*(handle(m, echo) for m in batch))
+
+
+# ---------------------------------------------------------------- completion gate (deterministic)
+
+def completion_gate(claims: list[dict], stages: dict) -> dict:
+    """Reconcile expected work against completed work. No model is involved."""
+    expected = [c for c in claims if needs_verification(c)]
+    status = lambda s: [c["claim_id"] for c in expected if c.get("status") == s]  # noqa: E731
+    outstanding = [c["claim_id"] for c in expected if c.get("status") not in TERMINAL]
+    verdicts = {v: [c["claim_id"] for c in expected if c.get("verdict") == v]
+                for v in (verification.VERIFIED, verification.CONTRADICTED, verification.UNRESOLVED)}
+    missing_stages = [s for s in EDITORIAL_STAGES if stages.get(s) != COMPLETED]
+    complete = not outstanding and not status(FAILED) and not missing_stages
+    return {
+        "execution_status": EXECUTION_COMPLETE if complete else "Review execution failed or incomplete",
+        "expected_verification_tasks": len(expected),
+        "completed_verification_tasks": len(status(COMPLETED)),
+        "failed_verification_tasks": status(FAILED),
+        "outstanding_verification_tasks": outstanding,
+        "claims_verified": verdicts[verification.VERIFIED],
+        "claims_contradicted": verdicts[verification.CONTRADICTED],
+        "claims_unresolved": verdicts[verification.UNRESOLVED],
+        "claims_not_applicable": len([c for c in claims if not needs_verification(c)]),
+        "stages": {s: stages.get(s, "Not run") for s in EDITORIAL_STAGES},
+        "coverage": round(len(status(COMPLETED)) / len(expected), 3) if expected else 1.0,
+        # The engine never approves a disclosure for publication.
+        "human_review_required": True,
+    }
+
+
+# ---------------------------------------------------------------- findings
+
+def _findings(kind: str, prefix: str, items: list[dict], version: str) -> list[dict]:
+    return [{"finding_id": f"{prefix}-{i:02d}", "kind": kind, "skill_version": version, **item}
+            for i, item in enumerate(items, start=1)]
+
+
+# ---------------------------------------------------------------- the workflow
+
+async def review(draft: Path = DRAFT_PATH, run_id: str | None = None, concurrency: int = 4, echo=print) -> dict:
+    """Run (or resume, when run_id exists) a complete review. Returns the report dictionary."""
+    telemetry.setup()
+    resume = run_id is not None
+    run_id = run_id or new_run_id()
+    started = time.perf_counter()
+    with telemetry.span("document_review_run", **{"review.run_id": run_id}):
+        # 1. Register and parse
+        with telemetry.span("document_parsing", **{"review.run_id": run_id}):
+            document, reference = parse(draft), parse(REFERENCE_PATH)
+        reference_version = SOURCE_METADATA[REFERENCE_PATH.name]["document_version"]
+        if not resume:
+            ledger.save_run(run_id, document_id=document.document_id, document_title=document.title,
+                            document_sha256=document.sha256, reference_id=reference.document_id,
+                            reference_version=reference_version, started_at=ledger.now(),
+                            trace_id=telemetry.current_trace_id(), status=RUNNING)
+        echo(f"[REVIEW] {run_id}: draft '{document.title}' received ({len(document.sections)} sections)")
+
+        # 2. Extract and classify claims (skipped on resume: the ledger already holds them)
+        if not resume:
+            records = await claim_skills.extract_claims(
+                document, run_id, SOURCE_METADATA.get(draft.name, {}).get("reporting_period"))
+            for record in records:
+                status = PENDING if needs_verification(record) else COMPLETED
+                verdict = None if needs_verification(record) else verification.NOT_APPLICABLE
+                ledger.save_claim(run_id, {**record, "status": status, "verdict": verdict, "attempt_count": 0,
+                                           "created_at": ledger.now()})
+            unexplained = [vars(o) for o in claim_skills.unexplained_numbers(document, records)]
+            for f in _findings("unexplained_number", "NUM", unexplained, claim_skills.EXTRACTION_VERSION):
+                ledger.save_finding(run_id, f)
+            ledger.save_run(run_id, claim_count=len(records), unexplained_numbers=unexplained,
+                            expected_verification_tasks=[r["claim_id"] for r in records if needs_verification(r)])
+            echo(f"[EXTRACT] {len(records)} claims extracted and classified; "
+                 f"{len(unexplained)} unexplained numerical occurrence(s)")
+
+        # 3. Dispatch: everything the ledger says still needs doing
+        with telemetry.span("claim_dispatch", **{"review.run_id": run_id}) as span:
+            todo = [c for c in ledger.claims(run_id) if needs_verification(c) and c.get("status") not in TERMINAL]
+            for c in todo:
+                ledger.enqueue(run_id, c["claim_id"], telemetry.carrier())
+            span.set_attribute("dispatch.count", len(todo))
+        echo(f"[QUEUE] {len(todo)} verification tasks dispatched")
+
+        # 4. Execute verification tasks
+        await drain(concurrency, echo)
+
+        # 5. Every verification task must be terminal; recover what the queue lost, once
+        with telemetry.span("verification_gate", **{"review.run_id": run_id}):
+            lost = [c for c in ledger.claims(run_id) if needs_verification(c) and c.get("status") not in TERMINAL]
+            if lost:
+                echo(f"[GATE] {len(lost)} task(s) not terminal; re-dispatching once")
+                for c in lost:
+                    ledger.enqueue(run_id, c["claim_id"], telemetry.carrier())
+                await drain(concurrency, echo)
+                for c in ledger.claims(run_id):
+                    if needs_verification(c) and c.get("status") not in TERMINAL:
+                        ledger.save_claim(run_id, {"claim_id": c["claim_id"], "status": FAILED,
+                                                   "termination_reason": "not_processed"})
+        claims = ledger.claims(run_id)
+        echo("[GATE] External verification tasks accounted for")
+
+        # 6-8. Internal consistency, strategy and tone, language. Each stage's outcome is recorded.
+        stages, findings = dict(ledger.get_run(run_id).get("stages") or {}), []
+        planned = [
+            ("consistency", "[CONSISTENCY] Internal consistency review", lambda: consistency.review(claims)),
+            ("strategy", "[STRATEGY] Strategic alignment review",
+             lambda: editorial.run("strategy", document, reference, reference_version)),
+            ("tone", "[TONE] Tone of voice review", lambda: editorial.run("tone", document, reference, reference_version)),
+            ("language", "[LANGUAGE] English language review", lambda: editorial.run("language", document, reference, reference_version)),
+        ]
+        for stage, label, run in planned:
+            try:
+                output = await run()
+            except Exception as exc:
+                stages[stage] = FAILED
+                echo(f"{label}: FAILED ({type(exc).__name__}: {exc})")
+                continue
+            if stage == "consistency":
+                relations, items = output
+                ledger.save_run(run_id, relations=relations)
+                new = _findings("internal_inconsistency", "INT", items, consistency.CONSISTENCY_VERSION)
+            elif stage == "strategy":
+                new = _findings("strategic_alignment", "STR",
+                                [a for a in output if a["classification"] in editorial.FLAGGED], editorial.STRATEGY_VERSION)
+            elif stage == "tone":
+                new = _findings("tone_of_voice", "TON", output, editorial.TONE_VERSION)
+            else:
+                new = _findings("english_language", "LNG", output, editorial.LANGUAGE_VERSION)
+            for f in new:
+                ledger.save_finding(run_id, f)
+            findings += new
+            stages[stage] = COMPLETED
+            echo(f"{label}: {len(new)} finding(s)")
+        ledger.save_run(run_id, stages=stages)
+
+        # 9. Completion gate
+        with telemetry.span("completion_reconciliation", **{"review.run_id": run_id}) as span:
+            gate = completion_gate(claims, stages)
+            span.set_attribute("review.execution_status", gate["execution_status"])
+            span.set_attribute("review.coverage", gate["coverage"])
+        ledger.save_run(run_id, status=COMPLETED if gate["execution_status"] == EXECUTION_COMPLETE else FAILED,
+                        gate=gate, completed_at=ledger.now(), duration_seconds=round(time.perf_counter() - started, 1),
+                        usage={k: dict(v) for k, v in telemetry.USAGE.items()})
+        echo(f"[COMPLETE] {gate['execution_status']} - verified {len(gate['claims_verified'])}, "
+             f"contradicted {len(gate['claims_contradicted'])}, unresolved {len(gate['claims_unresolved'])}, "
+             f"failed {len(gate['failed_verification_tasks'])}")
+
+        # 10. Report
+        with telemetry.span("report_generation", **{"review.run_id": run_id}):
+            result = report.build(run_id)
+            paths = report.write(result)
+        echo(f"[REPORT] {paths[0]} and {paths[1].name}")
+    telemetry.shutdown()
+    return result

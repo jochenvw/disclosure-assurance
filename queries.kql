@@ -1,0 +1,80 @@
+// Kusto queries for the Log Analytics workspace behind Application Insights (log-<token>).
+// Custom spans land in AppDependencies; their attributes are in Properties.
+// Each block is self-contained: put the cursor in it and Run. Replace the run id with one from `uv run assurance runs`.
+
+// 1. Review duration by stage
+let run = "R20261130-202803-5de1";
+let op = toscalar(AppDependencies | where Name == "document_review_run" and Properties["review.run_id"] == run | take 1 | project OperationId);
+AppDependencies
+| where OperationId == op
+| where Name in ("document_review_run", "document_parsing", "claim_extraction", "claim_classification", "claim_dispatch",
+                 "verification_gate", "relationship_discovery", "constraint_verification", "strategic_alignment",
+                 "tone_of_voice", "english_language", "completion_reconciliation", "report_generation")
+| summarize seconds = round(sum(DurationMs) / 1000, 1) by Name
+| order by seconds desc
+
+// 2. Claim verification latency (queue consumer spans link back to the run via trace propagation)
+let run = "R20261130-202803-5de1";
+AppDependencies
+| where Name == "claim_verification" and Properties["review.run_id"] == run
+| project claim = tostring(Properties["claim.id"]), seconds = round(DurationMs / 1000, 1),
+          verdict = tostring(Properties["claim.verdict"]), iterations = toint(Properties["verification.iterations"]),
+          attempt = toint(Properties["queue.dequeue_count"])
+| order by seconds desc
+
+// 3. Retrieval iterations per claim
+let run = "R20261130-202803-5de1";
+AppDependencies
+| where Name == "claim_verification" and Properties["review.run_id"] == run
+| summarize claims = count() by iterations = toint(Properties["verification.iterations"])
+| order by iterations asc
+
+// 4. Unresolved and failed claims, with termination reason
+let run = "R20261130-202803-5de1";
+AppDependencies
+| where Name == "final_verdict"
+| join kind=inner (AppDependencies | where Name == "claim_verification" and Properties["review.run_id"] == run
+                   | project ParentId = Id, claim = tostring(Properties["claim.id"])) on ParentId
+| where Properties["claim.verdict"] == "Unresolved" or Success == false
+| project claim, verdict = tostring(Properties["claim.verdict"]),
+          reason = tostring(Properties["verification.termination_reason"])
+
+// 5. Model consumption by skill. Agent Framework "chat" spans carry gen_ai.* usage; their skill is the parent span
+//    (skill.<name> or invoke_agent claim-verifier). Decision spans report input tokens only.
+let calls = AppDependencies
+| where TimeGenerated > ago(1d) and (Name startswith "chat " or Name == "decision_model");
+calls
+| join kind=leftouter (AppDependencies | where TimeGenerated > ago(1d) | project ParentId = Id, parent = Name,
+                       parent_skill = tostring(Properties["skill.name"])) on ParentId
+| extend skill = coalesce(tostring(Properties["skill.name"]), parent_skill, parent),
+         model = tostring(coalesce(Properties["gen_ai.request.model"], Properties["gen_ai.response.model"])),
+         input = tolong(Properties["gen_ai.usage.input_tokens"]), output = tolong(Properties["gen_ai.usage.output_tokens"])
+| summarize calls = count(), input_tokens = sum(input), output_tokens = sum(output), seconds = round(sum(DurationMs) / 1000, 1)
+          by skill, model
+| order by calls desc
+
+// 6. Decision model outcome distribution (choices as labels; yes/no questions bucketed at p = 0.5)
+AppDependencies
+| where TimeGenerated > ago(1d) and Name == "decision_model"
+| mv-expand kv = bag_keys(Properties) to typeof(string)
+| where kv startswith "decision."
+| extend value = tostring(Properties[kv]), question = replace_regex(kv, @"_\d+$", "_i")
+| extend outcome = iff(isnull(todouble(value)), value, iff(todouble(value) >= 0.5, "yes", "no"))
+| summarize count() by skill = tostring(Properties["skill.name"]), question, outcome
+| order by skill, question, count_ desc
+
+// 7. Retrieval and verification errors and retries (managed-identity endpoint probes excluded)
+AppDependencies
+| where TimeGenerated > ago(1d) and not(Name startswith "GET /metadata")
+| where Success == false or isnotempty(Properties["error.type"]) or toint(Properties["queue.dequeue_count"]) > 1
+| project TimeGenerated, Name, claim = tostring(Properties["claim.id"]), error = tostring(Properties["error.type"]),
+          attempt = toint(Properties["queue.dequeue_count"]), ResultCode, OperationId
+| order by TimeGenerated desc
+
+// 8. Evaluation results (one span per `assurance eval <skill>`)
+AppDependencies
+| where Name == "evaluation"
+| project TimeGenerated, evaluation = tostring(Properties["evaluation.name"]), version = tostring(Properties["skill.version"]),
+          metrics = parse_json(tostring(Properties["evaluation.metrics"])), seconds = round(DurationMs / 1000, 1)
+| summarize arg_max(TimeGenerated, *) by evaluation
+| order by evaluation asc
