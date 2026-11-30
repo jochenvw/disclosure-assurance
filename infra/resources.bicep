@@ -8,7 +8,6 @@ param chatModel string
 param chatModelVersion string
 param chatSku string
 param chatCapacity int
-param deployerIp string
 
 var tags = { demo: 'disclosure-assurance' }
 
@@ -32,59 +31,17 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
 resource storage 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: 'st${token}'
   location: location
-  tags: tags
+  // SecurityControl=Ignore exempts this demo account from the tenant policy that forces public access off.
+  tags: union(tags, { SecurityControl: 'Ignore' })
   kind: 'StorageV2'
   sku: { name: 'Standard_LRS' }
   properties: {
     allowSharedKeyAccess: false
     allowBlobPublicAccess: false
     minimumTlsVersion: 'TLS1_2'
-    // Public access only through the network security perimeter below.
-    publicNetworkAccess: 'SecuredByPerimeter'
+    publicNetworkAccess: 'Enabled'
+    networkAcls: { defaultAction: 'Allow' }
   }
-}
-
-// Network security perimeter: storage accepts traffic from the deployer's IP and from managed
-// identities in this subscription (Search indexer, Function). Required where policy forbids public storage.
-resource perimeter 'Microsoft.Network/networkSecurityPerimeters@2024-07-01' = {
-  name: 'nsp-${token}'
-  location: location
-  tags: tags
-  properties: {}
-}
-
-resource perimeterProfile 'Microsoft.Network/networkSecurityPerimeters/profiles@2024-07-01' = {
-  parent: perimeter
-  name: 'default'
-  location: location
-  properties: {}
-}
-
-resource allowDeployer 'Microsoft.Network/networkSecurityPerimeters/profiles/accessRules@2024-07-01' = {
-  parent: perimeterProfile
-  name: 'allow-deployer'
-  location: location
-  properties: { direction: 'Inbound', addressPrefixes: ['${deployerIp}/32'] }
-}
-
-resource allowSubscription 'Microsoft.Network/networkSecurityPerimeters/profiles/accessRules@2024-07-01' = {
-  parent: perimeterProfile
-  name: 'allow-subscription'
-  location: location
-  properties: { direction: 'Inbound', subscriptions: [{ id: subscription().id }] }
-  dependsOn: [allowDeployer]
-}
-
-resource storageAssociation 'Microsoft.Network/networkSecurityPerimeters/resourceAssociations@2024-07-01' = {
-  parent: perimeter
-  name: 'storage'
-  location: location
-  properties: {
-    privateLinkResource: { id: storage.id }
-    profile: { id: perimeterProfile.id }
-    accessMode: 'Enforced'
-  }
-  dependsOn: [allowSubscription]
 }
 
 resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2024-01-01' = {

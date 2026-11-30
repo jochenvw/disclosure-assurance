@@ -79,7 +79,7 @@ Golden annotations never enter a model context. Results go to `reports/evals/*.j
 
 - Entra ID everywhere: storage shared keys disabled, Foundry local auth disabled, Search RBAC. Code uses `DefaultAzureCredential`; the indexer and Function use managed identities.
 - Least-privilege data-plane roles for the deployer, the Search identity and the Function identity.
-- Storage sits in a Network Security Perimeter (enforced) that admits the deployer IP and the subscription's managed identities, because policy forbids public network access.
+- Storage has public network access, exempted from tenant policy by the tag `SecurityControl: Ignore`. Shared keys are disabled, so every call needs Entra ID + RBAC.
 - **Exception:** Search calls the Web API skill with a Function key, which is read at setup and never stored in the repo.
 
 ## 8. Changes for a high-classification enterprise environment

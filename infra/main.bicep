@@ -16,9 +16,6 @@ param chatModelVersion string = '2026-03-17'
 param chatSku string = 'DataZoneStandard'
 param chatCapacity int = 200
 
-@description('Public IP of the machine running the demo CLI; allowed through the storage network perimeter.')
-param deployerIp string
-
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: 'rg-${environmentName}'
   location: location
@@ -36,7 +33,6 @@ module resources 'resources.bicep' = {
     chatModelVersion: chatModelVersion
     chatSku: chatSku
     chatCapacity: chatCapacity
-    deployerIp: deployerIp
   }
 }
 

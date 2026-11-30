@@ -24,13 +24,12 @@ All data is synthetic (fictional Northstar Energy). This is a demo, not producti
 ```pwsh
 az login; azd auth login
 azd env new disclosure-assurance
-azd env set DEPLOYER_IP (Invoke-RestMethod https://api.ipify.org)  # IP admitted by the storage perimeter
 azd up                       # infra (Bicep) + metadata-enrichment Function
 uv sync
 uv run assurance check       # tools, login, env values, Table, Search, Decision
 ```
 
-**Network note.** Tenant policy may force Storage public access off. The template therefore puts Storage in a Network Security Perimeter that admits `DEPLOYER_IP` and the subscription's managed identities. A corporate VPN that routes Azure traffic privately hides your public IP, and Storage calls fail with 403. In that case, either disconnect the VPN or run the same commands from Azure compute with a managed identity. The measured results below were produced from Azure Container Instances.
+**Network note.** Storage allows public network access. Requests still need Entra ID and RBAC because shared keys are disabled. The account carries the tag `SecurityControl: Ignore`, which exempts this demo from the tenant policy that would otherwise force public access off.
 
 ## 3. Commands
 

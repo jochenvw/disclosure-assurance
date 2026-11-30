@@ -34,12 +34,11 @@
 
 | # | Limitation | Effect | Handling |
 |---|---|---|---|
-| 1 | Tenant policy forces `publicNetworkAccess: Disabled` on Storage and Key Vault | Data plane unreachable from a laptop | Network Security Perimeter (enforced) with an inbound rule for `DEPLOYER_IP` and one for the subscription's managed identities |
-| 2 | A corporate VPN that routes Azure prefixes privately makes Storage see a private source IP | No IP rule can admit the laptop | Disconnect the VPN, or run the CLI from Azure compute with a managed identity (used for the measured runs: Azure Container Instances + user-assigned identity) |
-| 3 | Search → Function authentication uses a Function key | Only key-based secret in the system | Read at ingestion setup from ARM, never stored; enterprise fix in `architecture.md` §8 |
-| 4 | Raising Decision capacity updated ARM, but the data plane kept enforcing the old limit (429s) | Throttling | Delete and recreate the deployment after a capacity change |
-| 5 | Models echo location brackets (`[S4.P2]`) and mis-copy long search keys | Findings or evidence silently dropped | Locations normalised in code; agent evidence uses short ids (`E1`, `E2`, …) |
-| 6 | Decision deployment names cannot contain "microsoft" | `azd up` failure | Deployment named `decision-1-1` |
+| 1 | Tenant policy forces `publicNetworkAccess: Disabled` on Storage | Data plane unreachable from a laptop, including over a corporate VPN | The tag `SecurityControl: Ignore` exempts the demo account. Access is still Entra ID only (shared keys disabled). Before the tag, a Network Security Perimeter was tried; the VPN hid the client IP, so it could not admit the laptop |
+| 2 | Search → Function authentication uses a Function key | Only key-based secret in the system | Read at ingestion setup from ARM, never stored; enterprise fix in `architecture.md` §8 |
+| 3 | Raising Decision capacity updated ARM, but the data plane kept enforcing the old limit (429s) | Throttling | Delete and recreate the deployment after a capacity change |
+| 4 | Models echo location brackets (`[S4.P2]`) and mis-copy long search keys | Findings or evidence silently dropped | Locations normalised in code; agent evidence uses short ids (`E1`, `E2`, …) |
+| 5 | Decision deployment names cannot contain "microsoft" | `azd up` failure | Deployment named `decision-1-1` |
 
 ## 4. Canonical documentation
 
@@ -51,7 +50,6 @@
 - GenAI Prompt skill: https://learn.microsoft.com/azure/search/cognitive-search-skill-genai-prompt
 - Index projections: https://learn.microsoft.com/azure/search/index-projections-concept-intro
 - Scoring profiles: https://learn.microsoft.com/azure/search/index-add-scoring-profiles
-- Network Security Perimeter: https://learn.microsoft.com/azure/private-link/network-security-perimeter-concepts
 - Azure Monitor OpenTelemetry (Python): https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable?tabs=python
 - Flex Consumption: https://learn.microsoft.com/azure/azure-functions/flex-consumption-plan
 - Azure Developer CLI: https://learn.microsoft.com/azure/developer/azure-developer-cli/
