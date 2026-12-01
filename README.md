@@ -1,5 +1,18 @@
 # Disclosure assurance engine (demonstration)
 
+```text
+    ____  _           __                              ___
+   / __ \(_)_________/ /___  _______  __________     /   |  ____________  ___________ _____  ________
+  / / / / / ___/ ___/ / __ \/ ___/ / / / ___/ _ \   / /| | / ___/ ___/ / / / ___/ __ `/ __ \/ ___/ _ \
+ / /_/ / (__  ) /__/ / /_/ (__  ) /_/ / /  /  __/  / ___ |(__  |__  ) /_/ / /  / /_/ / / / / /__/  __/
+/_____/_/____/\___/_/\____/____/\__,_/_/   \___/  /_/  |_/____/____/\__,_/_/   \__,_/_/ /_/\___/\___/
+
+draft.docx ─────┐
+                ├─► claims ─► [ agent ⇄ Foundry IQ ⇄ Decision ] ─► verdicts ─┐
+reference.docx ─┘     │                                                      ├─► gate ─► report.md/json
+                      └─► consistency · strategy · tone · language ──────────┘
+```
+
 A minimal Azure-native engine that reviews a draft financial disclosure against an approved master reference. It extracts claims, verifies each one with an isolated, bounded agent, checks internal consistency, strategy, tone and English, and proves that every mandatory task ran.
 
 **Central message.** The point is not that a powerful model can review a document. Decomposing the review gives a system whose context, execution, quality and failure modes can each be controlled and measured.
