@@ -1,4 +1,6 @@
 // Kusto queries for the Log Analytics workspace behind Application Insights (log-<token>).
+// Run them in the workspace (log-<token> -> Logs), NOT in Application Insights -> Logs:
+// that blade uses the classic schema (dependencies, traces, customDimensions, timestamp).
 // Custom spans land in AppDependencies; their attributes are in Properties.
 // Each block is self-contained: put the cursor in it and Run. Replace the run id with one from `uv run assurance runs`.
 

@@ -19,7 +19,7 @@ A minimal Azure-native engine that reviews a draft financial disclosure against 
 
 - How it works: [architecture.md](architecture.md)
 - What was chosen and why, GA/preview status and limitations: [technology-decisions.md](technology-decisions.md)
-- KQL for traces and metrics: [queries.kql](queries.kql)
+- KQL for traces and metrics: [queries.kql](queries.kql). Run it in the **Log Analytics workspace** (`log-<token>` → Logs), not in Application Insights → Logs. Application Insights uses the classic schema (`dependencies`, `customDimensions`), where `AppDependencies` does not exist.
 
 All data is synthetic (fictional Northstar Energy). This is a demo, not production-ready, and it makes no security-readiness claim.
 
@@ -84,7 +84,7 @@ Settings (environment or `.azure/<env>/.env`): `REFERENCE_SEARCH_INDEX` (`norths
 | 6:00 | 9. Consistency | `[CONSISTENCY]` | Reads the draft index only, never the reference: 30% women + 80% men > 100%, 10.000 vs 12.000 employees, checked in code |
 | 6:45 | 10. Strategy and language | `[STRATEGY]`, `[TONE]`, `[LANGUAGE]` | Each section reviewed in its own context. Number-changing "corrections" are rejected |
 | 7:30 | 11. Report | `reports/<run>.md` (and `.json`) | Every finding has an id, a location and evidence with document version. The preparation record and pinned reference versions are in the report. The gate says "Review execution complete" only if every task is accounted for |
-| 8:30 | 12. Trace | App Insights → Transaction search → `document_review_run`; `queries.kql` 9–13 | One trace from preparation to report. Every `search_request` records purpose, index, ids and versions: query 10 shows zero cross-index retrievals |
+| 8:30 | 12. Trace | App Insights → Transaction search → `document_review_run`; Log Analytics workspace → Logs → `queries.kql` 9–13 | One trace from preparation to report. Every `search_request` records purpose, index, ids and versions: query 10 shows zero cross-index retrievals |
 | 9:15 | 13. Evaluations | `reports/evals/isolation.json`, `reports/evals/*.json` | Isolation and lifecycle are tested, not assumed; each skill is measured separately |
 
 ## 5. Measured results
