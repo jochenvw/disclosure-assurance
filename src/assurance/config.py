@@ -36,7 +36,6 @@ class Settings:
     function_app: str
     resource_group: str
     appinsights_connection_string: str
-    log_analytics_workspace_id: str
     retrieval_backend: str
     reference_search_index: str
     draft_search_index: str
@@ -75,7 +74,6 @@ def settings() -> Settings:
         function_app=get("FUNCTION_APP"),
         resource_group=get("AZURE_RESOURCE_GROUP"),
         appinsights_connection_string=get("APPLICATIONINSIGHTS_CONNECTION_STRING"),
-        log_analytics_workspace_id=get("LOG_ANALYTICS_WORKSPACE_ID"),
         retrieval_backend=get("RETRIEVAL_BACKEND", "foundry-iq"),
         reference_search_index=get("REFERENCE_SEARCH_INDEX", "northstar-reference"),
         draft_search_index=get("DRAFT_SEARCH_INDEX", "northstar-draft"),

@@ -13,7 +13,7 @@ Plain REST against API version 2026-10-01 so the definitions are readable as JSO
 
 import asyncio
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from functools import cache
 
 import httpx
@@ -447,9 +447,6 @@ class Evidence:
     @property
     def location(self) -> str:
         return f"{self.document_id} v{self.document_version} / {self.section}"
-
-    def to_dict(self) -> dict:
-        return asdict(self) | {"location": self.location}
 
 
 def _evidence(doc: dict, score: float) -> Evidence:

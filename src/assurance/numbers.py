@@ -42,15 +42,6 @@ def normalise(value: float, unit: str | None) -> Quantity:
     return Quantity(value * scale, dimension)
 
 
-def parse_quantity(text: str) -> Quantity | None:
-    """'€4,2 billion' -> Quantity(4.2e9, 'EUR'); '30%' -> Quantity(30, 'percent')."""
-    match = re.search(r"(€)?\s*(\d[\d.,]*)\s*(%|billion|million|thousand|bn)?", text)
-    if not match:
-        return None
-    currency, number, unit = match.groups()
-    return normalise(parse_number(number), f"{'EUR ' if currency else ''}{unit or ''}")
-
-
 def percent_change(old: float, new: float) -> float:
     return (new - old) / old * 100
 
