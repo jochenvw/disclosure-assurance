@@ -51,21 +51,23 @@ uv run assurance check       # tools, login, env values, Table, Search, Decision
 | Check prerequisites | `uv run assurance check` |
 | Provision infrastructure / deploy components | `azd provision` / `azd deploy` (`azd up` does both) |
 | Generate the synthetic documents | `uv run assurance generate-docs` |
-| Upload reference material, build and run the indexer | `uv run assurance ingest` |
-| Inspect enriched search documents | `uv run assurance inspect-index` |
+| Define both pipelines; ingest the reference only if it changed | `uv run assurance ingest` |
+| Full reset: delete and rebuild both indexes (never the default) | `uv run assurance reset --yes` |
+| Inspect enriched search documents | `uv run assurance inspect-index --scope reference\|draft\|both` |
 | Compare retrieval backends | `uv run assurance compare-retrieval "operating profit FY2026"` |
-| Start a review | `uv run assurance review` (resume with `--resume RUN_ID`) |
+| Start a review (preparation gate, then review) | `uv run assurance review [--draft PATH]` (resume with `--resume RUN_ID`) |
 | Inspect runs and claim status | `uv run assurance runs`, `uv run assurance claims RUN_ID` |
 | Run one skill on a golden case | `uv run assurance skill claim_verification --case CL02` |
 | Evaluate one skill | `uv run assurance eval claim_extraction` |
-| Run all evaluations (13 skills, end to end, mutation) | `uv run assurance eval all` |
+| Retrieval isolation and index lifecycle scenarios A–H | `uv run assurance eval isolation` |
+| Run all evaluations (13 skills, end to end, mutation, isolation) | `uv run assurance eval all` |
 | Complete demonstration | `uv run assurance demo` (generate, ingest, inspect, review) |
 | Offline tests (no Azure) | `uv run pytest` |
 | Clean up | `azd down --purge` |
 
 Skill names: `metadata_classification`, `claim_extraction`, `claim_classification`, `evidence_retrieval`, `evidence_relevance`, `evidence_sufficiency`, `loop_decision`, `claim_verification`, `relationship_discovery`, `internal_consistency`, `strategic_alignment`, `tone_of_voice`, `english_language`.
 
-Settings (environment or `.azure/<env>/.env`): `RETRIEVAL_BACKEND` (`foundry-iq` | `search`), `MAX_RETRIEVAL_ITERATIONS` (3), `MAX_CLAIM_SECONDS` (180), `MAX_ATTEMPTS` (3), `ENABLE_SENSITIVE_TELEMETRY` (false).
+Settings (environment or `.azure/<env>/.env`): `REFERENCE_SEARCH_INDEX` (`northstar-reference`), `DRAFT_SEARCH_INDEX` (`northstar-draft`), `RETRIEVAL_BACKEND` (`foundry-iq` | `search`), `MAX_RETRIEVAL_ITERATIONS` (3), `MAX_CLAIM_SECONDS` (180), `MAX_ATTEMPTS` (3), `ENABLE_SENSITIVE_TELEMETRY` (false).
 
 ## 4. Ten-minute demonstration
 
@@ -73,37 +75,55 @@ Settings (environment or `.azure/<env>/.env`): `RETRIEVAL_BACKEND` (`foundry-iq`
 |---|---|---|---|
 | 0:00 | 1. Reference | Open `data/reference/northstar-master-reference-fy2026.docx` | The approved v3.0 source of truth: figures, workforce, strategy, writing rules |
 | 0:45 | 2. Draft | Open `data/drafts/northstar-annual-disclosure-fy2026-draft.docx` | It reads well, but contains 16 deliberate errors (`evals/golden/draft_annotations.json`) |
-| 1:30 | 3. Ingestion | `uv run assurance ingest`, then `inspect-index`; Portal → Search → indexer, skillset | Indexer + Function skill + Decision assign category and entity once, at ingestion. Trusted metadata comes from the source, not a model. Draft chunks are `non_authoritative` |
-| 3:00 | 4. Claims | `uv run assurance review`; Portal → Storage → Tables → `claims` | Atomic, classified claims with stable locations, persisted before any verification |
-| 3:30 | 5. Queue | Console `[QUEUE]` line; Storage → Queues → `claim-verification` | One task per verifiable claim. Code decides what runs |
-| 4:00 | 6. Verification | `[VERIFY]` lines | A fresh agent per claim, authoritative sources only, bounded by iterations, time and attempts |
-| 5:00 | 7. Decision loop | `RETRIEVING MORE EVIDENCE` lines; `claims RUN_ID`; `retrieval_trail` in the JSON report | Decision chooses retrieve more / sufficient / exhausted. Exhaustion means *Unresolved*, never *Verified* |
-| 6:00 | 8. Consistency | `[CONSISTENCY]` | Independent of the reference: 30% women + 80% men > 100%, 10.000 vs 12.000 employees, checked in code |
-| 6:45 | 9. Strategy and language | `[STRATEGY]`, `[TONE]`, `[LANGUAGE]` | Each section reviewed in its own context. Number-changing "corrections" are rejected |
-| 7:30 | 10. Report | `reports/<run>.md` (and `.json`) | Every finding has an id, a location and evidence. The gate says "Review execution complete" only if every task is accounted for |
-| 8:30 | 11. Trace | App Insights → Transaction search → `document_review_run`; Foundry → Tracing; `queries.kql` | One trace from parsing to report, including each agent, search and Decision call |
-| 9:15 | 12. Evaluations | `reports/evals/*.json`, `uv run assurance eval claim_verification` | Each skill is measured separately, so a regression points to one component |
+| 1:30 | 3. Ingestion | `uv run assurance ingest` (twice: second run reuses the index), then `inspect-index`; Portal → Search → two indexes, two indexers | Source of truth and subject of verification live in separate indexes. Decision assigns category and entity once, at ingestion. Unchanged reference material is not re-ingested |
+| 2:30 | 4. Preparation gate | `uv run assurance review`: `[PREPARE]` lines; `inspect-index --scope draft` | No review starts until code has proven both indexes ready: reference versions pinned, draft index holds this run only |
+| 3:00 | 5. Claims | Portal → Storage → Tables → `claims` | Atomic, classified claims with stable locations, persisted before any verification |
+| 3:30 | 6. Queue | Console `[QUEUE]` line; Storage → Queues → `claim-verification` | One task per verifiable claim. Code decides what runs |
+| 4:00 | 7. Verification | `[VERIFY]` lines | A fresh agent per claim. Its only search tool reads the reference index; it has no way to name another. Bounded by iterations, time and attempts |
+| 5:00 | 8. Decision loop | `RETRIEVING MORE EVIDENCE` lines; `claims RUN_ID`; `retrieval_trail` in the JSON report | Decision chooses retrieve more / sufficient / exhausted. Exhaustion means *Unresolved*, never *Verified* |
+| 6:00 | 9. Consistency | `[CONSISTENCY]` | Reads the draft index only, never the reference: 30% women + 80% men > 100%, 10.000 vs 12.000 employees, checked in code |
+| 6:45 | 10. Strategy and language | `[STRATEGY]`, `[TONE]`, `[LANGUAGE]` | Each section reviewed in its own context. Number-changing "corrections" are rejected |
+| 7:30 | 11. Report | `reports/<run>.md` (and `.json`) | Every finding has an id, a location and evidence with document version. The preparation record and pinned reference versions are in the report. The gate says "Review execution complete" only if every task is accounted for |
+| 8:30 | 12. Trace | App Insights → Transaction search → `document_review_run`; `queries.kql` 9–13 | One trace from preparation to report. Every `search_request` records purpose, index, ids and versions: query 10 shows zero cross-index retrievals |
+| 9:15 | 13. Evaluations | `reports/evals/isolation.json`, `reports/evals/*.json` | Isolation and lifecycle are tested, not assumed; each skill is measured separately |
 
 ## 5. Measured results
 
 Results come from real runs on Azure (Sweden Central). Each run writes its result to `reports/evals/<name>.json`; the latest results also appear in every review report.
 
-Run `R20261130-202803-5de1` (report: `reports/R20261130-202803-5de1.md`), Foundry IQ backend. Interpretation and lessons: `findings.md`.
+Two runs, both in-region with a managed identity and the Foundry IQ backend: the single-index baseline `R20261130-202803-5de1` and the two-index run `R20261201-093708-dd90` (reports in `reports/`). Interpretation and lessons: `findings.md` (§6 for the two-index change).
 
 **End to end** (`eval end-to-end`, scored against `draft_annotations.json`)
 
+| Metric | Baseline (one index) | Two indexes |
+|---|---|---|
+| Deliberate errors detected | 16 / 16 | 16 / 16 |
+| False acceptance (incorrect claim marked Verified) | 0.0 | 0.0 |
+| Correct claims verified | 6 / 6 | 6 / 6 |
+| Claim extraction recall / precision | 1.0 / 0.952 | 0.95 / 0.95 |
+| Verdicts (Verified · Contradicted · Unresolved · N/A) | 6 · 5 · 3 · 7 | 6 · 5 · 3 · 6 |
+| Execution | complete, coverage 1.0 | complete, coverage 1.0 |
+| Preparation gate | none | 24.0 s, reference reused |
+| Review duration | 46 s | 50 s |
+| Model / retrieval calls | 82 / 18 | 79 / 23 |
+| Tokens in / out | 97.6K / 7.1K | 102.0K / 6.9K |
+| Finding precision | 0.58 | 0.60 |
+
+The 3 Unresolved are operational claims absent from the reference, which is the correct outcome. Unmatched findings are mostly defensible, e.g. the European decimal comma in "€4,2" and mild tone flags.
+
+**Robustness** (`eval mutation`): 4/4 injected mutations detected (value, reporting period, percentage, strategic statement), in both runs.
+
+**Retrieval isolation and index lifecycle** (`eval isolation`, scenarios A–H)
+
 | Metric | Result |
 |---|---|
-| Deliberate errors detected | 16 / 16 (recall 1.0) |
-| False acceptance (incorrect claim marked Verified) | 0.0 |
-| Correct claims verified | 6 / 6 |
-| Claim extraction recall / precision | 1.0 / 0.952 (21 extracted, 20 expected) |
-| Verdicts | 6 Verified, 5 Contradicted, 3 Unresolved (operational claims absent from the reference), 7 Not applicable |
-| Execution | Review execution complete; 14/14 verification tasks terminal; coverage 1.0 |
-| Duration / model calls / tokens | 46 s / 100 / 97.6K in, 7.1K out |
-| Finding precision | 0.58: 13 findings are outside the annotations, e.g. the European decimal comma in "€4,2" flagged as non-English notation, and mild tone flags. The annotations are strict; these are review suggestions, not misses |
-
-**Robustness** (`eval mutation`): 4/4 injected mutations detected (value, reporting period, percentage, strategic statement).
+| Scenarios passed | 8 / 8 (circular verification, missing evidence, internal vs external, stale draft, reference freshness, reference reuse, scope enforcement, preparation failure) |
+| Cross-index · stale draft · wrong reference version violations | 0 · 0 · 0 |
+| Scope override attempts accepted | 0 of 6 |
+| False acceptance · evidence retrieval recall | 0.0 · 1.0 |
+| Reference index reuse rate | 0.667 (rebuilt only when the reference changed) |
+| Preparation · reference ingestion · draft ingestion | mean 16.3 s · 6.9–11.8 s (reuse check < 1 s) · 9.2–14.3 s |
+| Preparation failures blocked before extraction | 5 / 5 |
 
 **Skills** (`eval <skill>`, golden datasets in `evals/golden/`)
 
@@ -116,7 +136,7 @@ Run `R20261130-202803-5de1` (report: `reports/R20261130-202803-5de1.md`), Foundr
 | evidence_relevance | 7 | precision 1.0, recall 1.0 |
 | evidence_sufficiency | 8 | accuracy 1.0, false sufficiency 0.0 |
 | loop_decision | 8 | accuracy 1.0, premature termination 0.0 |
-| claim_verification | 12 | accuracy 1.0, error detection 1.0, false acceptance 0.0, 1.4 iterations and 5 s per claim |
+| claim_verification | 12 | accuracy 1.0, error detection 1.0, false acceptance 0.0, 1.3–1.4 iterations and 5 s per claim in-region |
 | relationship_discovery | 3 | recall 1.0 (5 expected pairs, 6 candidates) |
 | internal_consistency | 9 | recall 1.0, false positive rate 0.0 |
 | strategic_alignment | 7 | agreement 1.0; flagging precision 1.0, recall 1.0 |
@@ -128,12 +148,13 @@ The datasets are small (3–12 cases per skill). Results show the mechanism work
 ## 6. Repository
 
 ```text
-src/assurance/        cli, workflow (10 stages + gate), ledger (Table/Queue), documents, search (ingestion + retrieval),
+src/assurance/        cli, workflow (preparation + 10 stages + gate), preparation (index lifecycle + readiness gate),
+                      ledger (Table/Queue), documents, search (two pipelines, fixed-scope retrieval),
                       claims, verification (agent + Decision loop + verdict rule), consistency, editorial, numbers,
-                      decision, llm, telemetry, evaluation, report; skills/*/SKILL.md (versioned prompts)
+                      decision, llm, telemetry, evaluation, isolation (evals A–H), report; skills/*/SKILL.md
 function/             Custom Web API skill: section chunking + Decision metadata
 infra/                Bicep (main.bicep, resources.bicep), used by azd
-data/                 synthetic reference and draft (.docx)
+data/                 synthetic reference and draft (.docx); data/evals/isolation/ (generated fixtures)
 evals/golden/         13 golden datasets + draft annotations and mutations
 reports/              review reports and evaluation results
 tests/                offline tests

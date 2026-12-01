@@ -1,18 +1,18 @@
 {
   "evaluation": "end_to_end",
-  "timestamp": "2026-11-30T20:28:49.937018+00:00",
-  "run_id": "R20261130-202803-5de1",
+  "timestamp": "2026-12-01T09:38:24.021412+00:00",
+  "run_id": "R20261201-093708-dd90",
   "dataset": "evals/golden/draft_annotations.json",
   "metrics": {
     "total_expected_claims": 20,
-    "total_extracted_claims": 21,
-    "claim_extraction_recall": 1.0,
-    "claim_extraction_precision": 0.952,
+    "total_extracted_claims": 20,
+    "claim_extraction_recall": 0.95,
+    "claim_extraction_precision": 0.95,
     "expected_deliberate_errors": 16,
     "detected_deliberate_errors": 16,
     "error_detection_recall": 1.0,
     "missed_errors": [],
-    "finding_precision": 0.581,
+    "finding_precision": 0.6,
     "unmatched_findings": [
       "INT-03",
       "LNG-02",
@@ -21,21 +21,24 @@
       "LNG-05",
       "LNG-06",
       "LNG-08",
-      "STR-02",
+      "STR-01",
       "STR-05",
       "TON-03",
       "TON-04",
-      "TON-05",
-      "TON-06"
+      "TON-05"
     ],
     "false_acceptance_rate": 0.0,
     "correct_claims_verified": 1.0,
     "unresolved_claims": 3,
     "execution_status": "Review execution complete",
     "execution_coverage": 1.0,
-    "total_duration_seconds": 46.3,
-    "model_invocations": 100,
-    "input_tokens": 97617,
-    "output_tokens": 7059
+    "total_duration_seconds": 50.0,
+    "preparation_seconds": 24.0,
+    "end_to_end_seconds": 75.3,
+    "reference_reused": true,
+    "model_invocations": 79,
+    "retrieval_invocations": 23,
+    "input_tokens": 101978,
+    "output_tokens": 6895
   }
 }

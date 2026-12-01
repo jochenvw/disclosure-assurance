@@ -7,7 +7,7 @@ let run = "R20261130-202803-5de1";
 let op = toscalar(AppDependencies | where Name == "document_review_run" and Properties["review.run_id"] == run | take 1 | project OperationId);
 AppDependencies
 | where OperationId == op
-| where Name in ("document_review_run", "document_parsing", "claim_extraction", "claim_classification", "claim_dispatch",
+| where Name in ("document_review_run", "index_preparation", "document_parsing", "claim_extraction", "claim_classification", "claim_dispatch",
                  "verification_gate", "relationship_discovery", "constraint_verification", "strategic_alignment",
                  "tone_of_voice", "english_language", "completion_reconciliation", "report_generation")
 | summarize seconds = round(sum(DurationMs) / 1000, 1) by Name
@@ -78,3 +78,56 @@ AppDependencies
           metrics = parse_json(tostring(Properties["evaluation.metrics"])), seconds = round(DurationMs / 1000, 1)
 | summarize arg_max(TimeGenerated, *) by evaluation
 | order by evaluation asc
+
+// 9. Which index each verification purpose read (one search_request span per retrieval; ids and versions, no text)
+AppDependencies
+| where TimeGenerated > ago(1d) and Name == "search_request" and isnotempty(Properties["retrieval.purpose"])
+| summarize retrievals = count(), results = sum(toint(Properties["retrieval.result_count"])),
+          rejected = sum(toint(Properties["retrieval.rejected_count"])),
+          p50_ms = percentile(toint(Properties["retrieval.duration_ms"]), 50)
+          by purpose = tostring(Properties["retrieval.purpose"]), index = tostring(Properties["retrieval.index"]),
+             backend = tostring(Properties["retrieval.backend"])
+| order by purpose asc
+
+// 10. Cross-index retrieval: executed retrievals outside the allowlist (must be empty) and attempts blocked in code
+let allowed = datatable(purpose: string, index: string) [
+    "external_verification", "northstar-reference", "strategic_alignment", "northstar-reference",
+    "tone_of_voice", "northstar-reference", "internal_consistency", "northstar-draft"];
+AppDependencies
+| where TimeGenerated > ago(1d) and Name in ("search_request", "retrieval_scope_enforcement")
+| extend purpose = tostring(Properties["retrieval.purpose"]), index = tostring(Properties["retrieval.index"])
+| where isnotempty(purpose)   // spans from before the two-index change carry no purpose
+| join kind=leftanti allowed on purpose, index
+| project TimeGenerated, outcome = iff(Name == "retrieval_scope_enforcement", "blocked", "EXECUTED"), purpose, index,
+          run = tostring(Properties["review.run_id"]), OperationId
+
+// 11. Reference versions each review was prepared against and actually retrieved
+AppDependencies
+| where TimeGenerated > ago(7d) and Name == "search_request" and Properties["retrieval.index"] == "northstar-reference"
+| mv-expand version = split(tostring(Properties["retrieval.document_versions"]), ",") to typeof(string)
+| where isnotempty(version)
+| summarize retrievals = count() by run = tostring(Properties["review.run_id"]), version
+| order by run desc
+
+// 12. How often reference ingestion was avoided
+AppDependencies
+| where TimeGenerated > ago(7d) and Name in ("reference_index_reuse", "reference_index_rebuild")
+| summarize reused = countif(Name == "reference_index_reuse"), rebuilt = countif(Name == "reference_index_rebuild")
+| extend reuse_rate = round(todouble(reused) / (reused + rebuilt), 2)
+
+// 13. Time preparing indexes versus reviewing the document, per run
+let prep = AppDependencies
+| where TimeGenerated > ago(7d) and Name == "index_preparation" and Properties["preparation.scope"] == "all"
+| project run = tostring(Properties["review.run_id"]), outcome = tostring(Properties["preparation.outcome"]),
+          failed_check = tostring(Properties["preparation.failed_check"]),
+          reference_reused = tobool(Properties["preparation.reference_reused"]),
+          preparation_s = round(DurationMs / 1000, 1),
+          reference_s = round(todouble(Properties["preparation.reference_seconds"]), 1),
+          draft_s = round(todouble(Properties["preparation.draft_seconds"]), 1);
+let review = AppDependencies
+| where TimeGenerated > ago(7d) and Name == "document_review_run"
+| project run = tostring(Properties["review.run_id"]), run_s = round(DurationMs / 1000, 1);
+prep
+| join kind=leftouter review on run
+| project run, outcome, failed_check, reference_reused, preparation_s, reference_s, draft_s, review_s = round(run_s - preparation_s, 1)
+| order by run desc

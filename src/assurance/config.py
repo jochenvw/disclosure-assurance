@@ -38,6 +38,8 @@ class Settings:
     appinsights_connection_string: str
     log_analytics_workspace_id: str
     retrieval_backend: str
+    reference_search_index: str
+    draft_search_index: str
     max_retrieval_iterations: int
     max_claim_seconds: int
     max_attempts: int
@@ -75,6 +77,8 @@ def settings() -> Settings:
         appinsights_connection_string=get("APPLICATIONINSIGHTS_CONNECTION_STRING"),
         log_analytics_workspace_id=get("LOG_ANALYTICS_WORKSPACE_ID"),
         retrieval_backend=get("RETRIEVAL_BACKEND", "foundry-iq"),
+        reference_search_index=get("REFERENCE_SEARCH_INDEX", "northstar-reference"),
+        draft_search_index=get("DRAFT_SEARCH_INDEX", "northstar-draft"),
         max_retrieval_iterations=int(get("MAX_RETRIEVAL_ITERATIONS", "3")),
         max_claim_seconds=int(get("MAX_CLAIM_SECONDS", "180")),
         max_attempts=int(get("MAX_ATTEMPTS", "3")),

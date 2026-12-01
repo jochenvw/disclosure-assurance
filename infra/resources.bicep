@@ -27,7 +27,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   properties: { Application_Type: 'web', WorkspaceResourceId: logs.id }
 }
 
-// ---------- Storage: blobs (documents), tables (ledger), queues (work) ----------
+// ---------- Storage: blobs (reference / drafts, isolated containers), tables (ledger), queues (work) ----------
 resource storage 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: 'st${token}'
   location: location
@@ -49,8 +49,9 @@ resource blobService 'Microsoft.Storage/storageAccounts/blobServices@2024-01-01'
   name: 'default'
 }
 
+// Reference material and drafts under review never share a container, data source, indexer or index.
 resource containers 'Microsoft.Storage/storageAccounts/blobServices/containers@2024-01-01' = [
-  for name in ['documents', 'app-package']: {
+  for name in ['reference', 'drafts', 'app-package']: {
     parent: blobService
     name: name
   }
@@ -295,3 +296,5 @@ output decisionDeployment string = decision.name
 output functionApp string = functionApp.name
 output appInsightsConnectionString string = appInsights.properties.ConnectionString
 output logAnalyticsWorkspaceId string = logs.properties.customerId
+output referenceSearchIndex string = 'northstar-reference'
+output draftSearchIndex string = 'northstar-draft'

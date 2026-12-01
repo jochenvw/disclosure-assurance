@@ -1,51 +1,56 @@
 {
   "evaluation": "mutation",
-  "timestamp": "2026-11-30T20:29:19.079938+00:00",
+  "timestamp": "2026-12-01T09:38:35.639624+00:00",
   "dataset": "evals/golden/draft_annotations.json#mutations",
   "metrics": {
     "mutation_detection_rate": 1.0,
     "mutations": 4
   },
   "usage": {
+    "guideline_retrieval": {
+      "invocations": 2.0,
+      "seconds": 0.4320749799999959,
+      "model:search": 1
+    },
     "claim_extraction": {
       "invocations": 6.0,
-      "seconds": 11.738555504999994,
+      "seconds": 9.870125451999982,
       "model:gpt-5.4-mini": 1,
       "input_tokens": 4946.0,
-      "output_tokens": 595.0
+      "output_tokens": 598.0
     },
     "strategic_alignment": {
       "invocations": 2.0,
-      "seconds": 3.320678080999997,
+      "seconds": 2.6922485609999995,
       "model:gpt-5.4-mini": 1,
-      "input_tokens": 1175.0,
-      "output_tokens": 188.0
+      "input_tokens": 1187.0,
+      "output_tokens": 195.0
     },
     "claim_classification": {
       "invocations": 6.0,
-      "seconds": 2.517084453999999,
+      "seconds": 1.2404908279999773,
       "model:decision-1-1": 1,
-      "input_tokens": 1423.0,
+      "input_tokens": 1426.0,
       "output_tokens": 6.0
     },
     "evidence_retrieval": {
-      "invocations": 9.0,
-      "seconds": 2.159734699999973,
+      "invocations": 8.0,
+      "seconds": 1.1105813100000148,
       "model:foundry-iq": 1
     },
     "evidence_assessment": {
-      "invocations": 6.0,
-      "seconds": 1.3478947949999878,
+      "invocations": 5.0,
+      "seconds": 1.1747117660000015,
       "model:decision-1-1": 1,
-      "input_tokens": 5109.0,
-      "output_tokens": 28.0
+      "input_tokens": 3977.0,
+      "output_tokens": 22.0
     },
     "claim_verification": {
       "invocations": 6.0,
-      "seconds": 19.971449664999952,
+      "seconds": 22.318377318000003,
       "model:gpt-5.4-mini": 1,
-      "input_tokens": 22922.0,
-      "output_tokens": 772.0
+      "input_tokens": 21868.0,
+      "output_tokens": 748.0
     }
   },
   "cases": [

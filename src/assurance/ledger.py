@@ -7,6 +7,7 @@ import json
 from datetime import UTC, datetime
 from functools import cache
 
+from azure.core.exceptions import ResourceNotFoundError
 from azure.data.tables import TableServiceClient, UpdateMode
 from azure.identity import DefaultAzureCredential
 from azure.storage.queue import QueueClient
@@ -84,6 +85,41 @@ def get_run(run_id: str) -> dict:
 
 def list_runs() -> list[dict]:
     return sorted(rows("runs", "run"), key=lambda r: r.get("started_at", ""), reverse=True)
+
+
+# ---- draft index lock: one active review at a time ----
+
+PREPARING = "Preparing"
+
+
+def acquire_draft_lock(run_id: str, max_age_minutes: int = 120) -> str | None:
+    """Take the draft index for `run_id`. Returns None on success, otherwise the run id holding it.
+    A lock is ignored when its run is no longer active or the lock is older than `max_age_minutes`."""
+    try:
+        held = get("runs", "lock", "draft-index")
+    except ResourceNotFoundError:
+        held = {}
+    holder = held.get("run_id")
+    if holder and holder != run_id:
+        try:
+            active = get_run(holder).get("status") in {PREPARING, RUNNING}
+        except ResourceNotFoundError:
+            active = False
+        age = datetime.now(UTC) - datetime.fromisoformat(held["acquired_at"])
+        if active and age.total_seconds() < max_age_minutes * 60:
+            return holder
+    upsert("runs", {"PartitionKey": "lock", "RowKey": "draft-index", "run_id": run_id, "acquired_at": now()})
+    return None
+
+
+def release_draft_lock(run_id: str | None = None) -> None:
+    """Release the lock (only if `run_id` holds it, when given). The draft index itself is kept for inspection."""
+    try:
+        held = get("runs", "lock", "draft-index")
+    except ResourceNotFoundError:
+        return
+    if run_id is None or held.get("run_id") == run_id:
+        table("runs").delete_entity("lock", "draft-index")
 
 
 # ---- claims ----

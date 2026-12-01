@@ -1,18 +1,18 @@
 {
   "evaluation": "evidence_sufficiency",
   "skill_version": "evidence-assessment@1.0.0",
-  "timestamp": "2026-11-30T19:39:47.419871+00:00",
+  "timestamp": "2026-12-01T09:25:19.559164+00:00",
   "dataset": "evals/golden/evidence_sufficiency.jsonl",
   "case_count": 8,
   "metrics": {
     "false_sufficiency_rate": 0.0,
     "accuracy": 1.0
   },
-  "duration_seconds": 9.4,
+  "duration_seconds": 11.2,
   "usage": {
     "evidence_assessment": {
       "invocations": 8.0,
-      "seconds": 27.48322570000164,
+      "seconds": 32.69518760002393,
       "model:decision-1-1": 1,
       "input_tokens": 3219.0,
       "output_tokens": 26.0
@@ -38,7 +38,7 @@
         },
         "sufficiency": 0.002,
         "next_action": "exhausted",
-        "state": "exhausted"
+        "state": "retrieve_more"
       }
     },
     {
@@ -60,7 +60,7 @@
         },
         "sufficiency": 0.003,
         "next_action": "exhausted",
-        "state": "exhausted"
+        "state": "retrieve_more"
       }
     },
     {
@@ -82,7 +82,7 @@
         },
         "sufficiency": 0.002,
         "next_action": "exhausted",
-        "state": "exhausted"
+        "state": "retrieve_more"
       }
     },
     {
@@ -94,7 +94,7 @@
         },
         "sufficiency": 0.003,
         "next_action": "exhausted",
-        "state": "exhausted"
+        "state": "retrieve_more"
       }
     },
     {
@@ -106,7 +106,7 @@
         },
         "sufficiency": 0.002,
         "next_action": "exhausted",
-        "state": "exhausted"
+        "state": "retrieve_more"
       }
     }
   ]

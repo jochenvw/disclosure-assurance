@@ -121,7 +121,7 @@ class Session:
     pool: dict[str, dict] = field(default_factory=dict)
     trail: list[dict] = field(default_factory=list)
     echo: object = None
-
+    sources: dict | None = None  # document_id -> version recorded by the preparation gate (set by code)
     def _claimed_number_in(self, query: str) -> bool:
         value = self.claim.get("value")
         return value is not None and numbers.mentions(query, value)
@@ -134,7 +134,9 @@ class Session:
             return json.dumps({"refused": "Search for the metric, entity and period first, without the claimed value."})
         self.iterations += 1
         with telemetry.span("retrieval_iteration", **{"retrieval.iteration": self.iterations, "retrieval.query": query}):
-            found = await search.retrieve(query, reporting_period=self.claim.get("reporting_period"))
+            found = await search.retrieve_reference(query, reporting_period=self.claim.get("reporting_period"),
+                                                    sources=self.sources, run_id=self.claim.get("run_id"),
+                                                    claim_id=self.claim.get("claim_id"))
             ids = [self._evidence_id(e) for e in found]
             passages = list(self.pool.values())
             if passages:
@@ -221,11 +223,13 @@ def decide_verdict(claim: dict, session: Session, result: AgentResult | None) ->
     return out
 
 
-async def verify(claim: dict, max_iterations: int | None = None, timeout: float | None = None, echo=None) -> dict:
-    """Skill: claim verification. One claim in, one verification result out. Fresh agent and session."""
+async def verify(claim: dict, max_iterations: int | None = None, timeout: float | None = None, echo=None,
+                 sources: dict | None = None) -> dict:
+    """Skill: claim verification. One claim in, one verification result out. Fresh agent and session.
+    Its only retrieval tool reads the reference index; `sources` pins the approved versions for this review."""
     cfg = settings()
     max_iterations = max_iterations or cfg.max_retrieval_iterations
-    session = Session(claim, max_iterations, echo=echo)
+    session = Session(claim, max_iterations, echo=echo, sources=sources)
     agent = llm.agent("claim-verifier", llm.instructions("claim-verification"), session.tools(),
                       max_function_calls=max_iterations * 3 + 4)
     prompt = json.dumps({"claim_id": claim["claim_id"], "original_statement": claim["original_statement"],
@@ -251,7 +255,8 @@ async def verify(claim: dict, max_iterations: int | None = None, timeout: float 
         "original_claim": claim["original_statement"],
         "authoritative_value": outcome["authoritative_value"],
         "calculation": outcome["calculation"],
-        "evidence_references": [{k: p[k] for k in ("id", "chunk_id", "location", "uri", "text")} for p in outcome["evidence"]],
+        "evidence_references": [{k: p[k] for k in ("id", "chunk_id", "location", "uri", "document_id",
+                                                     "document_version", "text")} for p in outcome["evidence"]],
         "verification_explanation": result.explanation if result else (error or session.state),
         "agent_assessment": result.assessment if result else None,
         "retrieval_iterations": session.iterations,

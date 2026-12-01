@@ -1,7 +1,7 @@
 {
   "evaluation": "metadata_classification",
   "skill_version": "metadata-classification@1.0.0",
-  "timestamp": "2026-11-30T19:32:45.074795+00:00",
+  "timestamp": "2026-12-01T09:23:30.291252+00:00",
   "dataset": "evals/golden/metadata_classification.jsonl",
   "case_count": 10,
   "metrics": {
@@ -45,11 +45,11 @@
       }
     }
   },
-  "duration_seconds": 11.7,
+  "duration_seconds": 17.0,
   "usage": {
     "metadata_classification": {
       "invocations": 10.0,
-      "seconds": 34.636001900005795,
+      "seconds": 49.237992400012445,
       "model:decision-1-1": 1,
       "input_tokens": 1877.0,
       "output_tokens": 20.0

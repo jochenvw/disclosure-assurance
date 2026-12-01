@@ -1,7 +1,7 @@
 """Skills 11-13: strategic alignment, corporate tone of voice and English language quality.
 
 Deliberately simple: one structured model call per logical section, no tools, no loops.
-Guidelines come from the approved master reference (versioned), not from the prompt files.
+Guidelines are retrieved from the reference index (approved, versioned), never from the draft or the prompt files.
 """
 
 import asyncio
@@ -57,13 +57,6 @@ class LanguageResult(BaseModel):
     findings: list[LanguageFinding]
 
 
-def guidelines(reference: ParsedDocument, version: str, *titles: str) -> str:
-    """Versioned guideline text taken verbatim from the approved reference sections."""
-    sections = [s for s in reference.sections if any(t in s.title for t in titles)]
-    body = "\n\n".join(f"{s.title}\n" + "\n".join(b.text for b in s.blocks) for s in sections)
-    return f"Source: {reference.title}, version {version}\n\n{body}"
-
-
 def _prompt(section: Section) -> str:
     return f"Section: {section.title}\n\n{section.text}"
 
@@ -110,18 +103,17 @@ def _located(section: Section, items: list[BaseModel]) -> list[dict]:
     return [f for f in found if section_has(section, f["location"])]
 
 
-async def run(skill: str, document: ParsedDocument, reference: ParsedDocument, reference_version: str) -> list[dict]:
-    """Run one editorial skill across all logical sections, each in its own model context."""
+async def run(skill: str, document: ParsedDocument, guidance: str = "") -> list[dict]:
+    """Run one editorial skill across all logical sections, each in its own model context.
+    `guidance` is approved reference text (strategy or tone) retrieved from the reference index."""
     span_name, version = {"strategy": ("strategic_alignment", STRATEGY_VERSION),
                           "tone": ("tone_of_voice", TONE_VERSION),
                           "language": ("english_language", LANGUAGE_VERSION)}[skill]
     with telemetry.span(span_name, **{"skill.name": span_name, "skill.version": version}) as span:
         if skill == "strategy":
-            context = guidelines(reference, reference_version, "Strategic positions")
-            results = await asyncio.gather(*(strategy(s, context) for s in document.sections))
+            results = await asyncio.gather(*(strategy(s, guidance) for s in document.sections))
         elif skill == "tone":
-            context = guidelines(reference, reference_version, "tone of voice")
-            results = await asyncio.gather(*(tone(s, context) for s in document.sections))
+            results = await asyncio.gather(*(tone(s, guidance) for s in document.sections))
         else:
             results = await asyncio.gather(*(language(s) for s in document.sections))
         items = [item for section in results for item in section]

@@ -1,7 +1,7 @@
 {
   "evaluation": "tone_of_voice",
   "skill_version": "tone-of-voice@1.0.0",
-  "timestamp": "2026-11-30T19:46:34.289003+00:00",
+  "timestamp": "2026-12-01T09:27:28.721941+00:00",
   "dataset": "evals/golden/tone_of_voice.jsonl",
   "case_count": 6,
   "metrics": {
@@ -11,14 +11,19 @@
     "fp": 0,
     "fn": 0
   },
-  "duration_seconds": 5.5,
+  "duration_seconds": 8.0,
   "usage": {
+    "guideline_retrieval": {
+      "invocations": 4.0,
+      "seconds": 8.53461749998678,
+      "model:search": 1
+    },
     "tone_of_voice": {
       "invocations": 6.0,
-      "seconds": 17.707237300004635,
+      "seconds": 17.57308919999923,
       "model:gpt-5.4-mini": 1,
-      "input_tokens": 2754.0,
-      "output_tokens": 391.0
+      "input_tokens": 2814.0,
+      "output_tokens": 412.0
     }
   },
   "cases": [
@@ -27,7 +32,7 @@
       "output": {
         "violation": true,
         "findings": [
-          "The passage uses exaggerated promotional language and a superlative claim that is not measured."
+          "The passage uses exaggerated and superlative marketing language ('truly phenomenal', 'without doubt the most revolutionary'), which is not suitably measured for an external disclosure."
         ]
       }
     },
@@ -36,7 +41,7 @@
       "output": {
         "violation": true,
         "findings": [
-          "This states an absolute future outcome and guarantees profitability, which goes beyond measured disclosure."
+          "The passage makes an absolute assurance about future profitability, which goes beyond measured, factual disclosure."
         ]
       }
     },
@@ -45,7 +50,7 @@
       "output": {
         "violation": true,
         "findings": [
-          "The phrase uses exaggerated superlatives and an absolute promise about future performance, which is not measured or professional."
+          "The phrase uses exaggerated superlatives and promotional language, and it makes an absolute claim about future results."
         ]
       }
     },

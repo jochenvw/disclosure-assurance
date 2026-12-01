@@ -5,6 +5,7 @@ S<section>.T<table>.R<row>.C<col> for table cells.
 """
 
 import hashlib
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -138,7 +139,7 @@ DRAFT = [
 ]
 
 
-def _write(path: Path, title: str, sections: list) -> None:
+def write(path: Path, title: str, sections: list) -> None:
     document = docx.Document()
     document.core_properties.title = title
     document.add_heading(title, level=0)
@@ -162,8 +163,8 @@ def _write(path: Path, title: str, sections: list) -> None:
 
 
 def generate() -> list[Path]:
-    _write(REFERENCE_PATH, SOURCE_METADATA[REFERENCE_PATH.name]["title"], REFERENCE)
-    _write(DRAFT_PATH, SOURCE_METADATA[DRAFT_PATH.name]["title"], DRAFT)
+    write(REFERENCE_PATH, SOURCE_METADATA[REFERENCE_PATH.name]["title"], REFERENCE)
+    write(DRAFT_PATH, SOURCE_METADATA[DRAFT_PATH.name]["title"], DRAFT)
     return [REFERENCE_PATH, DRAFT_PATH]
 
 
@@ -230,7 +231,7 @@ def parse(path: Path) -> ParsedDocument:
                     text = f"{cells[0]} ({header[c]}): {value}"
                     section.blocks.append(Block(f"{table_id}.R{r}.C{c}", text))
     raw = path.read_bytes()
-    meta = SOURCE_METADATA.get(path.name, {})
+    meta = metadata(path)
     return ParsedDocument(
         document_id=meta.get("document_id", path.stem),
         title=meta.get("title", document.core_properties.title or path.stem),
@@ -238,3 +239,41 @@ def parse(path: Path) -> ParsedDocument:
         path=path,
         sections=sections,
     )
+
+
+# ---------------------------------------------------------------- sources handed to ingestion
+
+def metadata(path: Path) -> dict:
+    """Trusted metadata for a known document; unknown files are treated as drafts."""
+    return SOURCE_METADATA.get(path.name) or {
+        "document_id": path.stem, "title": path.stem, "document_type": "disclosure_draft",
+        "authority": "non_authoritative", "approval_status": "draft", "document_version": "1",
+    }
+
+
+def fingerprint(path: Path, meta: dict) -> str:
+    """Hash of the parsed content plus trusted metadata. Regenerating identical DOCX bytes does not
+    change it; editing a figure or changing a version or approval status does."""
+    content = "\n".join(f"{b.location} {b.text}" for s in parse(path).sections for b in s.blocks)
+    return hashlib.sha256((content + json.dumps(meta, sort_keys=True)).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class Source:
+    """One document as ingestion sees it: blob name, local file and trusted metadata."""
+    blob: str
+    path: Path
+    metadata: dict
+
+    @property
+    def fingerprint(self) -> str:
+        return fingerprint(self.path, self.metadata)
+
+
+# Reference documents that must be approved and searchable before any review may start.
+REQUIRED_REFERENCES = {SOURCE_METADATA[REFERENCE_PATH.name]["document_id"]}
+
+
+def reference_sources() -> list[Source]:
+    """The currently approved reference set."""
+    return [Source(REFERENCE_PATH.name, REFERENCE_PATH, SOURCE_METADATA[REFERENCE_PATH.name])]

@@ -30,6 +30,7 @@ def setup(service_name: str = "disclosure-assurance") -> None:
             connection_string=connection_string,
             resource=Resource.create({"service.name": service_name}),
             enable_live_metrics=False,
+            sampling_ratio=1.0,  # an assurance trail is not sampled (the distro default is rate-limited)
         )
     from agent_framework.observability import enable_instrumentation
 

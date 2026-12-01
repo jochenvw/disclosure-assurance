@@ -1,7 +1,7 @@
 {
   "evaluation": "evidence_retrieval",
-  "skill_version": "evidence-retrieval@1.0.0",
-  "timestamp": "2026-11-30T19:51:47.460740+00:00",
+  "skill_version": "evidence-retrieval@2.0.0",
+  "timestamp": "2026-12-01T09:24:48.668777+00:00",
   "dataset": "evals/golden/evidence_retrieval.jsonl",
   "case_count": 9,
   "metrics": {
@@ -16,11 +16,11 @@
       "non_authoritative_results": 0
     }
   },
-  "duration_seconds": 2.1,
+  "duration_seconds": 11.5,
   "usage": {
     "evidence_retrieval": {
       "invocations": 18.0,
-      "seconds": 7.677918307000013,
+      "seconds": 37.01921480002056,
       "model:foundry-iq": 1,
       "model:search": 1
     }
@@ -33,22 +33,22 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             }
@@ -58,27 +58,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
               "document_id": "northstar-master-reference-fy2026",
               "section": "3. Workforce composition"
             }
@@ -93,22 +93,22 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             }
@@ -118,27 +118,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             }
@@ -153,12 +153,12 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             }
@@ -168,27 +168,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             }
@@ -203,7 +203,7 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             }
@@ -213,27 +213,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             }
@@ -248,7 +248,7 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
               "document_id": "northstar-master-reference-fy2026",
               "section": "3. Workforce composition"
             }
@@ -258,27 +258,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
               "document_id": "northstar-master-reference-fy2026",
               "section": "3. Workforce composition"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             }
@@ -293,7 +293,7 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
               "document_id": "northstar-master-reference-fy2026",
               "section": "3. Workforce composition"
             }
@@ -303,27 +303,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
               "document_id": "northstar-master-reference-fy2026",
               "section": "3. Workforce composition"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             }
@@ -338,7 +338,7 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             }
@@ -348,27 +348,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
               "document_id": "northstar-master-reference-fy2026",
               "section": "3. Workforce composition"
             }
@@ -383,7 +383,7 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             }
@@ -393,27 +393,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             }
@@ -428,7 +428,7 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             }
@@ -438,27 +438,27 @@
           "rank": 1,
           "results": [
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_4",
               "document_id": "northstar-master-reference-fy2026",
               "section": "4. Strategic positions"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_5",
               "document_id": "northstar-master-reference-fy2026",
               "section": "5. Corporate language and tone of voice"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_0",
               "document_id": "northstar-master-reference-fy2026",
               "section": "Preamble"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
               "document_id": "northstar-master-reference-fy2026",
               "section": "1. Document control"
             },
             {
-              "id": "1e0bebbd18b7_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RvY3VtZW50cy9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+              "id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
               "document_id": "northstar-master-reference-fy2026",
               "section": "2. Approved financial figures"
             }

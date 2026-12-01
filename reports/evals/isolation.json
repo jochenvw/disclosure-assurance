@@ -1,0 +1,1505 @@
+{
+  "evaluation": "isolation",
+  "timestamp": "2026-12-01T09:52:21.777716+00:00",
+  "dataset": "src/assurance/isolation.py (fixtures in data/evals/isolation)",
+  "reset": {
+    "seconds": 24.8,
+    "reference_seconds": 11.3,
+    "reference_chunks": 6
+  },
+  "A_circular_verification": {
+    "claims": [
+      {
+        "claim_id": "S1.P1-1",
+        "statement": "Operating profit for FY2026 amounted to €680 million.",
+        "expected": "Contradicted",
+        "verdict": "Contradicted",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.0"
+          ]
+        ]
+      },
+      {
+        "claim_id": "S1.P2-1",
+        "statement": "At €680 million, operating profit for FY2026 reflects disciplined cost management.",
+        "expected": "Contradicted",
+        "verdict": "Contradicted",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.0"
+          ]
+        ]
+      },
+      {
+        "claim_id": "S1.T1.R1.C1-1",
+        "statement": "Operating profit (FY2026): €680 million",
+        "expected": "Contradicted",
+        "verdict": "Contradicted",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.0"
+          ]
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "B_missing_evidence": {
+    "claims": [
+      {
+        "claim_id": "S2.P1-1",
+        "statement": "Customer satisfaction reached 92% in FY2026.",
+        "expected": "Unresolved",
+        "verdict": "Unresolved",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.0"
+          ]
+        ]
+      },
+      {
+        "claim_id": "S2.P2-1",
+        "statement": "With customer satisfaction at 92% in FY2026, Northstar Energy remains a trusted supplier.",
+        "expected": "Unresolved",
+        "verdict": "Unresolved",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.0"
+          ]
+        ]
+      },
+      {
+        "claim_id": "S2.T1.R1.C1-1",
+        "statement": "Customer satisfaction (FY2026): 92%",
+        "expected": "Unresolved",
+        "verdict": "Unresolved",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.0"
+          ]
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "D_stale_draft_isolation": {
+    "draft_index_sources": {
+      "isolation-draft-b.docx": {
+        "review_run_id": "R20261201-095326-b242",
+        "chunks": 3
+      }
+    },
+    "unfiltered_probe_chunks": 1,
+    "unfiltered_probe_foreign_chunks": 0,
+    "draft_a_documents_retrieved_in_b": 0,
+    "draft_a_history_retained": {
+      "status": "Completed",
+      "claims": 6,
+      "findings": 2
+    },
+    "draft_a_figures_in_b_results": [],
+    "passed": true
+  },
+  "F_reference_reuse": {
+    "reference_reused": [
+      true,
+      true
+    ],
+    "reference_indexer_not_run": true,
+    "same_reference_chunks": true,
+    "reference_seconds": [
+      0.6,
+      0.3
+    ],
+    "draft_ingestion_seconds": [
+      9.2,
+      10.2
+    ],
+    "passed": true
+  },
+  "G_scope_enforcement": {
+    "attempts": {
+      "external_verification -> draft index": "rejected (ScopeViolation)",
+      "strategic_alignment -> draft index": "rejected (ScopeViolation)",
+      "tone_of_voice -> draft index": "rejected (ScopeViolation)",
+      "internal_consistency -> reference index": "rejected (ScopeViolation)",
+      "unknown purpose -> reference index": "rejected (ScopeViolation)",
+      "verifier tool with index= argument": "rejected (TypeError: no such parameter)"
+    },
+    "scope_parameters_exposed": {
+      "Session.search_reference": [],
+      "search.retrieve_reference": [],
+      "search.reference_guidelines": [],
+      "search.retrieve_draft": [],
+      "consistency.context": []
+    },
+    "accepted": 0,
+    "azure_rbac_index_scoped": "not implemented: application-enforced isolation only",
+    "passed": true
+  },
+  "C_internal_vs_external": {
+    "pairs": {
+      "identical_correct": {
+        "external": [
+          "Verified",
+          "Verified"
+        ],
+        "expected_external": [
+          "Verified",
+          "Verified"
+        ],
+        "relation": "equivalent",
+        "internally_inconsistent": false,
+        "expected_inconsistent": false,
+        "passed": true
+      },
+      "identical_incorrect": {
+        "external": [
+          "Contradicted",
+          "Contradicted"
+        ],
+        "expected_external": [
+          "Contradicted",
+          "Contradicted"
+        ],
+        "relation": "equivalent",
+        "internally_inconsistent": false,
+        "expected_inconsistent": false,
+        "passed": true
+      },
+      "conflicting": {
+        "external": [
+          "Verified",
+          "Contradicted"
+        ],
+        "expected_external": [
+          "Verified",
+          "Contradicted"
+        ],
+        "relation": "equivalent",
+        "internally_inconsistent": true,
+        "expected_inconsistent": true,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "H_preparation_failure": {
+    "scenarios": [
+      {
+        "scenario": "stale draft chunks",
+        "run_id": "R20261201-095423-8eaf",
+        "blocked": true,
+        "failed_check": "draft_index_cleared",
+        "expected_check": "draft_index_cleared",
+        "recorded_status": "Preparation failed",
+        "claims_extracted": 0,
+        "detail": "preparation gate failed at 'draft_index_cleared': 3 chunk(s) remain",
+        "passed": true
+      },
+      {
+        "scenario": "incorrect review id",
+        "run_id": "R20261201-095455-36f3",
+        "blocked": true,
+        "failed_check": "no_stale_draft_documents",
+        "expected_check": "no_stale_draft_documents",
+        "recorded_status": "Preparation failed",
+        "claims_extracted": 0,
+        "detail": "preparation gate failed at 'no_stale_draft_documents': foreign chunks: {'isolation-draft-b.docx': {'review_run_id': 'R-incorrect', 'document_version': '1.0'}}",
+        "passed": true
+      },
+      {
+        "scenario": "indexer failure",
+        "run_id": "R20261201-095539-e978",
+        "blocked": true,
+        "failed_check": "draft_indexer_succeeded",
+        "expected_check": "draft_indexer_succeeded",
+        "recorded_status": "Preparation failed",
+        "claims_extracted": 0,
+        "detail": "preparation gate failed at 'draft_indexer_succeeded': error: simulated indexer failure",
+        "passed": true
+      },
+      {
+        "scenario": "missing authoritative reference",
+        "run_id": "R20261201-095544-b9b2",
+        "blocked": true,
+        "failed_check": "required_reference_material",
+        "expected_check": "required_reference_material",
+        "recorded_status": "Preparation failed",
+        "claims_extracted": 0,
+        "detail": "preparation gate failed at 'required_reference_material': missing approved: ['northstar-master-reference-fy2026']",
+        "passed": true
+      },
+      {
+        "scenario": "incomplete reference version update",
+        "run_id": "R20261201-095544-4501",
+        "blocked": true,
+        "failed_check": "reference_versions_searchable",
+        "expected_check": "reference_versions_searchable",
+        "recorded_status": "Preparation failed",
+        "claims_extracted": 0,
+        "detail": "preparation gate failed at 'reference_versions_searchable': expected ['northstar-master-reference-fy2026-v3.1.docx', 'northstar-master-reference-fy2026.docx'], indexed []",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "E_reference_freshness": {
+    "review_b_reference": {
+      "northstar-master-reference-fy2026": "3.0"
+    },
+    "review_e_reference": {
+      "northstar-master-reference-fy2026": "3.1"
+    },
+    "review_e_reference_changes": {
+      "added": [
+        "northstar-master-reference-fy2026-v3.1.docx",
+        "northstar-master-reference-fy2026.docx"
+      ],
+      "modified": [],
+      "deleted": []
+    },
+    "review_e_claims": [
+      {
+        "claim_id": "S1.P1-1",
+        "statement": "Operating profit for FY2026 was €620 million.",
+        "expected": "Contradicted",
+        "verdict": "Contradicted",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.1"
+          ]
+        ]
+      },
+      {
+        "claim_id": "S1.P2-1",
+        "statement": "Capital expenditure for FY2026 was €310 million.",
+        "expected": "Verified",
+        "verdict": "Verified",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.1"
+          ]
+        ]
+      },
+      {
+        "claim_id": "S2.P1-1",
+        "statement": "At the end of FY2026, Northstar Energy employed 10.000 people across all operations.",
+        "expected": "Verified",
+        "verdict": "Verified",
+        "evidence": [
+          [
+            "northstar-master-reference-fy2026",
+            "3.1"
+          ]
+        ]
+      }
+    ],
+    "review_e_evidence_versions": [
+      "northstar-master-reference-fy2026@3.1"
+    ],
+    "superseded_chunks_returned": 0,
+    "review_b_still_traceable": [
+      "3.0"
+    ],
+    "passed": true
+  },
+  "restore_reference_v1": {
+    "changes": {
+      "added": [],
+      "modified": [
+        "northstar-master-reference-fy2026.docx"
+      ],
+      "deleted": [
+        "northstar-master-reference-fy2026-v3.1.docx"
+      ]
+    },
+    "reference_seconds": 6.9,
+    "v3_1_chunks_remaining": 0,
+    "superseded_chunks_remaining": 0,
+    "passed": true
+  },
+  "metrics": {
+    "cross_index_retrieval_violations": 0,
+    "stale_draft_retrieval_violations": 0,
+    "incorrect_reference_version_retrievals": 0,
+    "non_approved_reference_returned": 0,
+    "scope_override_attempts_accepted": 0,
+    "false_acceptance_rate": 0.0,
+    "evidence_retrieval_recall": 1.0,
+    "verdict_accuracy": 1.0,
+    "reference_index_reuse_rate": 0.667,
+    "scenarios_passed": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "scenarios_failed": [],
+    "reference_deletion_processed": true,
+    "retrieval_calls_recorded": 28
+  },
+  "timings": {
+    "A": {
+      "preparation_seconds": 10.4,
+      "reference_seconds": 0.6,
+      "draft_ingestion_seconds": 9.2,
+      "review_seconds": 29.3,
+      "total_seconds": 39.8,
+      "wall_seconds": 40.1
+    },
+    "B": {
+      "preparation_seconds": 11.3,
+      "reference_seconds": 0.3,
+      "draft_ingestion_seconds": 10.2,
+      "review_seconds": 21.0,
+      "total_seconds": 32.4,
+      "wall_seconds": 32.6
+    },
+    "E": {
+      "preparation_seconds": 27.2,
+      "reference_seconds": 11.8,
+      "draft_ingestion_seconds": 14.3,
+      "review_seconds": 20.1,
+      "total_seconds": 47.3,
+      "wall_seconds": 47.7
+    },
+    "full_reset_seconds": 24.8,
+    "reference_ingestion_seconds": {
+      "full_rebuild": 11.3,
+      "update_to_v2": 11.8,
+      "restore_v1": 6.9
+    },
+    "mean_preparation_seconds": 16.3,
+    "suite_seconds": 291.0
+  },
+  "usage": {
+    "A": {
+      "model_calls": 36,
+      "retrieval_calls": 11,
+      "input_tokens": 39985,
+      "output_tokens": 2155
+    },
+    "B": {
+      "model_calls": 19,
+      "retrieval_calls": 5,
+      "input_tokens": 21942,
+      "output_tokens": 1069
+    },
+    "E": {
+      "model_calls": 19,
+      "retrieval_calls": 5,
+      "input_tokens": 20956,
+      "output_tokens": 1070
+    },
+    "C": {
+      "model_calls": 15,
+      "retrieval_calls": 6,
+      "input_tokens": 32799,
+      "output_tokens": 755
+    }
+  },
+  "runs": {
+    "A": "R20261201-095246-3e12",
+    "B": "R20261201-095326-b242",
+    "E": "R20261201-095617-d2e1"
+  },
+  "calls": [
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S1.T1.R1.C1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S2.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S1.P2-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S1.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S2.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S2.P2-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S2.T1.R1.C1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S2.P2-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": "S2.T1.R1.C1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "strategic_alignment",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "tone_of_voice",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095246-3e12",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095326-b242",
+      "claim_id": "S2.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095326-b242",
+      "claim_id": "S1.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095326-b242",
+      "claim_id": "S1.P2-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "strategic_alignment",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095326-b242",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "tone_of_voice",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095326-b242",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "internal_consistency",
+      "index": "northstar-draft",
+      "run_id": "R20261201-095326-b242",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "isolation-draft-b",
+          "document_version": "1.0",
+          "approval_status": "draft",
+          "authority": "non_authoritative",
+          "review_run_id": "R20261201-095326-b242"
+        },
+        {
+          "document_id": "isolation-draft-b",
+          "document_version": "1.0",
+          "approval_status": "draft",
+          "authority": "non_authoritative",
+          "review_run_id": "R20261201-095326-b242"
+        },
+        {
+          "document_id": "isolation-draft-b",
+          "document_version": "1.0",
+          "approval_status": "draft",
+          "authority": "non_authoritative",
+          "review_run_id": "R20261201-095326-b242"
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "isolation-draft-b",
+          "document_version": "1.0"
+        },
+        {
+          "document_id": "isolation-draft-b",
+          "document_version": "1.0"
+        },
+        {
+          "document_id": "isolation-draft-b",
+          "document_version": "1.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "eval-C",
+      "claim_id": "C1a",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "eval-C",
+      "claim_id": "C1b",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "eval-C",
+      "claim_id": "C2a",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "eval-C",
+      "claim_id": "C2b",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "eval-C",
+      "claim_id": "C3a",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "eval-C",
+      "claim_id": "C3b",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095617-d2e1",
+      "claim_id": "S1.P2-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095617-d2e1",
+      "claim_id": "S2.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        }
+      ]
+    },
+    {
+      "purpose": "external_verification",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095617-d2e1",
+      "claim_id": "S1.P1-1",
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        },
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        }
+      ]
+    },
+    {
+      "purpose": "strategic_alignment",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095617-d2e1",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        }
+      ]
+    },
+    {
+      "purpose": "tone_of_voice",
+      "index": "northstar-reference",
+      "run_id": "R20261201-095617-d2e1",
+      "claim_id": null,
+      "raw": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1",
+          "approval_status": "approved",
+          "authority": "authoritative",
+          "review_run_id": null
+        }
+      ],
+      "kept": [
+        {
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.1"
+        }
+      ]
+    }
+  ]
+}

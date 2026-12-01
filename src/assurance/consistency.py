@@ -10,7 +10,7 @@ import itertools
 
 from pydantic import BaseModel
 
-from . import llm, numbers, telemetry
+from . import llm, numbers, search, telemetry
 from .decision import choice, decide
 
 DISCOVERY_VERSION = "relationship-discovery@1.0.0"
@@ -90,8 +90,19 @@ def check(a: dict, b: dict, relation: dict) -> dict | None:
     return None
 
 
-async def review(claims: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Run discovery, relationship classification and constraint checks. Returns (relations, findings)."""
+async def context(finding: dict, run_id: str, draft_version: str) -> dict:
+    """Surrounding draft passages for a finding, from the draft index (current run and version only).
+    Context helps the human reviewer; it never decides consistency and never touches reference material."""
+    passages = await search.retrieve_draft(" ".join(finding["statements"]), run_id, draft_version, top=3,
+                                           claim_id=",".join(finding["claims"]))
+    return finding | {"draft_context": [{"chunk_id": p.chunk_id, "section": p.section, "review_run_id": run_id,
+                                         "document_version": p.document_version} for p in passages]}
+
+
+async def review(claims: list[dict], run_id: str | None = None,
+                 draft_version: str | None = None) -> tuple[list[dict], list[dict]]:
+    """Run discovery, relationship classification and constraint checks. Returns (relations, findings).
+    With `run_id`, each finding is annotated with draft context from the draft index."""
     by_id = {c["claim_id"]: c for c in claims}
     with telemetry.span("relationship_discovery", **{"skill.name": "relationship_discovery", "skill.version": DISCOVERY_VERSION}) as span:
         pairs = sorted(tuple(sorted(p)) for p in await discover(claims))
@@ -100,4 +111,6 @@ async def review(claims: list[dict]) -> tuple[list[dict], list[dict]]:
     with telemetry.span("constraint_verification", **{"skill.name": "internal_consistency", "skill.version": CONSISTENCY_VERSION}) as span:
         findings = [f for r in relations if (f := check(by_id[r["a"]], by_id[r["b"]], r))]
         span.set_attribute("consistency.findings", len(findings))
+    if run_id and draft_version:
+        findings = list(await asyncio.gather(*(context(f, run_id, draft_version) for f in findings)))
     return list(relations), findings

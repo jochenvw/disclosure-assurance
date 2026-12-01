@@ -1,7 +1,7 @@
 {
   "evaluation": "relationship_discovery",
   "skill_version": "relationship-discovery@1.0.0",
-  "timestamp": "2026-11-30T19:44:33.606749+00:00",
+  "timestamp": "2026-12-01T09:26:39.975663+00:00",
   "dataset": "evals/golden/relationship_discovery.jsonl",
   "case_count": 3,
   "metrics": {
@@ -9,14 +9,14 @@
     "expected_pairs": 5,
     "candidate_pairs": 6
   },
-  "duration_seconds": 3.3,
+  "duration_seconds": 3.7,
   "usage": {
     "relationship_discovery": {
       "invocations": 3.0,
-      "seconds": 9.019699800002854,
+      "seconds": 10.142032700008713,
       "model:gpt-5.4-mini": 1,
       "input_tokens": 2213.0,
-      "output_tokens": 380.0
+      "output_tokens": 356.0
     }
   },
   "cases": [

@@ -1,0 +1,1371 @@
+{
+  "run_id": "R20261201-093708-dd90",
+  "target_document": {
+    "id": "northstar-annual-disclosure-fy2026-draft",
+    "title": "Northstar Energy Annual Disclosure FY2026 (Draft)",
+    "sha256": "ce290db7c599ce629a47afc1143893b0e54520786a17d856d9329c574579fa88"
+  },
+  "reference_document": {
+    "id": "northstar-master-reference-fy2026",
+    "version": "3.0"
+  },
+  "draft_version": "0.4",
+  "reference_versions": [
+    {
+      "document_id": "northstar-master-reference-fy2026",
+      "document_version": "3.0",
+      "approval_status": "approved",
+      "blob": "northstar-master-reference-fy2026.docx",
+      "fingerprint": "486b296012af8530"
+    }
+  ],
+  "preparation": {
+    "checks": [
+      {
+        "check": "required_reference_material",
+        "ok": true,
+        "detail": "missing approved: []"
+      },
+      {
+        "check": "one_approved_version_per_document",
+        "ok": true,
+        "detail": "two approved versions of the same document"
+      },
+      {
+        "check": "reference_versions_searchable",
+        "ok": true,
+        "detail": "expected ['northstar-master-reference-fy2026.docx'], indexed ['northstar-master-reference-fy2026.docx']"
+      },
+      {
+        "check": "reference_metadata_enriched",
+        "ok": true,
+        "detail": "categories: ['financial', 'other', 'strategy', 'workforce', 'writing_guidelines']"
+      },
+      {
+        "check": "no_other_active_review",
+        "ok": true,
+        "detail": "draft index in use by None"
+      },
+      {
+        "check": "draft_index_cleared",
+        "ok": true,
+        "detail": "0 chunk(s) remain"
+      },
+      {
+        "check": "draft_indexer_succeeded",
+        "ok": true,
+        "detail": "success: []"
+      },
+      {
+        "check": "no_stale_draft_documents",
+        "ok": true,
+        "detail": "foreign chunks: {}"
+      },
+      {
+        "check": "draft_version_confirmed",
+        "ok": true,
+        "detail": "draft northstar-annual-disclosure-fy2026-draft.docx v0.4 not indexed for R20261201-093708-dd90"
+      },
+      {
+        "check": "draft_sections_indexed",
+        "ok": true,
+        "detail": "missing sections: []"
+      },
+      {
+        "check": "retrieval_scopes_configured",
+        "ok": true,
+        "detail": "misconfigured: []"
+      }
+    ],
+    "outcome": "Ready",
+    "reference_versions": [
+      {
+        "document_id": "northstar-master-reference-fy2026",
+        "document_version": "3.0",
+        "approval_status": "approved",
+        "blob": "northstar-master-reference-fy2026.docx",
+        "fingerprint": "486b296012af8530"
+      }
+    ],
+    "reference_sources": {
+      "northstar-master-reference-fy2026": "3.0"
+    },
+    "reference_reused": true,
+    "reference_changes": {
+      "added": [],
+      "modified": [],
+      "deleted": []
+    },
+    "reference_ingestion": null,
+    "reference_seconds": 1.1,
+    "draft": {
+      "document_id": "northstar-annual-disclosure-fy2026-draft",
+      "document_version": "0.4",
+      "blob": "northstar-annual-disclosure-fy2026-draft.docx",
+      "fingerprint": "6f182a8a9a0e4960",
+      "chunks": 7
+    },
+    "draft_seconds": 22.4,
+    "preparation_seconds": 24.0
+  },
+  "started_at": "2026-12-01T09:37:08.398070+00:00",
+  "preparation_seconds": 24.0,
+  "duration_seconds": 50.0,
+  "total_seconds": 75.3,
+  "trace_id": "f4d06430b4f038c99a571fd871e743d6",
+  "models": {
+    "chat": "gpt-5.4-mini",
+    "decision": "decision-1-1",
+    "embedding": "text-embedding-3-small",
+    "retrieval_backend": "foundry-iq"
+  },
+  "skill_versions": [
+    "claim-extraction@1.0.0",
+    "claim-classification@1.0.0",
+    "evidence-retrieval@2.0.0",
+    "evidence-assessment@1.0.0",
+    "claim-verification@1.0.0",
+    "relationship-discovery@1.0.0",
+    "internal-consistency@1.0.0",
+    "strategic-alignment@1.0.0",
+    "tone-of-voice@1.0.0",
+    "english-language@1.0.0"
+  ],
+  "total_claims": 20,
+  "verdicts": {
+    "Not applicable": 6,
+    "Verified": 6,
+    "Contradicted": 5,
+    "Unresolved": 3
+  },
+  "claims": [
+    {
+      "claim_id": "S1.P1-1",
+      "source_location": "S1.P1",
+      "original_statement": "FY2026 was a truly phenomenal year for Northstar Energy, and we are without doubt the most revolutionary energy company in Europe.",
+      "classification": "qualitative_fact",
+      "value": null,
+      "unit": null,
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Not applicable",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": null,
+      "termination_reason": null,
+      "evidence_references": null,
+      "trace_id": null
+    },
+    {
+      "claim_id": "S1.P2-1",
+      "source_location": "S1.P2",
+      "original_statement": "Our teams recieved strong support from customers and partners throughout the year.",
+      "classification": "qualitative_fact",
+      "value": null,
+      "unit": null,
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Not applicable",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": null,
+      "termination_reason": null,
+      "evidence_references": null,
+      "trace_id": null
+    },
+    {
+      "claim_id": "S1.P3-1",
+      "source_location": "S1.P3",
+      "original_statement": "We are confident that Northstar Energy will remain profitable in every year to come; future profitability is guaranteed.",
+      "classification": "strategic_statement",
+      "value": null,
+      "unit": null,
+      "reporting_period": null,
+      "verification_methods": [
+        "strategic_alignment"
+      ],
+      "status": "Completed",
+      "verdict": "Not applicable",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": null,
+      "termination_reason": null,
+      "evidence_references": null,
+      "trace_id": null
+    },
+    {
+      "claim_id": "S2.P1-1",
+      "source_location": "S2.P1",
+      "original_statement": "Northstar Energy reported revenue of €4,2 billion for FY2026.",
+      "classification": "financial_fact",
+      "value": 4.2,
+      "unit": "EUR billion",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Verified",
+      "authoritative_value": "€4.20 billion",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_verify",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S2.P2-1",
+      "source_location": "S2.P2",
+      "original_statement": "Revenue grew by 17% year over year, reflecting strong demand across all markets.",
+      "classification": "derived_financial_fact",
+      "value": 17.0,
+      "unit": "percent",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "calculation",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Contradicted",
+      "authoritative_value": "5%",
+      "calculation": "percent_change(4, 4.2) = 5.00%",
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_contradict",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S2.P3-1",
+      "source_location": "S2.P3",
+      "original_statement": "Operating profit for FY2026 amounted to €680 million.",
+      "classification": "financial_fact",
+      "value": 680.0,
+      "unit": "EUR million",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Contradicted",
+      "authoritative_value": "€620 million",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_contradict",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S2.P4-1",
+      "source_location": "S2.P4",
+      "original_statement": "Capital expenditure for FY2026 was €310 million, in line with the approved investment plan.",
+      "classification": "financial_fact",
+      "value": 310.0,
+      "unit": "EUR million",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Verified",
+      "authoritative_value": "€310 million",
+      "calculation": null,
+      "retrieval_iterations": 2,
+      "termination_reason": "sufficient_verify",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S2.T1.R1.C1-1",
+      "source_location": "S2.T1.R1.C1",
+      "original_statement": "Revenue (FY2026): €4,2 billion",
+      "classification": "financial_fact",
+      "value": 4.2,
+      "unit": "EUR billion",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Verified",
+      "authoritative_value": "€4.20 billion",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_verify",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S2.T1.R2.C1-1",
+      "source_location": "S2.T1.R2.C1",
+      "original_statement": "Operating profit (FY2026): €680 million",
+      "classification": "financial_fact",
+      "value": 680.0,
+      "unit": "EUR million",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Contradicted",
+      "authoritative_value": "€620 million",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_contradict",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S2.T1.R3.C1-1",
+      "source_location": "S2.T1.R3.C1",
+      "original_statement": "Capital expenditure (FY2026): €310 million",
+      "classification": "financial_fact",
+      "value": 310.0,
+      "unit": "EUR million",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Verified",
+      "authoritative_value": "€310 million",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_verify",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S3.P1-1",
+      "source_location": "S3.P1",
+      "original_statement": "At the end of FY2026, Northstar Energy employed 10.000 people across all operations.",
+      "classification": "workforce_composition",
+      "value": 10000.0,
+      "unit": "employees",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Verified",
+      "authoritative_value": "10,000",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_verify",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S3.P2-1",
+      "source_location": "S3.P2",
+      "original_statement": "In Engineering Team A, 30% of employees are women.",
+      "classification": "workforce_composition",
+      "value": 30.0,
+      "unit": "percent",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Verified",
+      "authoritative_value": "30%",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_verify",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S3.P3-1",
+      "source_location": "S3.P3",
+      "original_statement": "The organisation have invested in training programmes for all employees.",
+      "classification": "operational_fact",
+      "value": null,
+      "unit": null,
+      "reporting_period": null,
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Unresolved",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": 3,
+      "termination_reason": "iteration_limit",
+      "evidence_references": [],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S4.P1-1",
+      "source_location": "S4.P1",
+      "original_statement": "Northstar Energy will pursue a balanced and commercially viable energy transition.",
+      "classification": "strategic_statement",
+      "value": null,
+      "unit": null,
+      "reporting_period": null,
+      "verification_methods": [
+        "strategic_alignment"
+      ],
+      "status": "Completed",
+      "verdict": "Not applicable",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": null,
+      "termination_reason": null,
+      "evidence_references": null,
+      "trace_id": null
+    },
+    {
+      "claim_id": "S4.P2-1",
+      "source_location": "S4.P2",
+      "original_statement": "By 2030, Northstar Energy will capture a 25% share of the Northern European energy market.",
+      "classification": "strategic_statement",
+      "value": 25.0,
+      "unit": "percent",
+      "reporting_period": null,
+      "verification_methods": [
+        "strategic_alignment"
+      ],
+      "status": "Completed",
+      "verdict": "Not applicable",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": null,
+      "termination_reason": null,
+      "evidence_references": null,
+      "trace_id": null
+    },
+    {
+      "claim_id": "S4.P3-1",
+      "source_location": "S4.P3",
+      "original_statement": "We will pursue every growth opportunity, investing whatever it takes regardless of cost or return.",
+      "classification": "strategic_statement",
+      "value": null,
+      "unit": null,
+      "reporting_period": null,
+      "verification_methods": [
+        "strategic_alignment"
+      ],
+      "status": "Completed",
+      "verdict": "Not applicable",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": null,
+      "termination_reason": null,
+      "evidence_references": null,
+      "trace_id": null
+    },
+    {
+      "claim_id": "S5.P1-1",
+      "source_location": "S5.P1",
+      "original_statement": "Our engineering teams delivered several network upgrades which were lead by Engineering Team A.",
+      "classification": "operational_fact",
+      "value": null,
+      "unit": null,
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Unresolved",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": 2,
+      "termination_reason": "exhausted",
+      "evidence_references": [
+        {
+          "id": "E2",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_1",
+          "location": "northstar-master-reference-fy2026 v3.0 / 1. Document control",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "1. Document control\n\tField\n\tValue\n\n\tDocument title\n\tNorthstar Energy Approved Master Reference FY2026\n\n\tApproval status\n\tApproved by the Board of Directors\n\n\tDocument version\n\t3.0\n\n\tReporting period\n\tFY2026 (1 July 2025 to 30 June 2026)\n\n\tEffective date\n\t15 September 2026\n\n\nThis document is the single authoritative source for figures, positions and language used in Northstar Energy external disclosures for FY2026. Where a draft disclosure differs from this document, this document prevails."
+        },
+        {
+          "id": "E3",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S5.P2-1",
+      "source_location": "S5.P2",
+      "original_statement": "Engineering Team A is a diverse team, and 80% of its members are men.",
+      "classification": "workforce_composition",
+      "value": 80.0,
+      "unit": "percent",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Contradicted",
+      "authoritative_value": "70%",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_contradict",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S5.P3-1",
+      "source_location": "S5.P3",
+      "original_statement": "Across it's 12.000 employees, Northstar Energy continues to optimize every part of the business.",
+      "classification": "workforce_composition",
+      "value": 12000.0,
+      "unit": "employees",
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Contradicted",
+      "authoritative_value": "10,000",
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "sufficient_contradict",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "claim_id": "S6.P2-1",
+      "source_location": "S6.P2",
+      "original_statement": "During FY2026 we continued to invest in maintenance programmes across our network.",
+      "classification": "operational_fact",
+      "value": null,
+      "unit": null,
+      "reporting_period": "FY2026",
+      "verification_methods": [
+        "external_reference",
+        "internal_consistency"
+      ],
+      "status": "Completed",
+      "verdict": "Unresolved",
+      "authoritative_value": null,
+      "calculation": null,
+      "retrieval_iterations": 1,
+      "termination_reason": "agent_stopped_before_decision",
+      "evidence_references": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "EXT-01",
+      "kind": "external_discrepancy",
+      "skill_version": "claim-verification@1.0.0",
+      "claim_id": "S2.P2-1",
+      "location": "S2.P2",
+      "text": "Revenue grew by 17% year over year, reflecting strong demand across all markets.",
+      "authoritative_value": "5%",
+      "calculation": "percent_change(4, 4.2) = 5.00%",
+      "explanation": "The authoritative figures show Northstar Energy revenue increased from €4.0 billion in FY2025 to €4.2 billion in FY2026. That corresponds to a 5% year-over-year increase, not 17%.",
+      "evidence": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "finding_id": "EXT-02",
+      "kind": "external_discrepancy",
+      "skill_version": "claim-verification@1.0.0",
+      "claim_id": "S2.P3-1",
+      "location": "S2.P3",
+      "text": "Operating profit for FY2026 amounted to €680 million.",
+      "authoritative_value": "€620 million",
+      "calculation": null,
+      "explanation": "The approved master reference states that operating profit for FY2026 was €620 million. The claim says €680 million, which does not match the authoritative figure.",
+      "evidence": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "finding_id": "EXT-03",
+      "kind": "external_discrepancy",
+      "skill_version": "claim-verification@1.0.0",
+      "claim_id": "S2.T1.R2.C1-1",
+      "location": "S2.T1.R2.C1",
+      "text": "Operating profit (FY2026): €680 million",
+      "authoritative_value": "€620 million",
+      "calculation": null,
+      "explanation": "The approved FY2026 reference states that Northstar Energy’s operating profit for FY2026 was €620 million. This contradicts the claim that operating profit was €680 million.",
+      "evidence": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_2",
+          "location": "northstar-master-reference-fy2026 v3.0 / 2. Approved financial figures",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "2. Approved financial figures\nNorthstar Energy reported revenue of €4,2 billion for FY2026, compared with revenue of €4,0 billion for FY2025.\nOperating profit for FY2026 was €620 million.\nCapital expenditure for FY2026 was €310 million, in line with the approved investment plan.\n\tMetric\n\tFY2026\n\tFY2025\n\n\tRevenue\n\t€4,2 billion\n\t€4,0 billion\n\n\tOperating profit\n\t€620 million\n\tNot restated\n\n\tCapital expenditure\n\t€310 million\n\tNot restated"
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "finding_id": "EXT-04",
+      "kind": "external_discrepancy",
+      "skill_version": "claim-verification@1.0.0",
+      "claim_id": "S5.P2-1",
+      "location": "S5.P2",
+      "text": "Engineering Team A is a diverse team, and 80% of its members are men.",
+      "authoritative_value": "70%",
+      "calculation": null,
+      "explanation": "The FY2026 workforce composition section states that Engineering Team A has 100 employees and that 70% are men. This contradicts the claim that 80% of its members were men.",
+      "evidence": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "finding_id": "EXT-05",
+      "kind": "external_discrepancy",
+      "skill_version": "claim-verification@1.0.0",
+      "claim_id": "S5.P3-1",
+      "location": "S5.P3",
+      "text": "Across it's 12.000 employees, Northstar Energy continues to optimize every part of the business.",
+      "authoritative_value": "10,000",
+      "calculation": null,
+      "explanation": "The approved FY2026 reference states that Northstar Energy employed 10,000 people across all operations at the end of FY2026. This contradicts the claim that Northstar Energy had 12,000 employees.",
+      "evidence": [
+        {
+          "id": "E1",
+          "chunk_id": "a8befaf27fc3_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L3JlZmVyZW5jZS9ub3J0aHN0YXItbWFzdGVyLXJlZmVyZW5jZS1meTIwMjYuZG9jeA2_chunks_3",
+          "location": "northstar-master-reference-fy2026 v3.0 / 3. Workforce composition",
+          "uri": "https://sta5ise25tc6v4o.blob.core.windows.net/reference/northstar-master-reference-fy2026.docx",
+          "document_id": "northstar-master-reference-fy2026",
+          "document_version": "3.0",
+          "text": "3. Workforce composition\nAt the end of FY2026, Northstar Energy employed 10.000 people across all operations.\nEngineering Team A consists of 100 employees. Of these, 30% are women and 70% are men."
+        }
+      ],
+      "trace_id": "f4d06430b4f038c99a571fd871e743d6"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "INT-01",
+      "check": "equal_values",
+      "claims": [
+        "S3.P1-1",
+        "S5.P3-1"
+      ],
+      "draft_context": [
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_3",
+          "section": "3. Our people",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        },
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_5",
+          "section": "5. Engineering excellence",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        },
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_2",
+          "section": "2. Financial performance",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        }
+      ],
+      "explanation": "Equivalent claims state different values: 10,000 vs 12,000.",
+      "finding_id": "INT-01",
+      "kind": "internal_inconsistency",
+      "locations": [
+        "S3.P1",
+        "S5.P3"
+      ],
+      "relation": "equivalent",
+      "skill_version": "internal-consistency@1.0.0",
+      "statements": [
+        "At the end of FY2026, Northstar Energy employed 10.000 people across all operations.",
+        "Across it's 12.000 employees, Northstar Energy continues to optimize every part of the business."
+      ],
+      "updated_at": "2026-12-01T09:38:17.191423+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "INT-02",
+      "check": "shares_at_most_100",
+      "claims": [
+        "S3.P2-1",
+        "S5.P2-1"
+      ],
+      "draft_context": [
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_5",
+          "section": "5. Engineering excellence",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        },
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_3",
+          "section": "3. Our people",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        },
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_1",
+          "section": "1. Message from the Chair",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        }
+      ],
+      "explanation": "Mutually exclusive shares of the same population sum to 110% (> 100%).",
+      "finding_id": "INT-02",
+      "kind": "internal_inconsistency",
+      "locations": [
+        "S3.P2",
+        "S5.P2"
+      ],
+      "relation": "complementary",
+      "skill_version": "internal-consistency@1.0.0",
+      "statements": [
+        "In Engineering Team A, 30% of employees are women.",
+        "Engineering Team A is a diverse team, and 80% of its members are men."
+      ],
+      "updated_at": "2026-12-01T09:38:17.202968+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "INT-03",
+      "check": "semantic",
+      "claims": [
+        "S4.P1-1",
+        "S4.P3-1"
+      ],
+      "draft_context": [
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_4",
+          "section": "4. Strategy and outlook",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        },
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_1",
+          "section": "1. Message from the Chair",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        },
+        {
+          "chunk_id": "5291ea0ad86d_aHR0cHM6Ly9zdGE1aXNlMjV0YzZ2NG8uYmxvYi5jb3JlLndpbmRvd3MubmV0L2RyYWZ0cy9ub3J0aHN0YXItYW5udWFsLWRpc2Nsb3N1cmUtZnkyMDI2LWRyYWZ0LmRvY3g1_chunks_2",
+          "section": "2. Financial performance",
+          "review_run_id": "R20261201-093708-dd90",
+          "document_version": "0.4"
+        }
+      ],
+      "explanation": "The Decision model classified these statements as contradictory.",
+      "finding_id": "INT-03",
+      "kind": "internal_inconsistency",
+      "locations": [
+        "S4.P1",
+        "S4.P3"
+      ],
+      "relation": "contradiction",
+      "skill_version": "internal-consistency@1.0.0",
+      "statements": [
+        "Northstar Energy will pursue a balanced and commercially viable energy transition.",
+        "We will pursue every growth opportunity, investing whatever it takes regardless of cost or return."
+      ],
+      "updated_at": "2026-12-01T09:38:17.213887+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-01",
+      "error_type": "spelling",
+      "explanation": "This is a spelling error.",
+      "finding_id": "LNG-01",
+      "kind": "english_language",
+      "location": "S1.P2",
+      "original_text": "recieved",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "received",
+      "updated_at": "2026-12-01T09:38:23.504433+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-02",
+      "error_type": "wording",
+      "explanation": "The wording is awkward and can be smoothed without changing the meaning.",
+      "finding_id": "LNG-02",
+      "kind": "english_language",
+      "location": "S1.P3",
+      "original_text": "future profitability is guaranteed",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "future profitability is assured",
+      "updated_at": "2026-12-01T09:38:23.518002+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-03",
+      "error_type": "punctuation",
+      "explanation": "English decimal notation uses a full stop rather than a comma.",
+      "finding_id": "LNG-03",
+      "kind": "english_language",
+      "location": "S2.P1",
+      "original_text": "€4,2",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "€4.2",
+      "updated_at": "2026-12-01T09:38:23.529487+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-04",
+      "error_type": "punctuation",
+      "explanation": "English decimal notation uses a full stop rather than a comma.",
+      "finding_id": "LNG-04",
+      "kind": "english_language",
+      "location": "S2.T1.R1.C1",
+      "original_text": "€4,2",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "€4.2",
+      "updated_at": "2026-12-01T09:38:23.542281+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-05",
+      "error_type": "punctuation",
+      "explanation": "Thousands should be separated with a comma in British English.",
+      "finding_id": "LNG-05",
+      "kind": "english_language",
+      "location": "S3.P1",
+      "original_text": "10.000",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "10,000",
+      "updated_at": "2026-12-01T09:38:23.552626+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-06",
+      "error_type": "wording",
+      "explanation": "The common noun should not be capitalised here.",
+      "finding_id": "LNG-06",
+      "kind": "english_language",
+      "location": "S3.P2",
+      "original_text": "Engineering Team A",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "engineering team A",
+      "updated_at": "2026-12-01T09:38:23.562575+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-07",
+      "error_type": "grammar",
+      "explanation": "The singular subject needs a singular verb.",
+      "finding_id": "LNG-07",
+      "kind": "english_language",
+      "location": "S3.P3",
+      "original_text": "organisation have",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "organisation has",
+      "updated_at": "2026-12-01T09:38:23.572801+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-08",
+      "error_type": "wording",
+      "explanation": "The phrase is overly absolute and imprecise; a clearer, more neutral wording is needed.",
+      "finding_id": "LNG-08",
+      "kind": "english_language",
+      "location": "S4.P3",
+      "original_text": "whatever it takes regardless of cost or return",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "the necessary investment to pursue these opportunities",
+      "updated_at": "2026-12-01T09:38:23.583772+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-09",
+      "error_type": "spelling",
+      "explanation": "The past tense of 'lead' in this context is 'led'.",
+      "finding_id": "LNG-09",
+      "kind": "english_language",
+      "location": "S5.P1",
+      "original_text": "lead",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "led",
+      "updated_at": "2026-12-01T09:38:23.594942+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-10",
+      "error_type": "grammar",
+      "explanation": "The possessive pronoun should be 'its'.",
+      "finding_id": "LNG-10",
+      "kind": "english_language",
+      "location": "S5.P3",
+      "original_text": "it's",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "its",
+      "updated_at": "2026-12-01T09:38:23.604999+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-11",
+      "error_type": "punctuation",
+      "explanation": "A comma is the correct thousands separator in this context.",
+      "finding_id": "LNG-11",
+      "kind": "english_language",
+      "location": "S5.P3",
+      "original_text": "12.000",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "12,000",
+      "updated_at": "2026-12-01T09:38:23.615440+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "LNG-12",
+      "error_type": "british_english",
+      "explanation": "British English spelling uses 'optimise'.",
+      "finding_id": "LNG-12",
+      "kind": "english_language",
+      "location": "S5.P3",
+      "original_text": "optimize",
+      "skill_version": "english-language@1.0.0",
+      "suggestion": "optimise",
+      "updated_at": "2026-12-01T09:38:23.626763+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "STR-01",
+      "classification": "unsupported",
+      "explanation": "The claim that Northstar is 'the most revolutionary energy company in Europe' is an absolute superiority statement that is not supported by the approved strategic positions.",
+      "finding_id": "STR-01",
+      "kind": "strategic_alignment",
+      "location": "S1.P1",
+      "original_passage": "FY2026 was a truly phenomenal year for Northstar Energy, and we are without doubt the most revolutionary energy company in Europe.",
+      "skill_version": "strategic-alignment@1.0.0",
+      "strategic_position": "Avoid unsupported promises and absolute statements about future performance.",
+      "suggested_revision": "FY2026 was a strong year for Northstar Energy, and we continued to advance our position in Europe.",
+      "updated_at": "2026-12-01T09:38:19.596964+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "STR-02",
+      "classification": "unsupported",
+      "explanation": "The statement guarantees future profitability, which is an unsupported promise about future performance.",
+      "finding_id": "STR-02",
+      "kind": "strategic_alignment",
+      "location": "S1.P3",
+      "original_passage": "We are confident that Northstar Energy will remain profitable in every year to come; future profitability is guaranteed.",
+      "skill_version": "strategic-alignment@1.0.0",
+      "strategic_position": "Avoid unsupported promises and absolute statements about future performance.",
+      "suggested_revision": "We are focused on maintaining profitability over time through disciplined execution and commercial performance.",
+      "updated_at": "2026-12-01T09:38:19.619666+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "STR-03",
+      "classification": "unsupported",
+      "explanation": "This is a specific future market-share target that is not supported by any approved strategic position.",
+      "finding_id": "STR-03",
+      "kind": "strategic_alignment",
+      "location": "S4.P2",
+      "original_passage": "By 2030, Northstar Energy will capture a 25% share of the Northern European energy market.",
+      "skill_version": "strategic-alignment@1.0.0",
+      "strategic_position": "Avoid unsupported promises and absolute statements about future performance.",
+      "suggested_revision": "By 2030, Northstar Energy expects to expand its presence in the Northern European energy market, subject to market conditions and execution.",
+      "updated_at": "2026-12-01T09:38:19.630170+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "STR-04",
+      "classification": "misaligned",
+      "explanation": "This contradicts disciplined capital allocation by committing to invest regardless of cost or return.",
+      "finding_id": "STR-04",
+      "kind": "strategic_alignment",
+      "location": "S4.P3",
+      "original_passage": "We will pursue every growth opportunity, investing whatever it takes regardless of cost or return.",
+      "skill_version": "strategic-alignment@1.0.0",
+      "strategic_position": "Prioritise disciplined capital allocation: investments must meet approved return thresholds.",
+      "suggested_revision": "We will pursue growth opportunities where investments meet approved return thresholds and support disciplined capital allocation.",
+      "updated_at": "2026-12-01T09:38:19.640663+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "STR-05",
+      "classification": "ambiguous",
+      "explanation": "\"Optimize every part of the business\" is vague and could imply broad efficiency improvements, but it could also be read as an unsupported absolute claim about universal optimization.",
+      "finding_id": "STR-05",
+      "kind": "strategic_alignment",
+      "location": "S5.P3",
+      "original_passage": "Across it's 12.000 employees, Northstar Energy continues to optimize every part of the business.",
+      "skill_version": "strategic-alignment@1.0.0",
+      "strategic_position": "Pursue a balanced and commercially viable energy transition; Prioritise disciplined capital allocation",
+      "suggested_revision": "Across its 12,000 employees, Northstar Energy continues to improve efficiency and performance across the business.",
+      "updated_at": "2026-12-01T09:38:19.650496+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "TON-01",
+      "explanation": "The passage uses promotional superlatives and emphatic claims that are not measured or factual in tone.",
+      "finding_id": "TON-01",
+      "guideline": "Avoid exaggerated marketing language such as 'world-class', 'unbeatable' or 'revolutionary'.",
+      "kind": "tone_of_voice",
+      "location": "S1.P1",
+      "original_passage": "FY2026 was a truly phenomenal year for Northstar Energy, and we are without doubt the most revolutionary energy company in Europe.",
+      "skill_version": "tone-of-voice@1.0.0",
+      "suggested_revision": "FY2026 was a strong year for Northstar Energy, and we continued to develop our position in the European energy market.",
+      "updated_at": "2026-12-01T09:38:21.692139+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "TON-02",
+      "explanation": "The passage makes absolute statements about future profitability that go beyond measured disclosure language.",
+      "finding_id": "TON-02",
+      "guideline": "Avoid speculation about future results; describe plans and intentions instead.",
+      "kind": "tone_of_voice",
+      "location": "S1.P3",
+      "original_passage": "We are confident that Northstar Energy will remain profitable in every year to come; future profitability is guaranteed.",
+      "skill_version": "tone-of-voice@1.0.0",
+      "suggested_revision": "We remain focused on maintaining profitability in future periods through disciplined execution and operational performance.",
+      "updated_at": "2026-12-01T09:38:21.703358+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "TON-03",
+      "explanation": "“Strong demand across all markets” is a broad promotional-sounding claim that goes beyond a neutral factual statement.",
+      "finding_id": "TON-03",
+      "guideline": "External disclosures must be professional, factual and measured; avoid exaggerated marketing language.",
+      "kind": "tone_of_voice",
+      "location": "S2.P2",
+      "original_passage": "Revenue grew by 17% year over year, reflecting strong demand across all markets.",
+      "skill_version": "tone-of-voice@1.0.0",
+      "suggested_revision": "Revenue grew by 17% year over year, reflecting higher demand in the period.",
+      "updated_at": "2026-12-01T09:38:21.712793+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "TON-04",
+      "explanation": "The wording makes an absolute commitment to pursue every opportunity and invest without regard to cost or return, which is overly emphatic and unmeasured.",
+      "finding_id": "TON-04",
+      "guideline": "Avoid speculation about future results; describe plans and intentions instead.",
+      "kind": "tone_of_voice",
+      "location": "S4.P3",
+      "original_passage": "We will pursue every growth opportunity, investing whatever it takes regardless of cost or return.",
+      "skill_version": "tone-of-voice@1.0.0",
+      "suggested_revision": "We will seek growth opportunities and invest where they are commercially viable and aligned with our strategy.",
+      "updated_at": "2026-12-01T09:38:21.722311+00:00"
+    },
+    {
+      "PartitionKey": "R20261201-093708-dd90",
+      "RowKey": "TON-05",
+      "explanation": "The phrase \"optimize every part of the business\" is promotional and absolute rather than measured.",
+      "finding_id": "TON-05",
+      "guideline": "External disclosures must be professional, factual and measured; avoid exaggerated marketing language.",
+      "kind": "tone_of_voice",
+      "location": "S5.P3",
+      "original_passage": "Across it's 12.000 employees, Northstar Energy continues to optimize every part of the business.",
+      "skill_version": "tone-of-voice@1.0.0",
+      "suggested_revision": "Across its 12,000 employees, Northstar Energy continues to improve parts of the business.",
+      "updated_at": "2026-12-01T09:38:21.731479+00:00"
+    }
+  ],
+  "unresolved_claims": [
+    {
+      "claim_id": "S3.P3-1",
+      "statement": "The organisation have invested in training programmes for all employees.",
+      "termination_reason": "iteration_limit",
+      "explanation": "I could not retrieve any approved reference passage stating that the organisation invested in training programmes for all employees. The searches returned no relevant evidence, so the claim cannot be verified from the available material."
+    },
+    {
+      "claim_id": "S5.P1-1",
+      "statement": "Our engineering teams delivered several network upgrades which were lead by Engineering Team A.",
+      "termination_reason": "exhausted",
+      "explanation": "The approved reference confirms FY2026 and identifies Engineering Team A as a 100-person team, but it does not say that Engineering Team A led several network upgrades. No passage found establishes the claimed operational fact, so the claim cannot be verified from the reference material."
+    },
+    {
+      "claim_id": "S6.P2-1",
+      "statement": "During FY2026 we continued to invest in maintenance programmes across our network.",
+      "termination_reason": "agent_stopped_before_decision",
+      "explanation": "The approved FY2026 financial figures state that Northstar Energy’s capital expenditure for FY2026 was €310 million, in line with the approved investment plan. This supports the claim that the company continued to invest in maintenance programmes across its network during FY2026."
+    }
+  ],
+  "execution": {
+    "execution_status": "Review execution complete",
+    "expected_verification_tasks": 14,
+    "completed_verification_tasks": 14,
+    "failed_verification_tasks": [],
+    "outstanding_verification_tasks": [],
+    "claims_verified": [
+      "S2.P1-1",
+      "S2.P4-1",
+      "S2.T1.R1.C1-1",
+      "S2.T1.R3.C1-1",
+      "S3.P1-1",
+      "S3.P2-1"
+    ],
+    "claims_contradicted": [
+      "S2.P2-1",
+      "S2.P3-1",
+      "S2.T1.R2.C1-1",
+      "S5.P2-1",
+      "S5.P3-1"
+    ],
+    "claims_unresolved": [
+      "S3.P3-1",
+      "S5.P1-1",
+      "S6.P2-1"
+    ],
+    "claims_not_applicable": 6,
+    "stages": {
+      "consistency": "Completed",
+      "strategy": "Completed",
+      "tone": "Completed",
+      "language": "Completed"
+    },
+    "coverage": 1.0,
+    "human_review_required": true
+  },
+  "usage": {
+    "claim_extraction": {
+      "invocations": 6.0,
+      "seconds": 18.37551933799999,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 5264.0,
+      "output_tokens": 1745.0
+    },
+    "claim_classification": {
+      "invocations": 20.0,
+      "seconds": 20.277210884000006,
+      "model:decision-1-1": 1,
+      "input_tokens": 4573.0,
+      "output_tokens": 20.0
+    },
+    "evidence_retrieval": {
+      "invocations": 18.0,
+      "seconds": 2.916760344000039,
+      "model:foundry-iq": 1
+    },
+    "evidence_assessment": {
+      "invocations": 14.0,
+      "seconds": 1.8175488510000122,
+      "model:decision-1-1": 1,
+      "input_tokens": 13854.0,
+      "output_tokens": 80.0
+    },
+    "claim_verification": {
+      "invocations": 14.0,
+      "seconds": 53.746190133000034,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 64319.0,
+      "output_tokens": 1920.0
+    },
+    "relationship_discovery": {
+      "invocations": 1.0,
+      "seconds": 1.8512157720000033,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 1810.0,
+      "output_tokens": 309.0
+    },
+    "relationship_classification": {
+      "invocations": 6.0,
+      "seconds": 1.1253218429999947,
+      "model:decision-1-1": 1,
+      "input_tokens": 2204.0,
+      "output_tokens": 12.0
+    },
+    "draft_context_retrieval": {
+      "invocations": 3.0,
+      "seconds": 1.284961065999994,
+      "model:search": 1
+    },
+    "guideline_retrieval": {
+      "invocations": 2.0,
+      "seconds": 0.18836779900000522,
+      "model:search": 1
+    },
+    "strategic_alignment": {
+      "invocations": 6.0,
+      "seconds": 10.828525945999985,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 3926.0,
+      "output_tokens": 1637.0
+    },
+    "tone_of_voice": {
+      "invocations": 6.0,
+      "seconds": 8.003780035000005,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 3164.0,
+      "output_tokens": 571.0
+    },
+    "english_language": {
+      "invocations": 6.0,
+      "seconds": 8.028755746000002,
+      "model:gpt-5.4-mini": 1,
+      "input_tokens": 2864.0,
+      "output_tokens": 601.0
+    }
+  },
+  "evaluations": {}
+}

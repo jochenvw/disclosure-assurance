@@ -22,7 +22,8 @@ from .decision import decide
 from .documents import DRAFT_PATH, REFERENCE_PATH, SOURCE_METADATA, Block, Section, parse
 
 EVALS_DIR = REPORTS / "evals"
-REFERENCE_VERSION = SOURCE_METADATA[REFERENCE_PATH.name]["document_version"]
+REFERENCE_PERIOD = SOURCE_METADATA[REFERENCE_PATH.name]["reporting_period"]
+RETRIEVAL_SKILLS = {"evidence_retrieval", "guideline_retrieval", "draft_context_retrieval"}
 
 
 def load(name: str) -> list[dict]:
@@ -131,7 +132,7 @@ K = 5
 async def run_evidence_retrieval(case: dict) -> dict:
     out = {}
     for backend in ("foundry-iq", "search"):
-        found = await search.retrieve(case["query"], case["reporting_period"], top=K, backend=backend)
+        found = await search.retrieve_reference(case["query"], case["reporting_period"], top=K, backend=backend)
         out[backend] = {"rank": next((i for i, e in enumerate(found, 1) if case["expected"] in e.content), None),
                         "results": [{"id": e.chunk_id, "document_id": e.document_id, "section": e.section}
                                     for e in found]}
@@ -235,12 +236,18 @@ def score_internal_consistency(cases, outputs) -> dict:
 
 # ---------------------------------------------------------------- 11-13. strategy, tone, language
 
-def _reference_guidelines(*titles: str) -> str:
-    return editorial.guidelines(parse(REFERENCE_PATH), REFERENCE_VERSION, *titles)
+_GUIDANCE: dict[str, str] = {}
+
+
+async def _reference_guidelines(category: str) -> str:
+    """Approved guidance from the reference index, as the workflow uses it (fetched once per process)."""
+    if category not in _GUIDANCE:
+        _GUIDANCE[category] = await search.reference_guidelines(category, REFERENCE_PERIOD)
+    return _GUIDANCE[category]
 
 
 async def run_strategic_alignment(case: dict) -> dict:
-    found = await editorial.strategy(section(case), _reference_guidelines("Strategic positions"))
+    found = await editorial.strategy(section(case), await _reference_guidelines("strategy"))
     hit = next((a for a in found if a["location"] == case["location"]), None)
     return {"classification": hit["classification"] if hit else "missing", "explanation": hit and hit["explanation"]}
 
@@ -254,7 +261,7 @@ def score_strategic_alignment(cases, outputs) -> dict:
 
 
 async def run_tone_of_voice(case: dict) -> dict:
-    found = await editorial.tone(section(case), _reference_guidelines("tone of voice"))
+    found = await editorial.tone(section(case), await _reference_guidelines("writing_guidelines"))
     return {"violation": bool(found), "findings": [f["explanation"] for f in found]}
 
 
@@ -361,7 +368,8 @@ def score_end_to_end(report: dict, truth: dict) -> dict:
     incorrect = [c for c in claims if c["source_location"] in truth["incorrect_claims"] and c.get("verdict")]
     correct = [c for c in claims if c["source_location"] in truth["correct_claims"] and c.get("verdict")]
     gate = report["execution"]
-    usage = report["usage"].values()
+    models = [u for skill, u in report["usage"].items() if skill not in RETRIEVAL_SKILLS]
+    retrievals = [u for skill, u in report["usage"].items() if skill in RETRIEVAL_SKILLS]
     return {
         "total_expected_claims": len(truth["expected_claims"]),
         "total_extracted_claims": len(claims),
@@ -378,10 +386,14 @@ def score_end_to_end(report: dict, truth: dict) -> dict:
         "unresolved_claims": len(report["unresolved_claims"]),
         "execution_status": gate.get("execution_status"),
         "execution_coverage": gate.get("coverage"),
-        "total_duration_seconds": report["duration_seconds"],
-        "model_invocations": int(sum(u.get("invocations", 0) for u in usage)),
-        "input_tokens": int(sum(u.get("input_tokens", 0) for u in usage)),
-        "output_tokens": int(sum(u.get("output_tokens", 0) for u in usage)),
+        "total_duration_seconds": report["duration_seconds"],  # review execution, as before
+        "preparation_seconds": report.get("preparation_seconds"),
+        "end_to_end_seconds": report.get("total_seconds"),
+        "reference_reused": (report.get("preparation") or {}).get("reference_reused"),
+        "model_invocations": int(sum(u.get("invocations", 0) for u in models)),
+        "retrieval_invocations": int(sum(u.get("invocations", 0) for u in retrievals)),
+        "input_tokens": int(sum(u.get("input_tokens", 0) for u in models)),
+        "output_tokens": int(sum(u.get("output_tokens", 0) for u in models)),
     }
 
 
@@ -413,7 +425,7 @@ async def _outcome(document, mutation: dict) -> str:
     owner = next(s for s in document.sections if any(b.location == location for b in s.blocks))
     single = Section(owner.id, owner.title, [document.block(location)])
     if mutation["skill"] == "strategic_alignment":
-        found = await editorial.strategy(single, _reference_guidelines("Strategic positions"))
+        found = await editorial.strategy(single, await _reference_guidelines("strategy"))
         return next((a["classification"] for a in found if a["location"] == location), "missing")
     extracted = await claim_skills.extract(single, SOURCE_METADATA[DRAFT_PATH.name]["reporting_period"])
     if not extracted:

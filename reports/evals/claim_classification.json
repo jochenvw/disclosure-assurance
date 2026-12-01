@@ -1,7 +1,7 @@
 {
   "evaluation": "claim_classification",
   "skill_version": "claim-classification@1.0.0",
-  "timestamp": "2026-11-30T19:39:29.718226+00:00",
+  "timestamp": "2026-12-01T09:24:32.579318+00:00",
   "dataset": "evals/golden/claim_classification.jsonl",
   "case_count": 12,
   "metrics": {
@@ -52,11 +52,11 @@
       }
     }
   },
-  "duration_seconds": 26.6,
+  "duration_seconds": 43.8,
   "usage": {
     "claim_classification": {
       "invocations": 24.0,
-      "seconds": 150.23410029998922,
+      "seconds": 211.26202280000143,
       "model:decision-1-1": 1,
       "input_tokens": 5444.0,
       "output_tokens": 24.0

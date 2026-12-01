@@ -1,7 +1,7 @@
 {
   "evaluation": "claim_extraction",
   "skill_version": "claim-extraction@1.0.0",
-  "timestamp": "2026-11-30T19:44:24.512370+00:00",
+  "timestamp": "2026-12-01T09:23:42.659609+00:00",
   "dataset": "evals/golden/claim_extraction.jsonl",
   "case_count": 6,
   "metrics": {
@@ -12,14 +12,14 @@
     "matched_claims": 21,
     "five_claim_passage_matched": 5
   },
-  "duration_seconds": 7.1,
+  "duration_seconds": 7.0,
   "usage": {
     "claim_extraction": {
       "invocations": 6.0,
-      "seconds": 22.32189240000298,
+      "seconds": 22.802773899995373,
       "model:gpt-5.4-mini": 1,
       "input_tokens": 5229.0,
-      "output_tokens": 1867.0
+      "output_tokens": 1869.0
     }
   },
   "cases": [
@@ -30,31 +30,31 @@
           "location": "S1.P1",
           "value": 4.2,
           "unit": "EUR billion",
-          "claim": "Northstar Energy FY2026 revenue was €4.2 billion."
+          "claim": "Northstar Energy FY2026 revenue was €4.2 billion"
         },
         {
           "location": "S1.P1",
           "value": 620.0,
           "unit": "EUR million",
-          "claim": "Northstar Energy FY2026 operating profit was €620 million."
+          "claim": "Northstar Energy FY2026 operating profit was €620 million"
         },
         {
           "location": "S1.P1",
           "value": 310.0,
           "unit": "EUR million",
-          "claim": "Northstar Energy FY2026 capital expenditure was €310 million."
+          "claim": "Northstar Energy FY2026 capital expenditure was €310 million"
         },
         {
           "location": "S1.P1",
           "value": 10000.0,
           "unit": "employees",
-          "claim": "Northstar Energy employed 10000 people in FY2026."
+          "claim": "Northstar Energy employed 10000 people"
         },
         {
           "location": "S1.P1",
           "value": 30.0,
           "unit": "percent",
-          "claim": "30% of Engineering Team A members are women."
+          "claim": "30% of Engineering Team A members were women"
         }
       ]
     },
@@ -118,7 +118,7 @@
           "location": "S3.P2",
           "value": 30.0,
           "unit": "percent",
-          "claim": "30% of Engineering Team A employees were women."
+          "claim": "Engineering Team A had 30% women among its employees."
         },
         {
           "location": "S3.P3",
@@ -135,19 +135,19 @@
           "location": "S4.P1",
           "value": null,
           "unit": null,
-          "claim": "Northstar Energy will pursue a balanced and commercially viable energy transition"
+          "claim": "Northstar Energy will pursue a balanced and commercially viable energy transition."
         },
         {
           "location": "S4.P2",
           "value": 25.0,
           "unit": "percent",
-          "claim": "Northstar Energy will capture a 25% share of the Northern European energy market by 2030"
+          "claim": "Northstar Energy will capture a 25% share of the Northern European energy market by 2030."
         },
         {
           "location": "S4.P3",
           "value": null,
           "unit": null,
-          "claim": "Northstar Energy will pursue every growth opportunity and invest whatever it takes regardless of cost or return"
+          "claim": "Northstar Energy will pursue every growth opportunity and invest whatever it takes regardless of cost or return."
         }
       ]
     },

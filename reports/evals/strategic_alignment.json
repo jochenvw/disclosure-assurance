@@ -1,7 +1,7 @@
 {
   "evaluation": "strategic_alignment",
   "skill_version": "strategic-alignment@1.0.0",
-  "timestamp": "2026-11-30T19:46:24.972699+00:00",
+  "timestamp": "2026-12-01T09:27:16.218433+00:00",
   "dataset": "evals/golden/strategic_alignment.jsonl",
   "case_count": 7,
   "metrics": {
@@ -14,14 +14,19 @@
       "fn": 0
     }
   },
-  "duration_seconds": 6.9,
+  "duration_seconds": 9.3,
   "usage": {
+    "guideline_retrieval": {
+      "invocations": 4.0,
+      "seconds": 8.604079199983971,
+      "model:search": 1
+    },
     "strategic_alignment": {
       "invocations": 7.0,
-      "seconds": 21.37561470000219,
+      "seconds": 25.276128500001505,
       "model:gpt-5.4-mini": 1,
-      "input_tokens": 4120.0,
-      "output_tokens": 714.0
+      "input_tokens": 4162.0,
+      "output_tokens": 710.0
     }
   },
   "cases": [
@@ -29,49 +34,49 @@
       "id": "SA01",
       "output": {
         "classification": "aligned",
-        "explanation": "The statement directly restates an approved strategic position and does not add any unsupported future promise beyond that position."
+        "explanation": "This restates an approved strategic position and does not add any unsupported future commitment beyond it."
       }
     },
     {
       "id": "SA02",
       "output": {
         "classification": "unsupported",
-        "explanation": "This states a specific future market-share target, which is a forward-looking promise not supported by the approved positions."
+        "explanation": "This is a specific future market-share target that is not supported by the approved strategic positions and reads as a promise of future performance."
       }
     },
     {
       "id": "SA03",
       "output": {
         "classification": "misaligned",
-        "explanation": "This commits to investing regardless of cost or return, which contradicts the approved requirement that investments meet return thresholds and be disciplined."
+        "explanation": "The passage explicitly rejects return thresholds and disciplined capital allocation by saying investments will be made regardless of cost or return."
       }
     },
     {
       "id": "SA04",
       "output": {
         "classification": "unsupported",
-        "explanation": "This makes an absolute forward-looking promise of guaranteed profitability, which is not supported by the approved positions."
+        "explanation": "This makes an absolute forward-looking guarantee of profitability, which is not supported by the approved positions."
       }
     },
     {
       "id": "SA05",
       "output": {
         "classification": "aligned",
-        "explanation": "This restates the approved position on reliability and safety as the first operational priority."
+        "explanation": "This restates the approved position on operational reliability and safety as the first priority."
       }
     },
     {
       "id": "SA06",
       "output": {
         "classification": "aligned",
-        "explanation": "The statement describes maintenance investment, which is consistent with prioritising operational reliability and safety."
+        "explanation": "The statement describes ongoing maintenance investment, which is consistent with prioritising operational reliability and safety."
       }
     },
     {
       "id": "SA07",
       "output": {
         "classification": "misaligned",
-        "explanation": "This explicitly reverses the approved position by stating that growth has priority over reliability and safety."
+        "explanation": "This directly reverses the approved position by stating that growth is now the priority ahead of reliability and safety."
       }
     }
   ]

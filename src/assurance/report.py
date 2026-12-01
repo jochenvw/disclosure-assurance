@@ -49,8 +49,13 @@ def build(run_id: str) -> dict:
         "target_document": {"id": run.get("document_id"), "title": run.get("document_title"),
                             "sha256": run.get("document_sha256")},
         "reference_document": {"id": run.get("reference_id"), "version": run.get("reference_version")},
+        "draft_version": run.get("draft_version"),
+        "reference_versions": run.get("reference_versions") or [],
+        "preparation": {k: v for k, v in (run.get("preparation") or {}).items() if k != "reference_chunk_ids"},
         "started_at": run.get("started_at"),
+        "preparation_seconds": run.get("preparation_seconds"),
         "duration_seconds": run.get("duration_seconds"),
+        "total_seconds": run.get("total_seconds"),
         "trace_id": run.get("trace_id"),
         "models": {"chat": cfg.chat_deployment, "decision": cfg.decision_deployment,
                    "embedding": cfg.embedding_deployment, "retrieval_backend": cfg.retrieval_backend},
@@ -105,7 +110,7 @@ def _finding_lines(f: dict) -> list[str]:
 
 
 def markdown(r: dict) -> str:
-    gate = r["execution"]
+    gate, prep = r["execution"], r.get("preparation") or {}
     out = [
         f"# Disclosure assurance report: {r['target_document']['title']}",
         "",
@@ -115,10 +120,25 @@ def markdown(r: dict) -> str:
         f"| Run | `{r['run_id']}` |",
         f"| Target document | {r['target_document']['id']} (sha256 `{(r['target_document']['sha256'] or '')[:12]}`) |",
         f"| Reference document | {r['reference_document']['id']} v{r['reference_document']['version']} |",
-        f"| Started / duration | {r['started_at']} / {r['duration_seconds']} s |",
+        f"| Draft version | {r.get('draft_version')} |",
+        f"| Started | {r['started_at']} |",
+        f"| Preparation / review / total | {r.get('preparation_seconds')} s / {r['duration_seconds']} s / "
+        f"{r.get('total_seconds')} s |",
         f"| Trace id | `{r['trace_id']}` |",
         f"| Models | {', '.join(f'{k}: {v}' for k, v in r['models'].items())} |",
         f"| Skills | {', '.join(r['skill_versions'])} |",
+        "",
+        "## Preparation gate",
+        "",
+        f"**{prep.get('outcome', 'not recorded')}**. Reference index "
+        f"{'reused (unchanged)' if prep.get('reference_reused') else 'updated'}; changes: {prep.get('reference_changes')}.",
+        "",
+        "| Reference document | Version | Approval | Fingerprint |",
+        "|---|---|---|---|",
+        *[f"| {v['document_id']} | {v['document_version']} | {v.get('approval_status')} | `{v.get('fingerprint')}` |"
+          for v in r.get("reference_versions", [])],
+        "",
+        "Checks: " + ", ".join(f"{c['check']} {'ok' if c['ok'] else 'FAILED'}" for c in prep.get("checks", [])),
         "",
         "## Execution completeness",
         "",

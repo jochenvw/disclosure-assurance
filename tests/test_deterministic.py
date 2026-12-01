@@ -190,3 +190,73 @@ def test_metadata_skill_never_emits_trusted_fields():
     enriched = metadata_skill.enrich("1. Figures\nRevenue.", call=lambda body: payload)
     assert enriched[0]["content_category"] == "financial" and enriched[0]["category_confidence"] == 0.9
     assert not {"authority", "approval_status", "document_version"} & set(enriched[0])
+
+
+# ---------------------------------------------------------------- retrieval isolation and preparation gate
+
+from assurance import isolation, preparation, search  # noqa: E402
+from assurance.documents import fingerprint, metadata  # noqa: E402
+
+
+@pytest.mark.parametrize("purpose, scope", [("external_verification", search.DRAFT), ("strategic_alignment", search.DRAFT),
+                                            ("internal_consistency", search.REFERENCE), ("unknown", search.REFERENCE)])
+def test_scope_guard_rejects_cross_index_retrieval(purpose, scope):
+    with pytest.raises(search.ScopeViolation):
+        search._guard(purpose, scope)
+
+
+def test_scope_guard_blocks_before_any_query():
+    import asyncio
+
+    def fetch():
+        raise AssertionError("query must not run")
+    with pytest.raises(search.ScopeViolation):
+        asyncio.run(search._traced("external_verification", search.DRAFT, "search", "", fetch, bool,
+                                   "evidence_retrieval", "R1", None, 5))
+
+
+def test_verifier_tool_exposes_no_index_parameter():
+    session = Session({"claim_id": "C"}, 1)
+    with pytest.raises(TypeError):
+        session.search_reference("operating profit", index=search.DRAFT.index)
+
+
+def test_admissible_requires_authority_approval_period_and_pinned_version():
+    doc = {"authority": "authoritative", "approval_status": "approved", "reporting_period": "FY2026",
+           "document_id": "ref", "document_version": "3.1"}
+    assert search.admissible(doc, "FY2026", {"ref": "3.1"})
+    assert not search.admissible(doc, "FY2026", {"ref": "3.0"})  # superseded pin
+    assert not search.admissible(doc | {"approval_status": "superseded"}, "FY2026")
+    assert not search.admissible(doc | {"authority": "draft"}, "FY2026")
+    assert not search.admissible(doc, "FY2025")
+
+
+def test_fingerprint_tracks_content_and_metadata_only():
+    meta = metadata(REFERENCE_PATH)
+    assert fingerprint(REFERENCE_PATH, meta) == fingerprint(REFERENCE_PATH, dict(meta))
+    assert fingerprint(REFERENCE_PATH, meta) != fingerprint(REFERENCE_PATH, meta | {"approval_status": "superseded"})
+
+
+def test_gate_stops_at_first_failed_check():
+    gate = preparation.Gate(echo=lambda _: None)
+    gate.require("a", True)
+    with pytest.raises(preparation.PreparationError) as exc:
+        gate.require("b", False, "missing")
+    assert [c["ok"] for c in exc.value.record["checks"]] == [True, False]
+    assert exc.value.record["outcome"] != preparation.READY
+
+
+def test_isolation_violations_counted():
+    draft_id = next(iter(isolation.DRAFT_IDS))
+    calls = [
+        {"purpose": "external_verification", "index": search.DRAFT.index, "run_id": "R1", "raw": [], "kept": []},
+        {"purpose": "internal_consistency", "index": search.DRAFT.index, "run_id": "R2",
+         "raw": [{"document_id": draft_id, "review_run_id": "R1"}], "kept": []},
+        {"purpose": "external_verification", "index": search.REFERENCE.index, "run_id": "R2",
+         "raw": [{"document_id": "ref", "authority": "authoritative", "approval_status": "superseded",
+                  "document_version": "3.0"}],
+         "kept": [{"document_id": "ref", "document_version": "3.0"}]},
+    ]
+    assert isolation.violations(calls, {"R2": {"ref": "3.1"}}) == {
+        "cross_index_retrieval_violations": 1, "stale_draft_retrieval_violations": 1,
+        "incorrect_reference_version_retrievals": 1, "non_approved_reference_returned": 1}

@@ -1,7 +1,7 @@
 {
   "evaluation": "english_language",
   "skill_version": "english-language@1.0.0",
-  "timestamp": "2026-11-30T19:46:43.433375+00:00",
+  "timestamp": "2026-12-01T09:27:40.331965+00:00",
   "dataset": "evals/golden/english_language.jsonl",
   "case_count": 7,
   "metrics": {
@@ -13,14 +13,14 @@
     "meaning_preservation": 1.0,
     "raw_suggestions": 6
   },
-  "duration_seconds": 5.4,
+  "duration_seconds": 6.9,
   "usage": {
     "english_language": {
       "invocations": 7.0,
-      "seconds": 18.72436610001023,
+      "seconds": 22.02523650000512,
       "model:gpt-5.4-mini": 1,
       "input_tokens": 2918.0,
-      "output_tokens": 344.0
+      "output_tokens": 346.0
     }
   },
   "cases": [
