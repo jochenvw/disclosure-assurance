@@ -1,7 +1,7 @@
 {
   "evaluation": "tone_of_voice",
   "skill_version": "tone-of-voice@1.0.0",
-  "timestamp": "2026-12-01T09:27:28.721941+00:00",
+  "timestamp": "2026-12-01T22:22:47.443045+00:00",
   "dataset": "evals/golden/tone_of_voice.jsonl",
   "case_count": 6,
   "metrics": {
@@ -11,19 +11,19 @@
     "fp": 0,
     "fn": 0
   },
-  "duration_seconds": 8.0,
+  "duration_seconds": 10.0,
   "usage": {
     "guideline_retrieval": {
       "invocations": 4.0,
-      "seconds": 8.53461749998678,
+      "seconds": 10.658034400024917,
       "model:search": 1
     },
     "tone_of_voice": {
       "invocations": 6.0,
-      "seconds": 17.57308919999923,
+      "seconds": 25.030731099977857,
       "model:gpt-5.4-mini": 1,
       "input_tokens": 2814.0,
-      "output_tokens": 412.0
+      "output_tokens": 415.0
     }
   },
   "cases": [
@@ -32,7 +32,7 @@
       "output": {
         "violation": true,
         "findings": [
-          "The passage uses exaggerated and superlative marketing language ('truly phenomenal', 'without doubt the most revolutionary'), which is not suitably measured for an external disclosure."
+          "The passage uses highly promotional superlatives and absolute claims that are inconsistent with a measured corporate tone."
         ]
       }
     },
@@ -41,7 +41,7 @@
       "output": {
         "violation": true,
         "findings": [
-          "The passage makes an absolute assurance about future profitability, which goes beyond measured, factual disclosure."
+          "The passage makes absolute claims about future profitability and guarantees results, which is speculative and not measured."
         ]
       }
     },
@@ -50,7 +50,7 @@
       "output": {
         "violation": true,
         "findings": [
-          "The phrase uses exaggerated superlatives and promotional language, and it makes an absolute claim about future results."
+          "The passage uses exaggerated superlatives ('record-smashing', 'unbeatable') and makes an absolute future claim ('will keep winning'), which is not measured corporate language."
         ]
       }
     },

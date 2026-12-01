@@ -66,5 +66,5 @@ def say(message: str) -> None:
 
 
 def banner(subtitle: str) -> None:
-    print(f"{BOLD}{CYAN}{BANNER}{RESET}{DIM}  Northstar Energy · {subtitle}{RESET}\n" if COLOR
-          else f"{BANNER}  Northstar Energy · {subtitle}\n", flush=True)
+    print(f"{BOLD}{CYAN}{BANNER}{RESET}{DIM}  Northstar Energy - {subtitle}{RESET}\n" if COLOR
+          else f"{BANNER}  Northstar Energy - {subtitle}\n", flush=True)

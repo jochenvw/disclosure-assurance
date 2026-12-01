@@ -9,6 +9,7 @@ spans - and every log record carries those attributes. Every model call also emi
 
 import contextvars
 import logging
+import os
 import time
 from collections import defaultdict
 from contextlib import contextmanager
@@ -62,9 +63,9 @@ def setup(service_name: str = "disclosure-assurance") -> None:
         from azure.monitor.opentelemetry import configure_azure_monitor
         from opentelemetry.sdk.resources import Resource
 
-        # The distro also tries the azure-ai-projects instrumentor, which warns that its experimental
-        # flag is off. We do not use it: model spans come from Agent Framework instrumentation below.
-        logging.getLogger("azure.ai.projects.telemetry._ai_project_instrumentor").setLevel(logging.ERROR)
+        # Opt in to the experimental azure-ai-projects instrumentor that the distro activates
+        # (Foundry project/OpenAI client spans). Set to "false" to turn it off.
+        os.environ.setdefault("AZURE_EXPERIMENTAL_ENABLE_GENAI_TRACING", "true")
         configure_azure_monitor(
             connection_string=connection_string,
             resource=Resource.create({"service.name": service_name}),

@@ -67,7 +67,7 @@ uv run assurance check       # tools, login, env values, Table, Search, Decision
 
 Skill names: `metadata_classification`, `claim_extraction`, `claim_classification`, `evidence_retrieval`, `evidence_relevance`, `evidence_sufficiency`, `loop_decision`, `claim_verification`, `relationship_discovery`, `internal_consistency`, `strategic_alignment`, `tone_of_voice`, `english_language`.
 
-Settings (environment or `.azure/<env>/.env`): `REFERENCE_SEARCH_INDEX` (`northstar-reference`), `DRAFT_SEARCH_INDEX` (`northstar-draft`), `RETRIEVAL_BACKEND` (`foundry-iq` | `search`), `MAX_RETRIEVAL_ITERATIONS` (3), `MAX_CLAIM_SECONDS` (180), `MAX_ATTEMPTS` (3), `ENABLE_SENSITIVE_TELEMETRY` (false).
+Settings (environment or `.azure/<env>/.env`): `REFERENCE_SEARCH_INDEX` (`northstar-reference`), `DRAFT_SEARCH_INDEX` (`northstar-draft`), `RETRIEVAL_BACKEND` (`foundry-iq` | `search`), `MAX_RETRIEVAL_ITERATIONS` (3), `MAX_CLAIM_SECONDS` (180), `MAX_ATTEMPTS` (3), `ENABLE_SENSITIVE_TELEMETRY` (false), `AZURE_EXPERIMENTAL_ENABLE_GENAI_TRACING` (true; preview azure-ai-projects instrumentor, adds no spans for this app but silences its warning).
 
 Console: `review`, `demo` and `eval` open with a banner. Each progress line is `HH:MM:SS [STAGE] message`, coloured by stage and outcome (verified green, contradicted or failed red, unresolved yellow). Colour is on only in a terminal; `NO_COLOR=1` turns it off and `FORCE_COLOR=1` forces it on. The same lines reach Log Analytics as plain `AppTraces`.
 
