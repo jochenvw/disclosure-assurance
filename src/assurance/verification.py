@@ -26,15 +26,8 @@ VERIFICATION_VERSION = "claim-verification@1.0.0"
 
 VERIFIED, CONTRADICTED, UNRESOLVED, NOT_APPLICABLE = "Verified", "Contradicted", "Unresolved", "Not applicable"
 
-# Decision label definitions for the verification loop.
-NEXT_ACTIONS = {
-    "retrieve_more": "The relevant authoritative figures or statements have not all been found yet; another search could find them.",
-    "sufficient_verify": "The evidence states the authoritative value(s) needed and they agree with the claim.",
-    "sufficient_contradict": "The evidence states the authoritative value(s) needed and they disagree with the claim.",
-    "conflicting": "Authoritative passages disagree with each other about the claimed fact.",
-    "exhausted": "The reference material does not appear to cover this claim; further searches are unlikely to help.",
-}
-TERMINAL = set(NEXT_ACTIONS) - {"retrieve_more"}
+# Terminal next actions of the loop-decision skill (skills/loop-decision/SKILL.md).
+TERMINAL = {"sufficient_verify", "sufficient_contradict", "conflicting", "exhausted"}
 RELEVANCE_THRESHOLD = 0.5
 MAX_OUTPUT_TOKENS = 4000
 
@@ -58,18 +51,10 @@ def _claim_state(claim: dict) -> dict:
 
 async def assess_evidence(claim: dict, passages: list[dict], iteration: int, max_iterations: int) -> Assessment:
     """Skills 5, 6, 7 in one Decision request: relevance per passage, sufficiency, next action."""
-    questions = {
-        f"relevant_{i}": {"type": "noul", "instructions": (
-            f"Is passage {p['id']} relevant to the claim: does it state the same metric for the same entity, "
-            "population and period, or an operand needed to derive the claimed figure?")}
-        for i, p in enumerate(passages)
-    }
-    questions["sufficient"] = {"type": "noul", "instructions": (
-        "Do the passages together contain every authoritative figure or statement needed to confirm or refute "
-        "the claim, for the right entity, population and reporting period?")}
-    questions["next_action"] = {"type": "choice", "instructions": (
-        f"This is retrieval iteration {iteration} of at most {max_iterations}. Choose the next step of the "
-        "verification loop."), "criteria": NEXT_ACTIONS}
+    questions = {f"relevant_{i}": llm.questions("evidence-relevance", passage=p["id"])["relevant"]
+                 for i, p in enumerate(passages)}
+    questions |= llm.questions("evidence-sufficiency")
+    questions |= llm.questions("loop-decision", iteration=iteration, max_iterations=max_iterations)
     state = {"claim": _claim_state(claim), "passages": [{"id": p["id"], "source": p["location"], "text": p["text"]}
                                                        for p in passages]}
     with telemetry.span("evidence_assessment", **{"skill.name": "evidence_assessment",

@@ -16,15 +16,6 @@ from .decision import choice, decide
 DISCOVERY_VERSION = "relationship-discovery@1.0.0"
 CONSISTENCY_VERSION = "internal-consistency@1.0.0"
 
-RELATIONS = {
-    "equivalent": "Both claims state the same metric for the same entity, population and period (values may differ).",
-    "complementary": "Both claims are shares of mutually exclusive groups of the same population, e.g. % women and % men of one team.",
-    "aggregation": "One claim is a part of the total stated by the other claim.",
-    "derived": "One claim's figure is calculated from the other claim's figure.",
-    "contradiction": "The claims cannot both be true in meaning, although no figure can be compared.",
-    "unrelated": "The claims are about different things, different populations or different periods.",
-}
-
 
 class Pair(BaseModel):
     a: str
@@ -60,11 +51,8 @@ async def discover(claims: list[dict]) -> set[frozenset]:
 
 async def classify_relation(a: dict, b: dict) -> dict:
     """Decision model: relationship type and whether both claims share population, period and denominator."""
-    answers = await decide("relationship_classification", {"claim_a": _inventory([a])[0], "claim_b": _inventory([b])[0]}, {
-        "relation": {"type": "choice", "instructions": "How are claim A and claim B related?", "criteria": RELATIONS},
-        "same_scope": {"type": "noul", "instructions": (
-            "Do both claims refer to the same entity, the same population or denominator and the same reporting period?")},
-    })
+    answers = await decide("relationship_classification", {"claim_a": _inventory([a])[0], "claim_b": _inventory([b])[0]},
+                           llm.questions("internal-consistency"))
     relation, probability = choice(answers["relation"])
     return {"a": a["claim_id"], "b": b["claim_id"], "relation": relation, "probability": round(probability, 3),
             "same_scope": round(float(answers["same_scope"]["noul"]), 3)}

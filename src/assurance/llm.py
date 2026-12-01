@@ -16,11 +16,27 @@ from .config import settings
 SKILLS_DIR = Path(__file__).parent / "skills"
 
 
+QUESTION = re.compile(r"^## (\w+) \((choice|noul)\)\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+LABEL = re.compile(r"^- `(\w+)`: (.+)$", re.MULTILINE)
+
+
 @cache
 def instructions(skill: str) -> str:
     """Prompt body of an Agent Skill (skills/<skill>/SKILL.md), without the YAML front matter."""
     text = (SKILLS_DIR / skill / "SKILL.md").read_text(encoding="utf-8")
     return re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.DOTALL).strip()
+
+
+def questions(skill: str, **values) -> dict:
+    """Decision questions of a Decision skill: each `## name (choice|noul)` section of its SKILL.md.
+    The section text is the question; `- `label`: definition` lines are the choice criteria."""
+    result = {}
+    for name, kind, body in QUESTION.findall(instructions(skill)):
+        text = " ".join(line.strip() for line in LABEL.sub("", body).splitlines() if line.strip())
+        result[name] = {"type": kind, "instructions": text.format(**values)}
+        if kind == "choice":
+            result[name]["criteria"] = dict(LABEL.findall(body))
+    return result
 
 
 @cache

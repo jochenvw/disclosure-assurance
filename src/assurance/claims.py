@@ -31,15 +31,7 @@ class Extraction(BaseModel):
     claims: list[ExtractedClaim]
 
 
-# Controlled taxonomy (Decision label definitions) and the verification methods each implies.
-CATEGORIES = {
-    "financial_fact": "A reported financial figure for a period, e.g. revenue, profit or capital expenditure.",
-    "derived_financial_fact": "A figure computed from other figures, e.g. growth rates, margins or ratios.",
-    "workforce_composition": "Headcount or composition of the workforce or a team, including percentages of a team.",
-    "operational_fact": "A past operational event or activity that could be documented, e.g. upgrades or investments made.",
-    "qualitative_fact": "A descriptive or promotional statement without a measurable figure.",
-    "strategic_statement": "A forward-looking target, commitment, promise or strategic intention.",
-}
+# Verification methods per category of the controlled taxonomy (skills/claim-classification/SKILL.md).
 METHODS = {
     "financial_fact": ["external_reference", "internal_consistency"],
     "derived_financial_fact": ["external_reference", "calculation", "internal_consistency"],
@@ -65,8 +57,7 @@ async def classify(claim: ExtractedClaim) -> tuple[str, float]:
     """Skill: claim classification with Microsoft-Decision-1.1. Output: (category, probability)."""
     state = {"claim": claim.normalised_claim, "original": claim.original_statement, "metric": claim.metric,
              "value": claim.value, "unit": claim.unit, "qualifiers": claim.qualifiers}
-    answers = await decide("claim_classification", state, {"category": {
-        "type": "choice", "instructions": "Classify the claim into exactly one category.", "criteria": CATEGORIES}})
+    answers = await decide("claim_classification", state, llm.questions("claim-classification"))
     return choice(answers["category"])
 
 

@@ -127,23 +127,23 @@ The 3 Unresolved are operational claims absent from the reference, which is the 
 | Preparation · reference ingestion · draft ingestion | mean 16.3 s · 6.9–11.8 s (reuse check < 1 s) · 9.2–14.3 s |
 | Preparation failures blocked before extraction | 5 / 5 |
 
-**Skills** (`eval <skill>`, golden datasets in `evals/golden/`)
+**Skills**: one `SKILL.md` per skill, named after its evaluation (`eval <skill>`, golden datasets in `evals/golden/`). LLM skills hold the prompt; Decision skills hold the questions and label definitions; `evidence-retrieval` documents a code-only contract. Code loads them; nothing is inline.
 
-| Skill | Cases | Result |
-|---|---|---|
-| metadata_classification | 10 | category accuracy 0.90; entity accuracy 0.625 (weakest skill) |
-| claim_extraction | 6 | recall 1.0, precision 1.0 (21/21; five-claim passage 5/5) |
-| claim_classification | 12 | accuracy 1.0, consistency across repeats 1.0 |
-| evidence_retrieval | 9 | recall@5 1.0, MRR 1.0, non-authoritative results 0 (both backends) |
-| evidence_relevance | 7 | precision 1.0, recall 1.0 |
-| evidence_sufficiency | 8 | accuracy 1.0, false sufficiency 0.0 |
-| loop_decision | 8 | accuracy 1.0, premature termination 0.0 |
-| claim_verification | 12 | accuracy 1.0, error detection 1.0, false acceptance 0.0, 1.3–1.4 iterations and 5 s per claim in-region |
-| relationship_discovery | 3 | recall 1.0 (5 expected pairs, 6 candidates) |
-| internal_consistency | 9 | recall 1.0, false positive rate 0.0 |
-| strategic_alignment | 7 | agreement 1.0; flagging precision 1.0, recall 1.0 |
-| tone_of_voice | 6 | precision 1.0, recall 1.0 |
-| english_language | 7 | precision 0.83, recall 1.0, meaning preservation 1.0 |
+| Skill | File (`src/assurance/skills/`) | Model | Cases | Result |
+|---|---|---|---|---|
+| metadata_classification | `function/skills/metadata-classification/` | Decision | 10 | category accuracy 0.90; entity accuracy 0.625 (weakest skill) |
+| claim_extraction | `claim-extraction/` | LLM | 6 | recall 1.0, precision 1.0 (21/21; five-claim passage 5/5) |
+| claim_classification | `claim-classification/` | Decision | 12 | accuracy 1.0, consistency across repeats 1.0 |
+| evidence_retrieval | `evidence-retrieval/` | code | 9 | recall@5 1.0, MRR 1.0, non-authoritative results 0 (both backends) |
+| evidence_relevance | `evidence-relevance/` | Decision | 7 | precision 1.0, recall 1.0 |
+| evidence_sufficiency | `evidence-sufficiency/` | Decision | 8 | accuracy 1.0, false sufficiency 0.0 |
+| loop_decision | `loop-decision/` | Decision | 8 | accuracy 1.0, premature termination 0.0 |
+| claim_verification | `claim-verification/` | LLM agent | 12 | accuracy 1.0, error detection 1.0, false acceptance 0.0, 1.3–1.4 iterations and 5 s per claim in-region |
+| relationship_discovery | `relationship-discovery/` | LLM | 3 | recall 1.0 (5 expected pairs, 6 candidates) |
+| internal_consistency | `internal-consistency/` | Decision + code | 9 | recall 1.0, false positive rate 0.0 |
+| strategic_alignment | `strategic-alignment/` | LLM | 7 | agreement 1.0; flagging precision 1.0, recall 1.0 |
+| tone_of_voice | `tone-of-voice/` | LLM | 6 | precision 1.0, recall 1.0 |
+| english_language | `english-language/` | LLM | 7 | precision 0.83, recall 1.0, meaning preservation 1.0 |
 
 The datasets are small (3–12 cases per skill). Results show the mechanism works; they are not a statistical claim. Model outputs vary between runs.
 
@@ -165,8 +165,9 @@ Every span and log line carries `review.run_id`, `review.stage`, `skill.name` an
 src/assurance/        cli, workflow (preparation + 10 stages + gate), preparation (index lifecycle + readiness gate),
                       ledger (Table/Queue), documents, search (two pipelines, fixed-scope retrieval),
                       claims, verification (agent + Decision loop + verdict rule), consistency, editorial, numbers,
-                      decision, llm, telemetry, evaluation, isolation (evals A–H), report; skills/*/SKILL.md
-function/             Custom Web API skill: section chunking + Decision metadata
+                      decision, llm, telemetry, evaluation, isolation (evals A–H), report
+                      skills/<skill>/SKILL.md: one file per skill (prompt or Decision questions), named after its eval
+function/             Custom Web API skill: section chunking + Decision metadata (skills/metadata-classification/SKILL.md)
 infra/                Bicep (main.bicep, resources.bicep), used by azd
 data/                 synthetic reference and draft (.docx); data/evals/isolation/ (generated fixtures)
 evals/golden/         13 golden datasets + draft annotations and mutations

@@ -1,18 +1,18 @@
 {
   "evaluation": "loop_decision",
   "skill_version": "evidence-assessment@1.0.0",
-  "timestamp": "2026-12-01T09:25:39.228119+00:00",
+  "timestamp": "2026-12-01T22:37:15.339844+00:00",
   "dataset": "evals/golden/loop_decision.jsonl",
   "case_count": 8,
   "metrics": {
     "accuracy": 1.0,
     "premature_termination_rate": 0.0
   },
-  "duration_seconds": 15.5,
+  "duration_seconds": 11.8,
   "usage": {
     "evidence_assessment": {
       "invocations": 8.0,
-      "seconds": 44.919482899989816,
+      "seconds": 34.17507490000571,
       "model:decision-1-1": 1,
       "input_tokens": 3341.0,
       "output_tokens": 27.0

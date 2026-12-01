@@ -284,3 +284,27 @@ def test_scope_correlates_spans_and_logs_without_overriding_explicit_attributes(
     assert chat == {"review.run_id": "R1", "review.stage": "verification", "skill.name": "claim_verification"}
     assert decision["skill.name"] == "loop_decision" and decision["review.run_id"] == "R1"
     assert getattr(record, "review.run_id") == "R1" and telemetry._SCOPE.get() == {}
+
+
+# ---------------------------------------------------------------- skill files
+
+def test_every_evaluated_skill_has_a_skill_file_with_matching_version():
+    from assurance import evaluation, llm
+
+    for name in evaluation.SKILLS:
+        folder = name.replace("_", "-")
+        path = (llm.SKILLS_DIR if folder != "metadata-classification" else metadata_skill.SKILL_FILE.parents[1]) / folder / "SKILL.md"
+        front = path.read_text(encoding="utf-8").split("---")[1]
+        assert f"name: {folder}\n" in front
+        if not evaluation.version(name).startswith("evidence-assessment@"):
+            assert evaluation.version(name) == f"{folder}@{front.split('version:')[1].split()[0]}"
+
+
+def test_decision_labels_match_the_code_that_acts_on_them():
+    from assurance import claims, llm, verification
+
+    assert set(llm.questions("claim-classification")["category"]["criteria"]) == set(claims.METHODS)
+    actions = set(llm.questions("loop-decision", iteration=1, max_iterations=3)["next_action"]["criteria"])
+    assert actions == verification.TERMINAL | {"retrieve_more"}
+    assert {"equivalent", "complementary", "contradiction"} <= set(llm.questions("internal-consistency")["relation"]["criteria"])
+    assert metadata_skill.decision_request("x")["questions"]["category"]["criteria"].keys() >= {"strategy", "writing_guidelines"}

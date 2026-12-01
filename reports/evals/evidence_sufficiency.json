@@ -1,18 +1,18 @@
 {
   "evaluation": "evidence_sufficiency",
   "skill_version": "evidence-assessment@1.0.0",
-  "timestamp": "2026-12-01T09:25:19.559164+00:00",
+  "timestamp": "2026-12-01T22:36:58.779105+00:00",
   "dataset": "evals/golden/evidence_sufficiency.jsonl",
   "case_count": 8,
   "metrics": {
     "false_sufficiency_rate": 0.0,
     "accuracy": 1.0
   },
-  "duration_seconds": 11.2,
+  "duration_seconds": 11.6,
   "usage": {
     "evidence_assessment": {
       "invocations": 8.0,
-      "seconds": 32.69518760002393,
+      "seconds": 32.98981829997501,
       "model:decision-1-1": 1,
       "input_tokens": 3219.0,
       "output_tokens": 26.0

@@ -14,22 +14,24 @@ import json
 import os
 import re
 import urllib.request
+from functools import cache
+from pathlib import Path
 
 SKILL_VERSION = "metadata-classification@1.0.0"
+SKILL_FILE = Path(__file__).parent / "skills" / "metadata-classification" / "SKILL.md"
 
-CATEGORIES = {
-    "financial": "Financial figures: revenue, profit, capital expenditure, financial results",
-    "workforce": "Workforce information: employee numbers, team composition, gender split",
-    "strategy": "Strategic positions, priorities, capital allocation, energy transition",
-    "writing_guidelines": "Corporate language, tone of voice and writing style rules",
-    "other": "Document control, titles, approvals or anything else",
-}
+QUESTION = re.compile(r"^## (\w+) \((choice|noul)\)\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+LABEL = re.compile(r"^- `(\w+)`: (.+)$", re.MULTILINE)
 
-ENTITIES = {
-    "northstar_group": "Northstar Energy as a whole (group level)",
-    "engineering_team_a": "Engineering Team A specifically",
-    "other": "No specific business entity",
-}
+
+@cache
+def questions() -> dict:
+    """Decision questions from SKILL.md (same format as src/assurance/skills; parsed by assurance.llm.questions)."""
+    result = {}
+    for name, kind, body in QUESTION.findall(SKILL_FILE.read_text(encoding="utf-8")):
+        text = " ".join(line.strip() for line in LABEL.sub("", body).splitlines() if line.strip())
+        result[name] = {"type": kind, "instructions": text} | ({"criteria": dict(LABEL.findall(body))} if kind == "choice" else {})
+    return result
 
 HEADING = re.compile(r"^\d+\.\s+\S")
 
@@ -55,21 +57,7 @@ def split_sections(text: str, max_chars: int = 2000) -> list[dict]:
 
 
 def decision_request(text: str) -> dict:
-    return {
-        "state": text,
-        "questions": {
-            "category": {
-                "type": "choice",
-                "instructions": "Which content category best describes this passage of a corporate reference document?",
-                "criteria": CATEGORIES,
-            },
-            "entity": {
-                "type": "choice",
-                "instructions": "Which business entity is this passage primarily about?",
-                "criteria": ENTITIES,
-            },
-        },
-    }
+    return {"state": text, "questions": questions()}
 
 
 def parse_decision(payload: dict) -> dict:

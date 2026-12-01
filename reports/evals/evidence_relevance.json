@@ -1,7 +1,7 @@
 {
   "evaluation": "evidence_relevance",
   "skill_version": "evidence-assessment@1.0.0",
-  "timestamp": "2026-12-01T09:25:03.629903+00:00",
+  "timestamp": "2026-12-01T22:36:42.217279+00:00",
   "dataset": "evals/golden/evidence_relevance.jsonl",
   "case_count": 7,
   "metrics": {
@@ -11,11 +11,11 @@
     "fp": 0,
     "fn": 0
   },
-  "duration_seconds": 10.3,
+  "duration_seconds": 10.9,
   "usage": {
     "evidence_assessment": {
       "invocations": 7.0,
-      "seconds": 28.288045600012993,
+      "seconds": 30.105286399950273,
       "model:decision-1-1": 1,
       "input_tokens": 3568.0,
       "output_tokens": 30.0

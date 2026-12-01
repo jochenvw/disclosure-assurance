@@ -1,7 +1,7 @@
 {
   "evaluation": "internal_consistency",
   "skill_version": "internal-consistency@1.0.0",
-  "timestamp": "2026-12-01T09:27:02.299980+00:00",
+  "timestamp": "2026-12-01T22:37:33.436672+00:00",
   "dataset": "evals/golden/internal_consistency.jsonl",
   "case_count": 9,
   "metrics": {
@@ -9,11 +9,11 @@
     "false_positive_rate": 0.0,
     "accuracy": 1.0
   },
-  "duration_seconds": 17.8,
+  "duration_seconds": 12.8,
   "usage": {
     "relationship_classification": {
       "invocations": 9.0,
-      "seconds": 45.19823480003106,
+      "seconds": 40.51481299998704,
       "model:decision-1-1": 1,
       "input_tokens": 3244.0,
       "output_tokens": 18.0
