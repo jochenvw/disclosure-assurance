@@ -75,7 +75,7 @@ Settings (environment or `.azure/<env>/.env`): `RETRIEVAL_BACKEND` (`foundry-iq`
 
 Results come from real runs on Azure (Sweden Central). Each run writes its result to `reports/evals/<name>.json`; the latest results also appear in every review report.
 
-Run `R20261130-202803-5de1` (report: `reports/R20261130-202803-5de1.md`), Foundry IQ backend.
+Run `R20261130-202803-5de1` (report: `reports/R20261130-202803-5de1.md`), Foundry IQ backend. Interpretation and lessons: `findings.md`.
 
 **End to end** (`eval end-to-end`, scored against `draft_annotations.json`)
 
