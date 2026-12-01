@@ -69,6 +69,8 @@ Skill names: `metadata_classification`, `claim_extraction`, `claim_classificatio
 
 Settings (environment or `.azure/<env>/.env`): `REFERENCE_SEARCH_INDEX` (`northstar-reference`), `DRAFT_SEARCH_INDEX` (`northstar-draft`), `RETRIEVAL_BACKEND` (`foundry-iq` | `search`), `MAX_RETRIEVAL_ITERATIONS` (3), `MAX_CLAIM_SECONDS` (180), `MAX_ATTEMPTS` (3), `ENABLE_SENSITIVE_TELEMETRY` (false).
 
+Console: `review`, `demo` and `eval` open with a banner. Each progress line is `HH:MM:SS [STAGE] message`, coloured by stage and outcome (verified green, contradicted or failed red, unresolved yellow). Colour is on only in a terminal; `NO_COLOR=1` turns it off and `FORCE_COLOR=1` forces it on. The same lines reach Log Analytics as plain `AppTraces`.
+
 ## 4. Ten-minute demonstration
 
 | Min | Step | Do | Point to make |

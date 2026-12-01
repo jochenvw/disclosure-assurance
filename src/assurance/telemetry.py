@@ -62,6 +62,9 @@ def setup(service_name: str = "disclosure-assurance") -> None:
         from azure.monitor.opentelemetry import configure_azure_monitor
         from opentelemetry.sdk.resources import Resource
 
+        # The distro also tries the azure-ai-projects instrumentor, which warns that its experimental
+        # flag is off. We do not use it: model spans come from Agent Framework instrumentation below.
+        logging.getLogger("azure.ai.projects.telemetry._ai_project_instrumentor").setLevel(logging.ERROR)
         configure_azure_monitor(
             connection_string=connection_string,
             resource=Resource.create({"service.name": service_name}),

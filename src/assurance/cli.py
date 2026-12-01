@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import documents, evaluation, isolation, ledger, llm, preparation, search, telemetry, workflow
 from .config import settings
+from .console import banner, say
 from .decision import decide
 from .documents import DRAFT_PATH
 
@@ -38,9 +39,9 @@ def _probe(name: str, fn) -> bool:
     try:
         fn()
     except Exception as exc:  # report every failing prerequisite, not only the first
-        print(f"[CHECK] {name}: FAILED ({type(exc).__name__}: {str(exc)[:200]})")
+        say(f"[CHECK] {name}: FAILED ({type(exc).__name__}: {str(exc)[:200]})")
         return False
-    print(f"[CHECK] {name}: ok")
+    say(f"[CHECK] {name}: ok")
     return True
 
 
@@ -60,22 +61,22 @@ def check(args) -> None:
             "type": "choice", "instructions": "Pick a.", "criteria": {"a": "a", "b": "b"}}})),
     }
     results = [_probe(name, fn) for name, fn in probes.items()]
-    print("[CHECK] all prerequisites met" if all(results) else "[CHECK] some prerequisites failed")
+    say("[CHECK] all prerequisites met" if all(results) else "[CHECK] some prerequisites failed")
 
 
 def generate_docs(args) -> None:
     for path in documents.generate():
-        print(f"[DOCS] {path}")
+        say(f"[DOCS] {path}")
 
 
 def ingest(args) -> None:
     """Incremental: only added or changed reference documents are chunked, enriched and embedded."""
     search.create_pipeline()
-    print(f"[INGEST] Pipelines defined: {search.REFERENCE.index}, {search.DRAFT.index}; "
-          f"Foundry IQ knowledge base over {search.REFERENCE.index} only")
-    record = preparation.prepare_reference()
-    print(f"[INGEST] Reference {'reused, nothing to ingest' if record['reference_reused'] else 'updated'} "
-          f"in {record['reference_seconds']}s: {record['reference_changes']}")
+    say(f"[INGEST] Pipelines defined: {search.REFERENCE.index}, {search.DRAFT.index}; "
+        f"Foundry IQ knowledge base over {search.REFERENCE.index} only")
+    record = preparation.prepare_reference(echo=say)
+    say(f"[INGEST] Reference {'reused, nothing to ingest' if record['reference_reused'] else 'updated'} "
+        f"in {record['reference_seconds']}s: {record['reference_changes']}")
 
 
 def reset(args) -> None:
@@ -84,7 +85,7 @@ def reset(args) -> None:
     require(args.yes, "full reset deletes both indexes; pass --yes")
     search.delete_pipeline()
     ledger.release_draft_lock()
-    print("[RESET] Knowledge base, indexers, skillsets, data sources, indexes and blobs deleted")
+    say("[RESET] Knowledge base, indexers, skillsets, data sources, indexes and blobs deleted")
     ingest(args)
 
 
@@ -92,7 +93,7 @@ def inspect_index(args) -> None:
     for scope in (search.REFERENCE, search.DRAFT):
         if getattr(args, "scope", "both") in (scope.name, "both"):
             chunks = search.indexed_chunks(scope)
-            print(f"[{scope.index}] {len(chunks)} chunk(s)")
+            say(f"[{scope.index}] {len(chunks)} chunk(s)")
             for c in chunks:
                 print(f"  {c['document_id']:<42} v{c['document_version']:<4} #{c['ordinal']:<2} "
                       f"{c['approval_status']:<10} {c['content_category'] or '':<19} "
@@ -104,13 +105,13 @@ def compare_retrieval(args) -> None:
         return {b: await search.retrieve_reference(args.query, args.period, args.top, b)
                 for b in ("foundry-iq", "search")}
     for backend, results in run(both()).items():
-        print(f"[RETRIEVE] {backend}: {len(results)} passage(s)")
+        say(f"[RETRIEVE] {backend}: {len(results)} passage(s)")
         for e in results:
             print(f"    {e.score:6.2f}  {e.location}  {' '.join(e.content.split())[:90]}")
 
 
 def review(args) -> None:
-    run(workflow.review(Path(args.draft), run_id=args.resume, concurrency=args.concurrency))
+    run(workflow.review(Path(args.draft), run_id=args.resume, concurrency=args.concurrency, echo=say))
 
 
 def runs(args) -> None:
@@ -128,7 +129,7 @@ def claims(args) -> None:
 def skill(args) -> None:
     cases = {c["id"]: c for c in evaluation.load(args.name)}
     case = cases.get(args.case) or next(iter(cases.values()))
-    print(f"[SKILL] {args.name} {evaluation.version(args.name)} on golden case {case['id']}")
+    say(f"[SKILL] {args.name} {evaluation.version(args.name)} on golden case {case['id']}")
     show(run(evaluation.SKILLS[args.name][1](case)))
 
 
@@ -137,14 +138,14 @@ def evaluate(args) -> None:
     names = [*evaluation.SKILLS, "end-to-end", "mutation", "isolation"] if args.name == "all" else [args.name]
     for name in names:
         if name == "isolation":
-            result = run(isolation.run())
+            result = run(isolation.run(echo=say))
         elif name == "end-to-end":
-            result = run(evaluation.end_to_end())
+            result = run(evaluation.end_to_end(echo=say))
         elif name == "mutation":
             result = run(evaluation.mutation_testing())
         else:
             result = run(evaluation.evaluate(name))
-        print(f"[EVAL] {name}: {json.dumps(result['metrics'])}")
+        say(f"[EVAL] {name}: {json.dumps(result['metrics'])}")
     telemetry.shutdown()
 
 
@@ -187,6 +188,8 @@ def main() -> None:
     command("eval", evaluate, "evaluate a skill, all skills, end-to-end, mutation or isolation").add_argument(
         "name", choices=[*evaluation.SKILLS, "all", "end-to-end", "mutation", "isolation"])
     args = parser.parse_args()
+    if args.fn in (review, demo, evaluate):
+        banner(f"evaluation: {args.name}" if args.fn is evaluate else "disclosure review")
     args.fn(args)
 
 
