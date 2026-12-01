@@ -131,3 +131,78 @@ prep
 | join kind=leftouter review on run
 | project run, outcome, failed_check, reference_reused, preparation_s, reference_s, draft_s, review_s = round(run_s - preparation_s, 1)
 | order by run desc
+
+// ---- Token usage and capacity -------------------------------------------------
+// Model spans are stamped with review.run_id / review.stage / skill.name by the
+// correlation scope in telemetry.py. Count only "chat *" and "decision_model" spans:
+// "invoke_agent *" spans aggregate their child chat spans and would double count.
+
+// 14. Token usage per review run, by model (plus draft ingestion in the Function)
+let run_id = "";   // empty = all runs
+let model_calls = AppDependencies
+| where TimeGenerated > ago(7d) and (Name startswith "chat " or Name == "decision_model")
+| extend run = tostring(Properties["review.run_id"]), model = tostring(Properties["gen_ai.request.model"])
+| where isnotempty(run) and (isempty(run_id) or run == run_id)
+| summarize calls = count(), input_tokens = sum(toint(Properties["gen_ai.usage.input_tokens"])),
+            output_tokens = sum(toint(Properties["gen_ai.usage.output_tokens"])) by run, model;
+let ingestion = AppTraces
+| where TimeGenerated > ago(7d) and Message startswith "model_usage {"
+| extend j = parse_json(substring(Message, 12))
+| extend run = tostring(j.review_run_id), model = strcat(tostring(j.model), " (ingestion)")
+| where isnotempty(run) and (isempty(run_id) or run == run_id)
+| summarize calls = count(), input_tokens = sum(toint(j.input_tokens)), output_tokens = sum(toint(j.output_tokens)) by run, model;
+union model_calls, ingestion
+| extend total_tokens = input_tokens + output_tokens
+| order by run desc, total_tokens desc
+
+// 15. Token usage per step (stage x skill x model) for one run
+let run_id = "R20261201-201345-d475";
+AppDependencies
+| where TimeGenerated > ago(7d) and (Name startswith "chat " or Name == "decision_model")
+| where Properties["review.run_id"] == run_id
+| summarize calls = count(), input_tokens = sum(toint(Properties["gen_ai.usage.input_tokens"])),
+            output_tokens = sum(toint(Properties["gen_ai.usage.output_tokens"])),
+            model_seconds = round(sum(DurationMs) / 1000, 1)
+    by stage = tostring(Properties["review.stage"]), skill = tostring(Properties["skill.name"]),
+       model = tostring(Properties["gen_ai.request.model"])
+| extend share = round(100.0 * (input_tokens + output_tokens) / toscalar(
+    AppDependencies
+    | where TimeGenerated > ago(7d) and (Name startswith "chat " or Name == "decision_model")
+    | where Properties["review.run_id"] == run_id
+    | summarize sum(toint(Properties["gen_ai.usage.input_tokens"]) + toint(Properties["gen_ai.usage.output_tokens"]))), 1)
+| order by input_tokens + output_tokens desc
+
+// 16. Correlated log lines for one run: progress messages and per-call model_usage,
+//     joinable to spans through OperationId
+let run_id = "R20261201-201345-d475";
+AppTraces
+| where TimeGenerated > ago(7d) and Properties["review.run_id"] == run_id
+| project TimeGenerated, OperationId, stage = tostring(Properties["review.stage"]),
+          skill = tostring(Properties["skill.name"]), claim = tostring(Properties["claim.id"]), Message,
+          input_tokens = toint(Properties["gen_ai.usage.input_tokens"]),
+          output_tokens = toint(Properties["gen_ai.usage.output_tokens"])
+| order by TimeGenerated asc
+
+// 17. Budget consumption per deployment: peak minute vs quota.
+//     tokens_pct  = actual tokens / TPM (what the application uses)
+//     charged_pct = requests x TPM/60 / TPM: the per-request charge the Foundry
+//                   "Ratelimit" platform metric showed in every measured run (3,333 per
+//                   gpt-5.4-mini call, 5,000 per decision-1-1 call), whatever the token count.
+//     The highest percentage is the binding limit; 100 / that = concurrent runs that fit.
+let run_id = "";   // empty = every model call in the window
+let budget = datatable(model: string, tpm: long, rpm: long) [
+    "gpt-5.4-mini", 200000, 200,
+    "decision-1-1", 300000, 300];
+AppDependencies
+| where TimeGenerated > ago(1d) and (Name startswith "chat " or Name == "decision_model")
+| where isempty(run_id) or Properties["review.run_id"] == run_id
+| extend model = tostring(Properties["gen_ai.request.model"])
+| summarize requests = count(), tokens = sum(toint(Properties["gen_ai.usage.input_tokens"]) + toint(Properties["gen_ai.usage.output_tokens"]))
+    by model, minute = bin(TimeGenerated, 1m)
+| join kind=inner budget on model
+| summarize peak_tokens = max(tokens), peak_requests = max(requests), active_minutes = count() by model, tpm, rpm
+| extend tokens_pct = round(100.0 * peak_tokens / tpm, 1),
+         requests_pct = round(100.0 * peak_requests / rpm, 1),
+         charged_pct = round(100.0 * peak_requests / 60, 1)
+| extend runs_that_fit = round(100.0 / max_of(tokens_pct, requests_pct, charged_pct), 1)
+| project model, peak_tokens, tpm, tokens_pct, peak_requests, rpm, requests_pct, charged_pct, runs_that_fit, active_minutes

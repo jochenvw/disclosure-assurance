@@ -45,7 +45,7 @@ def record_usage(skill: str, response, started: float) -> None:
 
 async def structured[T: BaseModel](skill: str, instructions: str, prompt: str, schema: type[T]) -> T:
     """Single structured-output model call. No agent loop: these skills need no tools."""
-    with telemetry.span(f"skill.{skill}", **{"skill.name": skill}):
+    with telemetry.scope(skill=skill), telemetry.span(f"skill.{skill}", **{"skill.name": skill}):
         started = time.perf_counter()
         response = await client().get_response(
             [Message("system", [instructions]), Message("user", [prompt])],

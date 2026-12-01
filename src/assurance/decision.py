@@ -46,6 +46,7 @@ async def decide(skill: str, state, questions: dict, retries: int = 4) -> dict:
                 span.set_attribute(f"decision.{name}", answer["noul"])
         if usage:
             span.set_attribute("gen_ai.usage.input_tokens", usage.get("input_tokens", 0))
+            span.set_attribute("gen_ai.usage.output_tokens", usage.get("output_tokens", 0))
         return answers
 
 

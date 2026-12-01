@@ -145,6 +145,18 @@ The 3 Unresolved are operational claims absent from the reference, which is the 
 
 The datasets are small (3–12 cases per skill). Results show the mechanism works; they are not a statistical claim. Model outputs vary between runs.
 
+**Token usage and capacity** (detail in [findings.md §7](findings.md#7-token-usage-and-model-capacity))
+
+Every span and log line carries `review.run_id`, `review.stage`, `skill.name` and `claim.id`. Every model call also writes a `model_usage` log line with its token counts.
+
+| Question | Where |
+|---|---|
+| Tokens per run, by model, including draft ingestion | `queries.kql` 14 |
+| Tokens per step (stage × skill × model) | `queries.kql` 15 |
+| All correlated log lines of a run, joinable to spans by `OperationId` | `queries.kql` 16 |
+| Peak minute vs TPM/RPM quota, and how many concurrent runs fit | `queries.kql` 17 |
+| Platform view of the quota charge (authoritative) | `az monitor metrics list --resource <foundry-id> --metric Ratelimit --filter "RatelimitKey eq '*'" --interval PT1M --aggregation Total` |
+
 ## 6. Repository
 
 ```text

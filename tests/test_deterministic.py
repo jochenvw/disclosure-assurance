@@ -194,7 +194,7 @@ def test_metadata_skill_never_emits_trusted_fields():
 
 # ---------------------------------------------------------------- retrieval isolation and preparation gate
 
-from assurance import isolation, preparation, search  # noqa: E402
+from assurance import isolation, preparation, search, telemetry  # noqa: E402
 from assurance.documents import fingerprint, metadata  # noqa: E402
 
 
@@ -260,3 +260,27 @@ def test_isolation_violations_counted():
     assert isolation.violations(calls, {"R2": {"ref": "3.1"}}) == {
         "cross_index_retrieval_violations": 1, "stale_draft_retrieval_violations": 1,
         "incorrect_reference_version_retrievals": 1, "non_approved_reference_returned": 1}
+
+
+def test_scope_correlates_spans_and_logs_without_overriding_explicit_attributes():
+    import logging
+
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+
+    exporter, provider = InMemorySpanExporter(), TracerProvider()
+    provider.add_span_processor(telemetry._ScopeProcessor())
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    tracer = provider.get_tracer("test")
+    record = logging.LogRecord("assurance", logging.INFO, "", 0, "model_usage", None, None)
+    with telemetry.scope(run_id="R1", stage="verification"), telemetry.scope(skill="claim_verification"):
+        tracer.start_span("chat gpt-5.4-mini").end()
+        tracer.start_span("decision_model", attributes={"skill.name": "loop_decision"}).end()
+        telemetry._ScopeFilter().filter(record)
+    with telemetry.scope(run_id="R2"):
+        pass
+    chat, decision = (s.attributes for s in exporter.get_finished_spans())
+    assert chat == {"review.run_id": "R1", "review.stage": "verification", "skill.name": "claim_verification"}
+    assert decision["skill.name"] == "loop_decision" and decision["review.run_id"] == "R1"
+    assert getattr(record, "review.run_id") == "R1" and telemetry._SCOPE.get() == {}

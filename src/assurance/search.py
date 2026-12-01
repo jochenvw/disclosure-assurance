@@ -214,7 +214,9 @@ def skillset_definition(scope: Scope, function_key: str) -> dict:
                 "timeout": "PT230S",
                 "batchSize": 1,
                 "context": "/document",
-                "inputs": [{"name": "text", "source": "/document/content"}],
+                "inputs": [{"name": "text", "source": "/document/content"}] + [
+                    {"name": f, "source": f"/document/{f}"}  # correlation only: logged with token usage
+                    for f in ["document_id"] + (["review_run_id"] if scope.draft else [])],
                 "outputs": [{"name": "chunks", "targetName": "chunks"}],
             },
             {

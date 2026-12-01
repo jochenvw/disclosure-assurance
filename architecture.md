@@ -155,8 +155,10 @@ Golden annotations never enter a model context. Results go to `reports/evals/*.j
 
 - One root span per run (`document_review_run`) with child spans per stage, plus `claim_verification` per claim (linked across the queue via propagated trace context), `retrieval_iteration`, `search_request` (purpose, index, backend, filter, returned document ids and versions, duration; no content), `retrieval_scope_enforcement`, `decision_model`, `numerical_calculation`, `final_verdict` and the Agent Framework `gen_ai.*` spans.
 - Attributes carry run id, claim id, skill name and version, model, tokens, decisions and verdict. Prompt and response content is off by default (`ENABLE_SENSITIVE_TELEMETRY`).
+- Correlation scope (`telemetry.scope`, a context variable): a span processor and a log filter stamp `review.run_id`, `review.stage`, `skill.name` and `claim.id` on every span and log record, including Agent Framework `chat` spans the application does not create. Explicit attributes win.
+- Token accounting: every model call emits a `model_usage` log record (model, input and output tokens, duration). The ingestion Function logs the same for metadata classification, keyed by `review_run_id` and `document_id`. Sampling is off on both sides, so totals are exact.
 - Preparation spans: `index_preparation`, `reference_version_discovery`, `reference_change_detection`, `reference_index_reuse` / `reference_index_rebuild`, `draft_index_clearing`, `draft_ingestion`, `index_readiness_validation`, `retrieval_scope_configuration`.
-- `queries.kql` covers stage duration, claim latency, iterations, unresolved and failed claims, model consumption by skill, decision distribution, errors and retries, evaluation results, index access per purpose, cross-index retrieval, reference versions used, reference reuse rate, and preparation vs review time.
+- `queries.kql` covers stage duration, claim latency, iterations, unresolved and failed claims, model consumption by skill, decision distribution, errors and retries, evaluation results, index access per purpose, cross-index retrieval, reference versions used, reference reuse rate, preparation vs review time, tokens per run and per step, correlated logs per run, and peak-minute consumption against each deployment's quota.
 
 ## 7. Security in this demo
 

@@ -49,7 +49,8 @@ async def handle(message, echo=print) -> None:
         await asyncio.to_thread(queue.delete_message, message)
         echo(f"[VERIFY] {claim_id} - FAILED (moved to poison queue)")
         return
-    with telemetry.span("claim_verification", context=telemetry.context_from(body.get("trace", {})), **{
+    with telemetry.scope(run_id=run_id, stage="verification", skill="claim_verification", claim_id=claim_id), \
+            telemetry.span("claim_verification", context=telemetry.context_from(body.get("trace", {})), **{
             "review.run_id": run_id, "claim.id": claim_id, "gen_ai.agent.name": "claim-verifier",
             "skill.name": "claim_verification", "skill.version": verification.VERIFICATION_VERSION,
             "queue.dequeue_count": message.dequeue_count}) as span:
@@ -139,7 +140,8 @@ async def review(draft: Path = DRAFT_PATH, run_id: str | None = None, concurrenc
     resume = run_id is not None
     run_id = run_id or new_run_id()
     started = time.perf_counter()
-    with telemetry.span("document_review_run", **{"review.run_id": run_id}):
+    echo = telemetry.echo(echo)
+    with telemetry.scope(run_id=run_id), telemetry.span("document_review_run", **{"review.run_id": run_id}):
         # 0. Preparation gate: both indexes ready, or no review
         document, meta = parse(draft), metadata(draft)
         if not resume:
@@ -150,7 +152,8 @@ async def review(draft: Path = DRAFT_PATH, run_id: str | None = None, concurrenc
         echo(f"[REVIEW] {run_id}: draft '{document.title}' v{meta['document_version']} received "
              f"({len(document.sections)} sections)")
         try:
-            prep = preparation.prepare(run_id, Source(draft.name, draft, meta), references, resume, echo)
+            with telemetry.scope(stage="preparation"):
+                prep = preparation.prepare(run_id, Source(draft.name, draft, meta), references, resume, echo)
         except preparation.PreparationError as exc:
             ledger.release_draft_lock(run_id)
             ledger.save_run(run_id, status=PREPARATION_FAILED, preparation=exc.record, completed_at=ledger.now(),
@@ -182,7 +185,8 @@ async def _execute(run_id: str, document, meta: dict, sources: dict, resume: boo
 
     # 2. Extract and classify claims (skipped on resume: the ledger already holds them)
     if not resume:
-        records = await claim_skills.extract_claims(document, run_id, period)
+        with telemetry.scope(stage="extraction"):
+            records = await claim_skills.extract_claims(document, run_id, period)
         for record in records:
             status = PENDING if needs_verification(record) else COMPLETED
             verdict = None if needs_verification(record) else verification.NOT_APPLICABLE
@@ -197,18 +201,18 @@ async def _execute(run_id: str, document, meta: dict, sources: dict, resume: boo
              f"{len(unexplained)} unexplained numerical occurrence(s)")
 
     # 3. Dispatch: everything the ledger says still needs doing
-    with telemetry.span("claim_dispatch", **{"review.run_id": run_id}) as span:
+    with telemetry.scope(stage="dispatch"), telemetry.span("claim_dispatch", **{"review.run_id": run_id}) as span:
         todo = [c for c in ledger.claims(run_id) if needs_verification(c) and c.get("status") not in TERMINAL]
         for c in todo:
             ledger.enqueue(run_id, c["claim_id"], telemetry.carrier())
         span.set_attribute("dispatch.count", len(todo))
     echo(f"[QUEUE] {len(todo)} verification tasks dispatched")
 
-    # 4. Execute verification tasks
+    # 4. Execute verification tasks (each task scopes itself: stage, skill, claim)
     await drain(concurrency, echo)
 
     # 5. Every verification task must be terminal; recover what the queue lost, once
-    with telemetry.span("verification_gate", **{"review.run_id": run_id}):
+    with telemetry.scope(stage="verification_gate"), telemetry.span("verification_gate", **{"review.run_id": run_id}):
         lost = [c for c in ledger.claims(run_id) if needs_verification(c) and c.get("status") not in TERMINAL]
         if lost:
             echo(f"[GATE] {len(lost)} task(s) not terminal; re-dispatching once")
@@ -238,7 +242,8 @@ async def _execute(run_id: str, document, meta: dict, sources: dict, resume: boo
     ]
     for stage, label, run in planned:
         try:
-            output = await run()
+            with telemetry.scope(stage=stage):
+                output = await run()
         except Exception as exc:
             stages[stage] = FAILED
             echo(f"{label}: FAILED ({type(exc).__name__}: {exc})")
@@ -262,7 +267,8 @@ async def _execute(run_id: str, document, meta: dict, sources: dict, resume: boo
     ledger.save_run(run_id, stages=stages)
 
     # 9. Completion gate
-    with telemetry.span("completion_reconciliation", **{"review.run_id": run_id}) as span:
+    with telemetry.scope(stage="completion"), \
+            telemetry.span("completion_reconciliation", **{"review.run_id": run_id}) as span:
         gate = completion_gate(claims, stages)
         span.set_attribute("review.execution_status", gate["execution_status"])
         span.set_attribute("review.coverage", gate["coverage"])
@@ -277,7 +283,7 @@ async def _execute(run_id: str, document, meta: dict, sources: dict, resume: boo
          f"failed {len(gate['failed_verification_tasks'])}")
 
     # 10. Report
-    with telemetry.span("report_generation", **{"review.run_id": run_id}):
+    with telemetry.scope(stage="report"), telemetry.span("report_generation", **{"review.run_id": run_id}):
         result = report.build(run_id)
         paths = report.write(result)
     echo(f"[REPORT] {paths[0]} and {paths[1].name}")

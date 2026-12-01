@@ -216,3 +216,71 @@ Reading:
 | Reference governance | Ingestion triggered by an approval workflow, not by review start. Keep superseded versions in an archive index for historical periods |
 | Audit | Unsampled telemetry for retrieval and gate spans. The ledger, not the draft index, is the system of record; it already survives index clearing |
 | Cost | Skip draft re-indexing when the draft fingerprint and review are unchanged (resume) |
+
+## 7. Token usage and model capacity
+
+**Conclusion:** tokens are not the constraint. The binding limit is the per-request quota charge on `gpt-5.4-mini`. One in-region review already uses 95% of that deployment's budget in its peak minute. Sustained throughput is about one review per minute if starts are staggered; concurrent reviews need more capacity or fewer requests.
+
+### 7.1 Instrumentation
+
+| Signal | Source | Correlation |
+|---|---|---|
+| Per-call tokens | `chat *` spans (Agent Framework) and `decision_model` spans: `gen_ai.usage.input_tokens` / `output_tokens` | `review.run_id`, `review.stage`, `skill.name`, `claim.id`, stamped by `telemetry.scope` |
+| Per-call log line | `model_usage` in AppTraces, same attributes | Same, plus `OperationId` |
+| Ingestion tokens | `model_usage {json}` from the Function | `review_run_id`, `document_id` |
+| Quota charge | Foundry platform metric `Ratelimit`, split by `RatelimitKey` (= deployment) | Time only |
+
+The span totals and the `model_usage` totals agree exactly for run `R20261201-201345-d475`: 97,812 input and 7,144 output tokens. Do not sum `invoke_agent` spans; they aggregate their own `chat` children.
+
+### 7.2 Tokens per step
+
+Run `R20261201-201345-d475`: laptop, claim concurrency 4, same draft and models as the baseline (`queries.kql` 15).
+
+| Stage | Skill | Model | Calls | Input | Output | Share |
+|---|---|---|---|---|---|---|
+| verification | claim_verification (agent) | gpt-5.4-mini | 35 | 58,999 | 1,827 | 58.0% |
+| verification | evidence_assessment | decision-1-1 | 15 | 14,444 | 84 | 13.8% |
+| extraction | claim_extraction | gpt-5.4-mini | 6 | 5,264 | 1,909 | 6.8% |
+| strategy | strategic_alignment | gpt-5.4-mini | 6 | 3,926 | 1,679 | 5.3% |
+| extraction | claim_classification | decision-1-1 | 22 | 5,018 | 22 | 4.8% |
+| tone | tone_of_voice | gpt-5.4-mini | 6 | 3,164 | 673 | 3.7% |
+| language | english_language | gpt-5.4-mini | 6 | 2,864 | 631 | 3.3% |
+| consistency | relationship_discovery | gpt-5.4-mini | 1 | 1,934 | 307 | 2.1% |
+| consistency | relationship_classification | decision-1-1 | 6 | 2,199 | 12 | 2.1% |
+| **Review total** | | | **103** | **97,812** | **7,144** | |
+| preparation | metadata_classification (Function) | decision-1-1 | 7 | 1,547 | 14 | — |
+
+Claim verification uses 72% of all tokens. Extraction uses 12% and the four editorial skills use 16%.
+
+### 7.3 Budget and consumption
+
+| Deployment | SKU, capacity | TPM | RPM |
+|---|---|---|---|
+| gpt-5.4-mini | DataZoneStandard, 200 | 200,000 | 200 |
+| decision-1-1 (Microsoft-Decision-1.1) | GlobalStandard, 300 | 300,000 | 300 |
+| text-embedding-3-small | GlobalStandard, 100 | 100,000 | — |
+
+Peak minute per run, from Foundry platform metrics:
+
+| Run | Where | Claim concurrency | Review | gpt requests | gpt tokens (% TPM) | gpt charged (% TPM) | decision charged (% TPM) |
+|---|---|---|---|---|---|---|---|
+| `R20261201-093708-dd90` | in-region (ACI) | 4 | 50 s | 57 | 67,538 (34%) | 189,981 (95%) | 175,000 (58%) |
+| `R20261201-201345-d475` | laptop, VPN | 4 | 151 s | 27 | 40,813 (20%) | 89,991 (45%) | 165,000 (55%) |
+| `R20261201-202127-b192` | laptop, VPN | 16 | 128 s | 37 | 67,148 (34%) | 123,321 (62%) | 110,000 (37%) |
+
+- **The charge is per request, not per token.** In every minute measured, `Ratelimit` equalled the number of requests × TPM/60: 3,333 per gpt call and 5,000 per decision call, whatever the prompt size. That differs from the documented estimate of prompt + `max_tokens`. The verifier's `max_tokens` (4,000) would give about 5,700 per call. Treat this as observed behaviour of these deployments, not a documented rule.
+- **Effective ceiling: about 60 requests per minute per deployment**, well below the nominal 200/300 RPM.
+- **No throttling yet.** There were 1,417 requests on the day with zero 429s, including the 95% minute.
+- **The laptop understates load.** VPN latency spreads the same requests over three minutes; in-region they land in one.
+
+### 7.4 Parallelism
+
+| Lever | Measured effect | Verdict |
+|---|---|---|
+| Higher claim concurrency (4 → 16) | Review time −15% (151 → 128 s). Summed verifier time ×2.4 (159 → 377 s). Retrieval time ×3.2. Identical verdicts | Not worth it: latency-bound on retrieval and agent turns, and it raises the peak charge |
+| Concurrent reviews | One in-region review takes 95% of the gpt budget in its peak minute | One review at a time per deployment; a second one would likely be throttled (not tested) |
+| Staggered reviews | One review = 60 gpt calls ≈ 200,000 charged ≈ one minute of budget; decision 50 calls ≈ 0.8 minutes | About one review per minute sustained, starting about 60 s apart |
+| Fewer requests | `claim_classification` makes 22 single-claim decision calls; batching gives about 1 | Largest cheap win on the decision deployment |
+| More capacity | The charge is per request, so capacity scales throughput linearly | Raise gpt-5.4-mini capacity first, or add a second deployment or region |
+
+Tokens alone (34% peak) would allow about three concurrent reviews. The per-request charge allows one. Plan with the per-request figure, and re-measure in-region after any change (`queries.kql` 17, then the `Ratelimit` metric).
