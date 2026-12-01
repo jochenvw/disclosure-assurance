@@ -127,7 +127,7 @@ The 3 Unresolved are operational claims absent from the reference, which is the 
 | Preparation · reference ingestion · draft ingestion | mean 16.3 s · 6.9–11.8 s (reuse check < 1 s) · 9.2–14.3 s |
 | Preparation failures blocked before extraction | 5 / 5 |
 
-**Skills**: one `SKILL.md` per skill, named after its evaluation (`eval <skill>`, golden datasets in `evals/golden/`). LLM skills hold the prompt; Decision skills hold the questions and label definitions; `evidence-retrieval` documents a code-only contract. Code loads them; nothing is inline.
+**Skills**: one `SKILL.md` per skill, named after its evaluation (`eval <skill>`, golden datasets in `evals/golden/`). LLM skills hold the prompt; Decision skills hold the questions and label definitions; `evidence-retrieval` documents a code-only contract. Code loads them; nothing is inline. Metric priorities, limits and improvements: [evaluation.md](evaluation.md).
 
 | Skill | File (`src/assurance/skills/`) | Model | Cases | Result |
 |---|---|---|---|---|
